@@ -1,0 +1,940 @@
+/* ==========================================================================
+   Global Metal Hub — Precision Architectural Coming Soon
+   Balanced 50/50 split locked to single desktop viewport (zero scroll)
+   Color Balance:
+   55% White / Light Grey (#FFFFFF / #F5F7FA)
+   20% Primary Navy (#001848)
+   12% Metallic Silver (#A7A9AC)
+   8%  Gold (#D4A017)
+   5%  Charcoal (#1F2937)
+   ========================================================================== */
+
+.gmh-shell {
+  height: 100dvh;
+  max-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--gmh-white);
+  color: var(--gmh-charcoal);
+  overflow: hidden;
+}
+
+/* Precision Top Structural Rail */
+.gmh-top-rail {
+  height: 3px;
+  width: 100%;
+  background: var(--gmh-navy);
+  position: relative;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.gmh-top-rail::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 36%;
+  background: linear-gradient(
+    90deg,
+    var(--gmh-gold) 0%,
+    var(--gmh-gold-bright) 55%,
+    transparent 100%
+  );
+}
+
+/* Top Architectural Masthead */
+.gmh-masthead {
+  height: clamp(44px, 6vh, 54px);
+  padding: 0 clamp(20px, 4vw, 56px);
+  background: var(--gmh-white);
+  border-bottom: 1px solid var(--gmh-silver-line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.gmh-masthead-left {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gmh-charcoal-soft);
+}
+
+.gmh-masthead-mark {
+  width: 7px;
+  height: 7px;
+  background: var(--gmh-gold);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+.gmh-masthead-code {
+  font-weight: 700;
+  color: var(--gmh-navy);
+}
+
+.gmh-masthead-sep {
+  color: var(--gmh-silver);
+}
+
+.gmh-masthead-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.gmh-status-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--gmh-charcoal-soft);
+}
+
+.gmh-status-indicator {
+  width: 7px;
+  height: 7px;
+  border-radius: 1px;
+  background: var(--gmh-gold);
+  box-shadow: 0 0 0 0 rgba(212, 160, 23, 0.55);
+  animation: goldPulse 2.4s ease-out infinite;
+}
+
+.gmh-masthead-divider {
+  width: 1px;
+  height: 15px;
+  background: var(--gmh-silver-line);
+}
+
+.gmh-launch-chip {
+  font-weight: 700;
+  color: var(--gmh-navy);
+}
+
+.gmh-launch-chip span {
+  color: var(--gmh-gold);
+}
+
+/* ==========================================================================
+   MAIN BALANCED 50 / 50 ARCHITECTURAL STAGE
+   ========================================================================== */
+.gmh-stage {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* ==========================================================================
+   LEFT ZONE — Pure White Centered Luxury Brand Showcase
+   ========================================================================== */
+.gmh-editorial {
+  background: var(--gmh-white);
+  padding: clamp(24px, 4vh, 52px) clamp(24px, 4.5vw, 64px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  position: relative;
+}
+
+.gmh-brand-showcase {
+  width: 100%;
+  max-width: 490px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Commanding, Seamless Unboxed GMH Logo */
+.gmh-logo-wrap {
+  width: clamp(230px, min(28vw, 35vh), 340px);
+  overflow: hidden;
+  margin-bottom: clamp(16px, 2.6vh, 26px);
+  animation: revealUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.gmh-logo-img {
+  width: 100%;
+  height: auto;
+  margin-top: -4.2%;
+  margin-bottom: -9.2%;
+  filter: brightness(1.015) contrast(1.02);
+  mix-blend-mode: multiply;
+  user-select: none;
+}
+
+/* Metallic Silver & Gold Architectural Divider */
+.gmh-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 220px;
+  margin-bottom: clamp(16px, 2.5vh, 24px);
+  animation: revealUp 0.55s 0.08s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.gmh-ornament-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gmh-silver));
+}
+
+.gmh-ornament-line--right {
+  background: linear-gradient(90deg, var(--gmh-silver), transparent);
+}
+
+.gmh-ornament-diamond {
+  width: 7px;
+  height: 7px;
+  background: var(--gmh-gold);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+/* Refined Coming Soon Statement */
+.gmh-statement {
+  max-width: 450px;
+  margin-bottom: clamp(20px, 3vh, 30px);
+  animation: revealUp 0.55s 0.14s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.gmh-headline {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, min(2.25vw, 3.2vh), 2.05rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--gmh-navy);
+  margin: 0 0 10px;
+}
+
+.gmh-headline-gold {
+  color: var(--gmh-gold);
+}
+
+.gmh-description {
+  font-size: clamp(0.86rem, 1.35vh, 0.96rem);
+  line-height: 1.6;
+  color: var(--gmh-charcoal-soft);
+  margin: 0;
+}
+
+.gmh-description strong {
+  color: var(--gmh-navy);
+  font-weight: 600;
+}
+
+/* Executive Contact & GSTIN Card */
+.gmh-contact-block {
+  width: 100%;
+  animation: revealUp 0.55s 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.gmh-contact-card {
+  border: 1px solid var(--gmh-silver-line);
+  border-radius: 5px;
+  background: var(--gmh-white);
+  box-shadow: 0 18px 40px -24px rgba(0, 24, 72, 0.16);
+  overflow: hidden;
+  text-align: left;
+}
+
+.gmh-contact-top-bar {
+  height: 2px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--gmh-navy) 0%,
+    var(--gmh-gold) 50%,
+    var(--gmh-silver) 100%
+  );
+}
+
+.gmh-contact-grid {
+  display: grid;
+  grid-template-columns: 1.28fr 0.82fr;
+  border-bottom: 1px solid var(--gmh-silver-line);
+}
+
+.gmh-contact-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: clamp(12px, 1.8vh, 16px) 16px;
+  text-decoration: none;
+  color: inherit;
+  border-right: 1px solid var(--gmh-silver-line);
+  transition: background-color 0.2s ease;
+}
+
+.gmh-contact-link:last-child {
+  border-right: none;
+}
+
+.gmh-contact-link:hover {
+  background: var(--gmh-light-grey);
+}
+
+.gmh-contact-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 4px;
+  background: var(--gmh-light-grey);
+  border: 1px solid var(--gmh-silver-line);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gmh-navy);
+  flex-shrink: 0;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.gmh-contact-link:hover .gmh-contact-icon {
+  background: var(--gmh-navy);
+  border-color: var(--gmh-navy);
+  color: var(--gmh-gold-bright);
+}
+
+.gmh-contact-meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.gmh-contact-label {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gmh-silver);
+}
+
+.gmh-contact-value {
+  font-family: var(--font-display);
+  font-size: clamp(0.84rem, 1.05vw, 0.94rem);
+  font-weight: 600;
+  color: var(--gmh-navy);
+  white-space: nowrap;
+}
+
+.gmh-contact-value--mono {
+  font-family: var(--font-mono);
+  font-size: clamp(0.82rem, 1vw, 0.9rem);
+  letter-spacing: 0.04em;
+}
+
+.gmh-gstin-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: clamp(10px, 1.5vh, 13px) 16px;
+  background: var(--gmh-light-grey);
+}
+
+.gmh-gstin-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.gmh-gstin-badge {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gmh-white);
+  background: var(--gmh-navy);
+  padding: 3px 8px;
+  border-radius: 2px;
+}
+
+.gmh-gstin-value {
+  font-family: var(--font-mono);
+  font-size: clamp(0.82rem, 1.05vw, 0.9rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--gmh-navy);
+}
+
+.gmh-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--gmh-silver-line);
+  border-radius: 3px;
+  background: var(--gmh-white);
+  color: var(--gmh-charcoal);
+  padding: 5px 10px;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.gmh-copy-btn:hover {
+  border-color: var(--gmh-navy);
+  color: var(--gmh-navy);
+}
+
+.gmh-copy-btn.is-copied {
+  border-color: var(--gmh-gold);
+  background: var(--gmh-navy);
+  color: var(--gmh-gold-bright);
+}
+
+/* ==========================================================================
+   RIGHT ZONE — Light Grey Architectural Bay + Primary Navy Countdown Monolith
+   ========================================================================== */
+.gmh-countdown-stage {
+  position: relative;
+  background: var(--gmh-light-grey);
+  border-left: 1px solid var(--gmh-silver-line);
+  padding: clamp(18px, 3vh, 44px) clamp(24px, 3.8vw, 52px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.gmh-blueprint-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.gmh-monolith-wrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 468px;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 2vh, 18px);
+  animation: revealUp 0.65s 0.14s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Precision Outer Registration Frame with Gold Corner Brackets */
+.gmh-monolith-frame {
+  position: relative;
+  padding: 7px;
+}
+
+.gmh-corner {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.gmh-corner--tl {
+  top: 0;
+  left: 0;
+  border-top: 2px solid var(--gmh-gold);
+  border-left: 2px solid var(--gmh-gold);
+}
+
+.gmh-corner--tr {
+  top: 0;
+  right: 0;
+  border-top: 2px solid var(--gmh-silver);
+  border-right: 2px solid var(--gmh-silver);
+}
+
+.gmh-corner--bl {
+  bottom: 0;
+  left: 0;
+  border-bottom: 2px solid var(--gmh-silver);
+  border-left: 2px solid var(--gmh-silver);
+}
+
+.gmh-corner--br {
+  bottom: 0;
+  right: 0;
+  border-bottom: 2px solid var(--gmh-gold);
+  border-right: 2px solid var(--gmh-gold);
+}
+
+/* Primary Navy Architectural Monolith */
+.gmh-monolith {
+  position: relative;
+  background: linear-gradient(155deg, var(--gmh-navy) 0%, var(--gmh-navy-deep) 100%);
+  border: 1px solid rgba(167, 169, 172, 0.36);
+  border-radius: 4px;
+  box-shadow:
+    0 28px 60px -22px rgba(0, 24, 72, 0.4),
+    0 8px 20px -10px rgba(0, 24, 72, 0.22);
+  overflow: hidden;
+  color: var(--gmh-white);
+}
+
+/* Brushed Gold Precision Top Edge with subtle slow metallic glint */
+.gmh-monolith-edge {
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--gmh-silver) 0%,
+    var(--gmh-gold) 25%,
+    var(--gmh-gold-bright) 50%,
+    var(--gmh-gold) 75%,
+    var(--gmh-silver) 100%
+  );
+  background-size: 200% 100%;
+  animation: metalSheen 7s ease-in-out infinite;
+}
+
+/* Diagonal brushed reflection echoing the GMH emblem slash */
+.gmh-monolith::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    132deg,
+    transparent 43%,
+    rgba(255, 255, 255, 0.03) 48.5%,
+    rgba(212, 160, 23, 0.055) 50%,
+    transparent 55%
+  );
+}
+
+.gmh-monolith-head {
+  position: relative;
+  z-index: 1;
+  padding: clamp(14px, 2.2vh, 20px) clamp(18px, 2.2vw, 24px) clamp(12px, 1.8vh, 16px);
+  border-bottom: 1px solid rgba(167, 169, 172, 0.22);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.gmh-monolith-kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gmh-silver);
+  margin-bottom: 4px;
+}
+
+.gmh-monolith-date {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, min(1.85vw, 2.4vh), 1.5rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin: 0;
+  color: var(--gmh-white);
+}
+
+.gmh-monolith-date span {
+  color: var(--gmh-gold-bright);
+}
+
+.gmh-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 9px;
+  border: 1px solid rgba(212, 160, 23, 0.42);
+  border-radius: 2px;
+  background: rgba(212, 160, 23, 0.1);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--gmh-gold-bright);
+  flex-shrink: 0;
+}
+
+.gmh-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gmh-gold-bright);
+  animation: liveBlink 1s steps(2, start) infinite;
+}
+
+/* 2x2 Precision Chronograph Grid */
+.gmh-chrono-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.gmh-chrono-cell {
+  position: relative;
+  padding: clamp(16px, 2.6vh, 28px) clamp(18px, 2.2vw, 26px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: clamp(6px, 1.2vh, 10px);
+  border-right: 1px solid rgba(167, 169, 172, 0.2);
+  border-bottom: 1px solid rgba(167, 169, 172, 0.2);
+  transition: background-color 0.25s ease;
+}
+
+.gmh-chrono-cell:nth-child(2n) {
+  border-right: none;
+}
+
+.gmh-chrono-cell:nth-child(n + 3) {
+  border-bottom: none;
+}
+
+.gmh-chrono-cell:hover {
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.gmh-chrono-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.gmh-chrono-unit {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gmh-silver);
+}
+
+.gmh-chrono-index {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: rgba(167, 169, 172, 0.45);
+}
+
+.gmh-chrono-value {
+  font-family: var(--font-mono);
+  font-size: clamp(2.25rem, min(4vw, 6vh), 3.65rem);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--gmh-white);
+}
+
+.gmh-chrono-cell--seconds .gmh-chrono-value {
+  color: var(--gmh-gold-bright);
+}
+
+/* Live 60-Second Chronograph Sweep Bar */
+.gmh-seconds-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: rgba(167, 169, 172, 0.16);
+}
+
+.gmh-seconds-fill {
+  height: 100%;
+  background: var(--gmh-gold);
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Launched State */
+.gmh-launched-state {
+  position: relative;
+  z-index: 1;
+  padding: 40px 24px;
+  text-align: center;
+}
+
+.gmh-launched-state h3 {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  color: var(--gmh-gold-bright);
+  margin: 0 0 8px;
+}
+
+.gmh-launched-state p {
+  font-size: 0.9rem;
+  color: var(--gmh-silver);
+  margin: 0;
+}
+
+/* Monolith Progress Footer */
+.gmh-monolith-foot {
+  position: relative;
+  z-index: 1;
+  padding: clamp(12px, 1.8vh, 16px) clamp(18px, 2.2vw, 24px) clamp(14px, 2vh, 18px);
+  background: rgba(0, 10, 32, 0.48);
+  border-top: 1px solid rgba(167, 169, 172, 0.22);
+}
+
+.gmh-progress-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gmh-silver);
+  margin-bottom: 8px;
+}
+
+.gmh-progress-pct {
+  color: var(--gmh-gold-bright);
+  font-weight: 700;
+}
+
+.gmh-progress-track {
+  width: 100%;
+  height: 4px;
+  background: rgba(167, 169, 172, 0.22);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.gmh-progress-bar {
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--gmh-silver) 0%,
+    var(--gmh-gold) 45%,
+    var(--gmh-gold-bright) 100%
+  );
+  border-radius: 2px;
+  transition: width 0.6s ease;
+}
+
+/* Technical Spec Row beneath Monolith on #F5F7FA */
+.gmh-spec-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: clamp(10px, 1.5vh, 14px) 8px 0;
+  border-top: 1px solid var(--gmh-silver-line);
+}
+
+.gmh-spec-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.gmh-spec-key {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gmh-silver);
+}
+
+.gmh-spec-val {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--gmh-navy);
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+.gmh-footer {
+  height: clamp(40px, 5.2vh, 48px);
+  padding: 0 clamp(20px, 4vw, 56px);
+  background: var(--gmh-white);
+  border-top: 1px solid var(--gmh-silver-line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.75rem;
+  color: var(--gmh-charcoal-soft);
+  flex-shrink: 0;
+}
+
+.gmh-footer-left {
+  color: var(--gmh-charcoal);
+}
+
+.gmh-footer-right {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gmh-silver);
+}
+
+.gmh-footer-right strong {
+  color: var(--gmh-navy);
+}
+
+/* ==========================================================================
+   KEYFRAMES
+   ========================================================================== */
+@keyframes goldPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(212, 160, 23, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(212, 160, 23, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(212, 160, 23, 0);
+  }
+}
+
+@keyframes liveBlink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes metalSheen {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE (Allow natural scrolling on tablets, mobile, and ultra-short heights)
+   ========================================================================== */
+@media (max-width: 1024px), (max-height: 600px) {
+  .gmh-shell {
+    height: auto;
+    max-height: none;
+    min-height: 100svh;
+    overflow: visible;
+    overflow-x: clip;
+  }
+
+  .gmh-footer {
+    height: auto;
+    min-height: 48px;
+    padding: 12px clamp(20px, 4vw, 56px);
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 1024px) {
+  .gmh-stage {
+    grid-template-columns: 1fr;
+  }
+
+  .gmh-editorial {
+    padding: 40px 24px 36px;
+  }
+
+  .gmh-brand-showcase {
+    max-width: 560px;
+  }
+
+  .gmh-countdown-stage {
+    border-left: none;
+    border-top: 1px solid var(--gmh-silver-line);
+    padding: 36px 24px;
+  }
+
+  .gmh-monolith-wrap {
+    max-width: 560px;
+  }
+}
+
+@media (max-width: 640px) {
+  .gmh-masthead {
+    height: auto;
+    padding: 12px 18px;
+  }
+
+  .gmh-masthead-sep,
+  .gmh-masthead-sub,
+  .gmh-status-tag,
+  .gmh-masthead-divider {
+    display: none;
+  }
+
+  .gmh-logo-wrap {
+    width: 240px;
+  }
+
+  .gmh-contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gmh-contact-link {
+    border-right: none;
+    border-bottom: 1px solid var(--gmh-silver-line);
+  }
+
+  .gmh-contact-link:last-child {
+    border-bottom: none;
+  }
+
+  .gmh-gstin-row {
+    flex-wrap: wrap;
+  }
+
+  .gmh-spec-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .gmh-footer {
+    justify-content: center;
+    text-align: center;
+  }
+}
