@@ -1,0 +1,127 @@
+{
+  "id": "monel",
+  "name": "Monel",
+  "slug": "monel",
+  "shortDescription": "Nickel-copper alloys renowned for resistance to flowing seawater, hydrofluoric acid, alkalis, and marine biofouling.",
+  "fullDescription": "Global Metal Hub supplies Monel nickel-copper alloys (including Monel 400 and age-hardenable Monel K500) for offshore splash-zone cladding, marine pump shafting, valves, and chemical piping.",
+  "category": "nickel-and-superalloys",
+  "featured": false,
+  "displayOrder": 12,
+  "seo": {
+    "title": "Monel Supplier & Exporter — Monel 400 & K500 Pipes, Plates, Bars & Flanges | Global Metal Hub",
+    "description": "Industrial Monel 400 and Monel K500 nickel-copper alloys supplied in pipes, tubes, plates, sheets, round bars, fittings, and flanges."
+  },
+  "grades": [
+    {
+      "id": "monel-400",
+      "name": "Monel 400",
+      "slug": "400",
+      "materialId": "monel",
+      "shortDescription": "Solid-solution nickel-copper alloy prized for seawater, hydrofluoric acid, and refinery crude-distillation corrosion resistance.",
+      "description": "Monel 400 maintains strength and toughness from sub-zero to elevated temperatures while offering dependable resistance to rapidly flowing brackish water, seawater, and caustic media.",
+      "commonAliases": ["Alloy 400", "Monel Alloy 400"],
+      "applicableStandards": [],
+      "chemicalComposition": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "elements": []
+      },
+      "mechanicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "condition": null,
+        "notes": null,
+        "properties": []
+      },
+      "physicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "properties": []
+      },
+      "availableProducts": [
+        { "productTypeId": "pipe", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "tube", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "plate", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "sheet", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "round-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "wire", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "fittings", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "flanges", "applicableStandards": [], "supplyConditions": [] }
+      ],
+      "applications": [
+        "Offshore platform splash-zone sheathing and piping",
+        "Refinery crude overhead condensers and HF alkylation units",
+        "Marine valves, pumps, and seawater strainers"
+      ],
+      "industries": [
+        "Marine & Offshore",
+        "Oil & Gas",
+        "Chemical Processing",
+        "Petrochemical"
+      ],
+      "relatedGrades": ["monel-k500", "nickel-200", "brass-c46400"],
+      "seo": {
+        "title": "Monel 400 — Marine & Chemical Pipes, Plates, Bars & Flanges | Global Metal Hub",
+        "description": "Industrial Monel 400 supplied in pipes, tubes, plates, sheets, round bars, wire, fittings, and flanges for marine and refinery applications."
+      },
+      "featured": true,
+      "displayOrder": 1
+    },
+    {
+      "id": "monel-k500",
+      "name": "Monel K500",
+      "slug": "k500",
+      "materialId": "monel",
+      "shortDescription": "Precipitation-hardened nickel-copper alloy combining Monel 400 corrosion resistance with substantially higher strength and hardness.",
+      "description": "Monel K500 adds aluminum and titanium for age-hardening capability, making it a primary choice for marine propeller shafts, pump shafts, non-magnetic drill collars, and valve trim.",
+      "commonAliases": ["Alloy K500", "Monel Alloy K-500"],
+      "applicableStandards": [],
+      "chemicalComposition": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "elements": []
+      },
+      "mechanicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "condition": null,
+        "notes": null,
+        "properties": []
+      },
+      "physicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "properties": []
+      },
+      "availableProducts": [
+        { "productTypeId": "round-bar", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "flat-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "hex-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "plate", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "pipe", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "flanges", "applicableStandards": [], "supplyConditions": [] }
+      ],
+      "applications": [
+        "Marine pump and propeller shafts",
+        "Oilfield non-magnetic drill collars and valve stems",
+        "High-strength marine fasteners and springs"
+      ],
+      "industries": [
+        "Marine & Offshore",
+        "Oil & Gas",
+        "Heavy Engineering"
+      ],
+      "relatedGrades": ["monel-400", "inconel-718"],
+      "seo": {
+        "title": "Monel K500 — High-Strength Bars, Plates, Pipes & Flanges | Global Metal Hub",
+        "description": "Age-hardenable Monel K500 supplied in round bars, flat bars, hex bars, plates, pipes, and flanges for marine and oilfield shafting."
+      },
+      "featured": false,
+      "displayOrder": 2
+    }
+  ]
+}

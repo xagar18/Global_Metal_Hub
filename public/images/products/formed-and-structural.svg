@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" width="800" height="540" role="img" aria-label="Industrial seamless rolled rings, blanked metal circles, and heavy structural steel sections">
+  <defs>
+    <linearGradient id="strBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#001033" />
+      <stop offset="100%" stop-color="#072258" />
+    </linearGradient>
+    <linearGradient id="strMetal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="48%" stop-color="#C5CBD4" />
+      <stop offset="100%" stop-color="#556072" />
+    </linearGradient>
+    <pattern id="strGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#A7A9AC" stroke-opacity="0.14" stroke-width="1" />
+    </pattern>
+  </defs>
+  <rect width="800" height="540" fill="url(#strBg)" />
+  <rect width="800" height="540" fill="url(#strGrid)" />
+  <rect width="800" height="5" fill="#D4A017" />
+
+  <!-- Seamless Forged Ring & Disc (Left) -->
+  <g transform="translate(245, 270)">
+    <circle r="142" fill="none" stroke="url(#strMetal)" stroke-width="40" />
+    <circle r="162" fill="none" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="1.8" />
+    <circle r="122" fill="none" stroke="#D4A017" stroke-width="2.5" />
+    <circle r="76" fill="url(#strMetal)" stroke="#FFFFFF" stroke-width="2" />
+    <line x1="-60" y1="0" x2="60" y2="0" stroke="#001848" stroke-dasharray="5 5" stroke-width="1.5" />
+    <line x1="0" y1="-60" x2="0" y2="60" stroke="#001848" stroke-dasharray="5 5" stroke-width="1.5" />
+  </g>
+
+  <!-- Structural I-Beam & Angle Profiles (Right) -->
+  <g transform="translate(490, 128)">
+    <path d="M 0 0 H 196 V 34 H 116 V 246 H 196 V 280 H 0 V 246 H 80 V 34 H 0 Z" fill="url(#strMetal)" stroke="#FFFFFF" stroke-width="2.2" />
+    <line x1="98" y1="34" x2="98" y2="246" stroke="#D4A017" stroke-width="2.5" />
+  </g>
+
+  <g stroke="#D4A017" stroke-width="1.5" fill="none" stroke-opacity="0.8">
+    <path d="M 30 56 L 30 32 L 54 32" />
+    <path d="M 770 484 L 770 508 L 746 508" />
+  </g>
+</svg>

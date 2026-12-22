@@ -1,0 +1,34 @@
+{
+  "eyebrow": "Contact & Export Desk",
+  "heading": "Contact Global Metal Hub",
+  "lead": "Connect directly with our industrial trading and export sales desk for quotations, bill-of-materials reviews, technical datasheets, and international supply coordination.",
+  "salesDeskNote": "Share your material category, grade designation, product form, dimensions, quantity, and delivery destination using the structured enquiry form or verified direct contact channels below.",
+  "businessAddress": {
+    "verified": true,
+    "line1": "Floor No. 1, First Floor, Room No. 13, Plot No. 44, Chaurasia Bhavan",
+    "line2": "Durgadevi Street, Girgaon, 2nd Kumbharwada",
+    "city": "Mumbai",
+    "state": "Maharashtra",
+    "postalCode": "400004",
+    "country": "India",
+    "fullAddress": "Floor No. 1, First Floor, Room No. 13, Plot No. 44, Chaurasia Bhavan, Durgadevi Street, Girgaon, 2nd Kumbharwada, Mumbai, Maharashtra – 400004, India.",
+    "todo": "Verified from GST Registration Certificate (GSTIN: 27CBYPC3668K1ZW)."
+  },
+  "whatsapp": {
+    "verified": false,
+    "number": null,
+    "display": null,
+    "todo": "TODO: Confirm a verified WhatsApp Business phone number (international format without +) to enable the WhatsApp enquiry CTA."
+  },
+  "googleMaps": {
+    "verified": false,
+    "embedUrl": null,
+    "directionsUrl": null,
+    "todo": "TODO: Add verified Google Maps embed URL and directions link once the official business address is verified."
+  },
+  "businessHours": {
+    "verified": false,
+    "label": null,
+    "todo": "TODO: Add verified office hours and timezone (e.g., Mon–Sat, 9:30 AM – 6:30 PM IST)."
+  }
+}

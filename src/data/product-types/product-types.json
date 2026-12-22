@@ -1,0 +1,137 @@
+[
+  {
+    "id": "pipe",
+    "name": "Pipes",
+    "singularName": "Pipe",
+    "slug": "pipes",
+    "description": "Industrial seamless and welded pipes supplied for fluid transport, process piping, and high-pressure industrial networks.",
+    "category": "tubular",
+    "displayOrder": 1
+  },
+  {
+    "id": "tube",
+    "name": "Tubes",
+    "singularName": "Tube",
+    "slug": "tubes",
+    "description": "Precision-dimensioned tubes for heat exchangers, instrumentation lines, condensers, boilers, and mechanical assemblies.",
+    "category": "tubular",
+    "displayOrder": 2
+  },
+  {
+    "id": "plate",
+    "name": "Plates",
+    "singularName": "Plate",
+    "slug": "plates",
+    "description": "Heavy-gauge flat-rolled plates engineered for pressure vessels, storage tanks, heavy fabrication, and structural applications.",
+    "category": "flat-rolled",
+    "displayOrder": 3
+  },
+  {
+    "id": "sheet",
+    "name": "Sheets",
+    "singularName": "Sheet",
+    "slug": "sheets",
+    "description": "Thin-to-medium gauge flat sheets suited for precision forming, cladding, fabrication, and industrial enclosures.",
+    "category": "flat-rolled",
+    "displayOrder": 4
+  },
+  {
+    "id": "coil",
+    "name": "Coils",
+    "singularName": "Coil",
+    "slug": "coils",
+    "description": "Continuous rolled coils and slit strips supplied for high-volume stamping, roll forming, and automated fabrication lines.",
+    "category": "flat-rolled",
+    "displayOrder": 5
+  },
+  {
+    "id": "round-bar",
+    "name": "Round Bars",
+    "singularName": "Round Bar",
+    "slug": "round-bars",
+    "description": "Solid cylindrical bars for CNC machining, shafts, fasteners, pump components, valves, and precision turned parts.",
+    "category": "long-products",
+    "displayOrder": 6
+  },
+  {
+    "id": "flat-bar",
+    "name": "Flat Bars",
+    "singularName": "Flat Bar",
+    "slug": "flat-bars",
+    "description": "Rectangular cross-section bars used in supports, frames, brackets, baseplates, and general industrial fabrication.",
+    "category": "long-products",
+    "displayOrder": 7
+  },
+  {
+    "id": "square-bar",
+    "name": "Square Bars",
+    "singularName": "Square Bar",
+    "slug": "square-bars",
+    "description": "Solid square-section bars for machined components, keys, structural frames, and heavy mechanical assemblies.",
+    "category": "long-products",
+    "displayOrder": 8
+  },
+  {
+    "id": "hex-bar",
+    "name": "Hex Bars",
+    "singularName": "Hex Bar",
+    "slug": "hex-bars",
+    "description": "Hexagonal-section bars engineered for manufacturing nuts, bolts, couplings, hose fittings, and machined fasteners.",
+    "category": "long-products",
+    "displayOrder": 9
+  },
+  {
+    "id": "wire",
+    "name": "Wire",
+    "singularName": "Wire",
+    "slug": "wire",
+    "description": "Drawn industrial wire in spools or coils for welding consumables, springs, wire mesh, fasteners, and electrical uses.",
+    "category": "long-products",
+    "displayOrder": 10
+  },
+  {
+    "id": "fittings",
+    "name": "Fittings",
+    "singularName": "Fitting",
+    "slug": "fittings",
+    "description": "Butt-weld, socket-weld, and threaded pipe fittings including elbows, tees, reducers, and caps for process piping systems.",
+    "category": "piping-components",
+    "displayOrder": 11
+  },
+  {
+    "id": "flanges",
+    "name": "Flanges",
+    "singularName": "Flange",
+    "slug": "flanges",
+    "description": "Forged and plate flanges including weld-neck, slip-on, blind, socket-weld, and lap-joint configurations for bolted piping joints.",
+    "category": "piping-components",
+    "displayOrder": 12
+  },
+  {
+    "id": "circle",
+    "name": "Circles",
+    "singularName": "Circle",
+    "slug": "circles",
+    "description": "Precision-blanked circular discs used for deep drawing, spun components, tank heads, utensils, and industrial disc parts.",
+    "category": "formed-and-structural",
+    "displayOrder": 13
+  },
+  {
+    "id": "ring",
+    "name": "Rings",
+    "singularName": "Ring",
+    "slug": "rings",
+    "description": "Rolled, forged, or machined seamless rings for bearing races, gear blanks, flange rings, and heavy industrial rotating equipment.",
+    "category": "formed-and-structural",
+    "displayOrder": 14
+  },
+  {
+    "id": "structural-sections",
+    "name": "Structural Sections",
+    "singularName": "Structural Section",
+    "slug": "structural-sections",
+    "description": "Angles, channels, beams, and extruded profiles for load-bearing industrial frameworks, platforms, and structural fabrication.",
+    "category": "formed-and-structural",
+    "displayOrder": 15
+  }
+]

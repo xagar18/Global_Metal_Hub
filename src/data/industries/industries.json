@@ -1,0 +1,78 @@
+{
+  "eyebrow": "Sectors Served",
+  "heading": "Industries We Supply Worldwide",
+  "lead": "Global Metal Hub supplies industrial ferrous, non-ferrous, and corrosion-resistant alloys tailored to the operating environments of global process, energy, marine, and engineering sectors.",
+  "introNote": "Every material category and grade listed under each industry below is resolved directly from our central product database. No unverified project references or client claims are published.",
+  "sectors": [
+    {
+      "id": "oil-and-gas",
+      "name": "Oil & Gas",
+      "catalogIndustryKeys": ["Oil & Gas"],
+      "summary": "Upstream, midstream, and downstream hydrocarbon operations demand materials engineered for high pressure, sour-gas exposure, thermal cycling, and offshore corrosion.",
+      "materialRequirementsNote": "Commonly requires seamless line and process pipes, instrumentation tubes, pressure-vessel plates, forged flanges, fittings, and high-strength bar stock across carbon, alloy, duplex, super duplex, and nickel-base superalloys."
+    },
+    {
+      "id": "petrochemical",
+      "name": "Petrochemical",
+      "catalogIndustryKeys": ["Petrochemical"],
+      "summary": "Refineries and petrochemical complexes rely on heat-resistant, stabilized, and corrosion-resistant alloys for reformers, crackers, distillation units, and process piping.",
+      "materialRequirementsNote": "Supported by stabilized austenitic stainless steels, chrome-moly alloy piping, high-temperature Incoloy and Inconel alloys, and boiler-quality carbon steel plates."
+    },
+    {
+      "id": "chemical-processing",
+      "name": "Chemical Processing",
+      "catalogIndustryKeys": ["Chemical Processing"],
+      "summary": "Chemical plants handling oxidizing acids, reducing acids, caustics, and chloride-bearing streams require precise grade selection to prevent localized pitting and stress corrosion cracking.",
+      "materialRequirementsNote": "Supported across austenitic and super-austenitic stainless steels, duplex/super duplex steels, commercially pure nickel, Hastelloy, Incoloy, and commercially pure titanium."
+    },
+    {
+      "id": "power-generation",
+      "name": "Power Generation",
+      "catalogIndustryKeys": ["Power Generation"],
+      "summary": "Thermal, combined-cycle, and industrial power plants require creep-resistant high-temperature piping, condenser tubing, and heavy structural plates.",
+      "materialRequirementsNote": "Supported by chrome-moly alloy steel piping (P11, P22), high-temperature carbon steel piping, stabilized stainless steels, copper busbars, and titanium condenser tubing."
+    },
+    {
+      "id": "water-treatment",
+      "name": "Water Treatment & Desalination",
+      "catalogIndustryKeys": ["Desalination & Water Treatment"],
+      "summary": "Reverse-osmosis desalination plants, seawater intake systems, and industrial effluent treatment lines require strong chloride pitting and crevice corrosion resistance.",
+      "materialRequirementsNote": "Supported by molybdenum-bearing stainless steel (SS 316L, 254 SMO), duplex and super duplex steels, and corrosion-immune commercially pure Titanium Grade 2."
+    },
+    {
+      "id": "construction-infrastructure",
+      "name": "Construction & Infrastructure",
+      "catalogIndustryKeys": ["EPC & Infrastructure", "Architecture & Construction"],
+      "summary": "Industrial plants, pipe racks, bridges, commercial architecture, and heavy civil structures require reliable structural strength, weldability, and atmospheric durability.",
+      "materialRequirementsNote": "Supported by structural carbon steel plates and sections, architectural aluminium extrusions (6061, 6063, 6082), austenitic stainless steel sheets/bars, and copper grounding conductors."
+    },
+    {
+      "id": "pharmaceutical",
+      "name": "Pharmaceutical",
+      "catalogIndustryKeys": ["Pharmaceutical"],
+      "summary": "Pharmaceutical and fine-chemical manufacturing environments require cleanability, weld integrity, and corrosion resistance across process vessels and hygienic transfer piping.",
+      "materialRequirementsNote": "Supported by low-carbon austenitic stainless steels (SS 304L, SS 316L) and corrosion-resistant Hastelloy alloys for aggressive synthesis steps."
+    },
+    {
+      "id": "food-processing",
+      "name": "Food Processing & Beverage",
+      "catalogIndustryKeys": ["Food & Beverage"],
+      "summary": "Food, dairy, and beverage handling equipment relies on non-contaminating, easily sanitized, and formable corrosion-resistant surfaces.",
+      "materialRequirementsNote": "Supported by austenitic stainless steel sheets, plates, coils, circles, pipes, and tubes (SS 304, SS 304L) alongside commercially pure aluminium and nickel grades."
+    },
+    {
+      "id": "marine-shipbuilding",
+      "name": "Marine & Shipbuilding",
+      "catalogIndustryKeys": ["Marine & Offshore"],
+      "summary": "Marine vessels, offshore platforms, and coastal equipment face constant saltwater spray, splash-zone exposure, and mechanical wave loading.",
+      "materialRequirementsNote": "Supported by marine aluminium alloys (5052, 5083), naval brass (C46400), Monel nickel-copper alloys, duplex/super duplex stainless steels, and titanium."
+    },
+    {
+      "id": "engineering-fabrication",
+      "name": "Engineering & Fabrication",
+      "catalogIndustryKeys": ["Heavy Engineering", "Heavy Fabrication", "Precision Machining"],
+      "summary": "Machinery builders, CNC machine shops, and heavy fabricators require consistent machinability, dimensional availability, and versatile bar, plate, and ring stock.",
+      "materialRequirementsNote": "Supported across engineering alloy steels (4140, 4340), structural carbon steel, aluminium 6061/6082/7075, free-machining brass (C36000), and forged titanium and superalloy rings."
+    }
+  ]
+}

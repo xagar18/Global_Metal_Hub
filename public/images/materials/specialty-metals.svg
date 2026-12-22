@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" width="800" height="540" role="img" aria-label="Specialty titanium aerospace rings, precision solid round bars, plates, and corrosion-immune condenser tubing">
+  <defs>
+    <linearGradient id="tiBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#001033" />
+      <stop offset="100%" stop-color="#08245E" />
+    </linearGradient>
+    <linearGradient id="tiFinish" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5F7FA" />
+      <stop offset="48%" stop-color="#B5BAC2" />
+      <stop offset="100%" stop-color="#5B6472" />
+    </linearGradient>
+    <pattern id="tiGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#A7A9AC" stroke-opacity="0.14" stroke-width="1" />
+    </pattern>
+  </defs>
+  <rect width="800" height="540" fill="url(#tiBg)" />
+  <rect width="800" height="540" fill="url(#tiGrid)" />
+  <rect x="0" y="0" width="800" height="5" fill="#D4A017" />
+
+  <!-- Aerospace Precision Forged Ring (Center-Right) -->
+  <g transform="translate(495, 250)">
+    <circle r="144" fill="none" stroke="url(#tiFinish)" stroke-width="34" />
+    <circle r="161" fill="none" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="1.5" />
+    <circle r="127" fill="none" stroke="#D4A017" stroke-width="2.2" />
+    <circle r="76" fill="none" stroke="#A7A9AC" stroke-opacity="0.45" stroke-dasharray="8 6" stroke-width="1.5" />
+    <line x1="-180" y1="0" x2="180" y2="0" stroke="#A7A9AC" stroke-opacity="0.22" />
+    <line x1="0" y1="-180" x2="0" y2="180" stroke="#A7A9AC" stroke-opacity="0.22" />
+  </g>
+
+  <!-- Precision Titanium Round Bars & Condenser Tubes (Left) -->
+  <g transform="translate(185, 195)">
+    <circle cx="0" cy="0" r="46" fill="url(#tiFinish)" stroke="#FFFFFF" stroke-width="2" />
+    <circle cx="0" cy="0" r="14" fill="#D4A017" />
+    <circle cx="0" cy="126" r="46" fill="url(#tiFinish)" stroke="#FFFFFF" stroke-width="2" />
+    <circle cx="0" cy="126" r="28" fill="#001033" stroke="#D4A017" stroke-width="1.8" />
+    <rect x="-56" y="206" width="560" height="20" fill="url(#tiFinish)" stroke="#FFFFFF" stroke-opacity="0.6" />
+    <line x1="-56" y1="206" x2="504" y2="206" stroke="#D4A017" stroke-width="2.5" />
+  </g>
+
+  <g stroke="#D4A017" stroke-width="1.5" fill="none" stroke-opacity="0.75">
+    <path d="M 30 56 L 30 32 L 54 32" />
+    <path d="M 770 484 L 770 508 L 746 508" />
+  </g>
+</svg>

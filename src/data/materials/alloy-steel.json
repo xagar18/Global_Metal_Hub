@@ -1,0 +1,227 @@
+{
+  "id": "alloy-steel",
+  "name": "Alloy Steel",
+  "slug": "alloy-steel",
+  "shortDescription": "Chromium-molybdenum and engineering alloy steels engineered for high-temperature power piping, heavy shafting, and high-stress components.",
+  "fullDescription": "Global Metal Hub supplies chrome-moly piping grades and quenched-and-tempered engineering alloy steels tailored to power plants, refineries, oilfield tooling, and heavy mechanical engineering.",
+  "category": "carbon-and-alloy-steel",
+  "featured": true,
+  "displayOrder": 5,
+  "seo": {
+    "title": "Alloy Steel Supplier & Exporter — P11, P22, 4140 & 4340 | Global Metal Hub",
+    "description": "Source industrial alloy steel grades including P11, P22, 4140, and 4340 in pipes, tubes, plates, bars, fittings, and flanges."
+  },
+  "grades": [
+    {
+      "id": "as-p11",
+      "name": "Alloy Steel P11",
+      "slug": "p11",
+      "materialId": "alloy-steel",
+      "shortDescription": "Chromium-molybdenum alloy steel piping grade used in elevated-temperature power generation and refinery service.",
+      "description": "Alloy Steel P11 is a chrome-molybdenum grade engineered for high-temperature steam, superheater, and refinery process piping requiring sustained creep strength.",
+      "commonAliases": ["A335 P11", "Grade P11"],
+      "applicableStandards": [],
+      "chemicalComposition": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "elements": []
+      },
+      "mechanicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "condition": null,
+        "notes": null,
+        "properties": []
+      },
+      "physicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "properties": []
+      },
+      "availableProducts": [
+        { "productTypeId": "pipe", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "tube", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "fittings", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "flanges", "applicableStandards": [], "supplyConditions": [] }
+      ],
+      "applications": [
+        "Power plant steam lines and boiler piping",
+        "Refinery heater and process headers",
+        "High-temperature heat exchanger piping"
+      ],
+      "industries": [
+        "Power Generation",
+        "Oil & Gas",
+        "Petrochemical"
+      ],
+      "relatedGrades": ["as-p22", "cs-a106-b"],
+      "seo": {
+        "title": "Alloy Steel P11 — High-Temperature Pipes, Tubes, Fittings & Flanges | Global Metal Hub",
+        "description": "Industrial Alloy Steel P11 supplied in pipes, tubes, fittings, and flanges for power generation and refinery service."
+      },
+      "featured": true,
+      "displayOrder": 1
+    },
+    {
+      "id": "as-p22",
+      "name": "Alloy Steel P22",
+      "slug": "p22",
+      "materialId": "alloy-steel",
+      "shortDescription": "Higher-chromium-molybdenum alloy steel piping grade designed for high-pressure steam and refinery heat transfer lines.",
+      "description": "Alloy Steel P22 offers elevated creep rupture resistance and high-temperature strength for critical thermal power and petrochemical piping circuits.",
+      "commonAliases": ["A335 P22", "Grade P22"],
+      "applicableStandards": [],
+      "chemicalComposition": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "elements": []
+      },
+      "mechanicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "condition": null,
+        "notes": null,
+        "properties": []
+      },
+      "physicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "properties": []
+      },
+      "availableProducts": [
+        { "productTypeId": "pipe", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "tube", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "fittings", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "flanges", "applicableStandards": [], "supplyConditions": [] }
+      ],
+      "applications": [
+        "Main steam and reheat piping in power stations",
+        "High-pressure refinery piping systems",
+        "Superheater headers and manifolds"
+      ],
+      "industries": [
+        "Power Generation",
+        "Oil & Gas",
+        "Petrochemical"
+      ],
+      "relatedGrades": ["as-p11", "cs-a106-b"],
+      "seo": {
+        "title": "Alloy Steel P22 — Chrome-Moly Pipes, Tubes, Fittings & Flanges | Global Metal Hub",
+        "description": "Industrial Alloy Steel P22 supplied in pipes, tubes, fittings, and flanges for high-pressure power and petrochemical plants."
+      },
+      "featured": true,
+      "displayOrder": 2
+    },
+    {
+      "id": "as-4140",
+      "name": "Alloy Steel 4140",
+      "slug": "4140",
+      "materialId": "alloy-steel",
+      "shortDescription": "Versatile chromium-molybdenum engineering alloy steel prized for toughness, hardenability, and wear resistance.",
+      "description": "Alloy Steel 4140 is a widely used engineering bar and plate alloy selected for oilfield tooling, heavy shafts, gears, studs, and high-load mechanical components.",
+      "commonAliases": ["AISI 4140", "42CrMo4"],
+      "applicableStandards": [],
+      "chemicalComposition": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "elements": []
+      },
+      "mechanicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "condition": null,
+        "notes": null,
+        "properties": []
+      },
+      "physicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "properties": []
+      },
+      "availableProducts": [
+        { "productTypeId": "round-bar", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "flat-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "hex-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "plate", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "ring", "applicableStandards": [], "supplyConditions": [] }
+      ],
+      "applications": [
+        "Oilfield drill collars and downhole tooling",
+        "Drive shafts, spindles, gears, and axles",
+        "High-strength industrial fasteners and couplings"
+      ],
+      "industries": [
+        "Oil & Gas",
+        "Heavy Engineering",
+        "Automotive & Transport",
+        "Mining & Machinery"
+      ],
+      "relatedGrades": ["as-4340", "cs-a36"],
+      "seo": {
+        "title": "Alloy Steel 4140 — Round Bars, Flat Bars, Plates & Rings | Global Metal Hub",
+        "description": "Industrial Alloy Steel 4140 supplied in round bars, flat bars, hex bars, plates, and forged rings for oilfield and mechanical engineering."
+      },
+      "featured": false,
+      "displayOrder": 3
+    },
+    {
+      "id": "as-4340",
+      "name": "Alloy Steel 4340",
+      "slug": "4340",
+      "materialId": "alloy-steel",
+      "shortDescription": "Nickel-chromium-molybdenum ultra-high-strength alloy steel for severe impact and fatigue-loaded shafts and forgings.",
+      "description": "Alloy Steel 4340 delivers high hardenability, impact toughness, and fatigue strength across heavy-section bars and plates used in aerospace, defense, and heavy power transmission.",
+      "commonAliases": ["AISI 4340", "34CrNiMo6"],
+      "applicableStandards": [],
+      "chemicalComposition": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "elements": []
+      },
+      "mechanicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "condition": null,
+        "notes": null,
+        "properties": []
+      },
+      "physicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "properties": []
+      },
+      "availableProducts": [
+        { "productTypeId": "round-bar", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "flat-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "plate", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "ring", "applicableStandards": [], "supplyConditions": [] }
+      ],
+      "applications": [
+        "Heavy power-transmission shafts and gears",
+        "Aerospace landing-gear and structural components",
+        "High-load hydraulic and oilfield forgings"
+      ],
+      "industries": [
+        "Aerospace",
+        "Heavy Engineering",
+        "Oil & Gas",
+        "Defense & Industrial Machinery"
+      ],
+      "relatedGrades": ["as-4140", "ti-grade-5"],
+      "seo": {
+        "title": "Alloy Steel 4340 — High-Strength Round Bars, Plates & Rings | Global Metal Hub",
+        "description": "Industrial Alloy Steel 4340 supplied in round bars, flat bars, plates, and rings for heavy-load structural and rotating assemblies."
+      },
+      "featured": false,
+      "displayOrder": 4
+    }
+  ]
+}

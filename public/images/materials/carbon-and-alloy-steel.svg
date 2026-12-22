@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" width="800" height="540" role="img" aria-label="Carbon and alloy steel heavy line pipes, pressure vessel plates, and structural beams">
+  <defs>
+    <linearGradient id="csBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#001033" />
+      <stop offset="100%" stop-color="#112246" />
+    </linearGradient>
+    <linearGradient id="csMetal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C8CED6" />
+      <stop offset="50%" stop-color="#7B8494" />
+      <stop offset="100%" stop-color="#2D3748" />
+    </linearGradient>
+    <pattern id="csGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#A7A9AC" stroke-opacity="0.14" stroke-width="1" />
+    </pattern>
+  </defs>
+  <rect width="800" height="540" fill="url(#csBg)" />
+  <rect width="800" height="540" fill="url(#csGrid)" />
+  <rect x="0" y="0" width="800" height="5" fill="#D4A017" />
+
+  <!-- Structural I-Beam Profile (Right) -->
+  <g transform="translate(500, 118)">
+    <polygon points="0,0 180,0 230,-30 50,-30" fill="#A7A9AC" opacity="0.65" />
+    <path d="M 0 0 H 180 V 32 H 108 V 224 H 180 V 256 H 0 V 224 H 72 V 32 H 0 Z" fill="url(#csMetal)" stroke="#EEF2F6" stroke-width="2" />
+    <line x1="90" y1="32" x2="90" y2="224" stroke="#D4A017" stroke-width="2.2" />
+  </g>
+
+  <!-- Heavy Line-Pipe Cross-Section (Left Foreground) -->
+  <g transform="translate(230, 265)">
+    <path d="M 0 -92 L 220 -148 L 220 36 L 0 92 Z" fill="url(#csMetal)" opacity="0.82" />
+    <circle r="92" fill="url(#csMetal)" stroke="#FFFFFF" stroke-width="2.5" />
+    <circle r="60" fill="#001033" stroke="#A7A9AC" stroke-width="2" />
+    <circle r="50" fill="none" stroke="#D4A017" stroke-width="2" stroke-dasharray="10 6" />
+  </g>
+
+  <!-- Boiler & Pressure Vessel Heavy Plate Slabs -->
+  <g transform="translate(86, 412)">
+    <rect x="0" y="34" width="628" height="22" fill="#2A3A57" stroke="#A7A9AC" stroke-opacity="0.55" />
+    <rect x="0" y="0" width="628" height="24" fill="url(#csMetal)" stroke="#EEF2F6" stroke-opacity="0.7" />
+    <line x1="0" y1="0" x2="628" y2="0" stroke="#D4A017" stroke-width="2.5" />
+  </g>
+
+  <g stroke="#D4A017" stroke-width="1.5" fill="none" stroke-opacity="0.75">
+    <path d="M 30 56 L 30 32 L 54 32" />
+    <path d="M 770 484 L 770 508 L 746 508" />
+  </g>
+</svg>

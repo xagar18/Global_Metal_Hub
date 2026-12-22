@@ -1,0 +1,56 @@
+{
+  "eyebrow": "Quality & Documentation",
+  "heading": "Quality Focus, Traceability & Technical Documentation",
+  "lead": "Global Metal Hub approaches industrial metal supply with strict attention to grade verification, material documentation, and order-specific inspection coordination.",
+  "overviewParagraphs": [
+    "As an industrial supplier, stockist, and exporter, Global Metal Hub supports buyer quality assurance workflows by aligning sourced materials to confirmed order standards and coordinating required mill and inspection paperwork prior to shipment.",
+    "We do not publish unverified accreditation badges, unconfirmed lab claims, or fabricated quality credentials. Every standard, test report, and third-party inspection requirement is confirmed explicitly against your enquiry and purchase order."
+  ],
+  "pillars": [
+    {
+      "id": "material-traceability",
+      "index": "01",
+      "title": "Material Traceability",
+      "description": "Heat-number marking, batch identification, and packing-list cross-referencing are coordinated across sourced material lots where applicable to the ordered specification."
+    },
+    {
+      "id": "mill-test-certificates",
+      "index": "02",
+      "title": "Mill Test Certificates (MTC)",
+      "description": "Manufacturer Mill Test Certificates documenting heat numbers, chemical composition analysis, and mechanical test results are supplied alongside dispatches when specified in the order."
+    },
+    {
+      "id": "inspection-documentation",
+      "index": "03",
+      "title": "Inspection & Testing Documentation",
+      "description": "Coordination with buyer representatives or nominated third-party inspection agencies for visual, dimensional, PMI, ultrasonic, radiographic, or mechanical witness testing where required by contract."
+    },
+    {
+      "id": "applicable-standards",
+      "index": "04",
+      "title": "Applicable Material Standards",
+      "description": "Orders are reviewed and quoted against customer-specified ASTM, ASME, EN, DIN, API, JIS, or IS standards strictly matching the chosen grade and product form."
+    },
+    {
+      "id": "documentation-support",
+      "index": "05",
+      "title": "Export & Quality Documentation Support",
+      "description": "Structured commercial and technical document dossiers—including commercial invoices, packing lists, certificates of origin, and MTCs—prepared cleanly for domestic and international customs clearance."
+    }
+  ],
+  "standardsNote": {
+    "heading": "International Specification Frameworks",
+    "summary": "Applicable standards are never assumed universally across all grades or forms. Confirm your required governing specification at enquiry stage from frameworks such as:",
+    "standardFamilies": [
+      { "code": "ASTM / ASME", "name": "American Society for Testing & Materials / Boiler & Pressure Vessel Code", "scope": "Widely specified for process pipes, heat-exchanger tubes, plates, bars, fittings, and forged flanges." },
+      { "code": "EN / DIN", "name": "European Norms & German Industrial Standards", "scope": "Common across European EPC, structural engineering, pressure equipment, and material test certification (e.g., EN 10204)." },
+      { "code": "API", "name": "American Petroleum Institute", "scope": "Governing framework for hydrocarbon line pipes and oilfield tubular specifications." },
+      { "code": "JIS / IS", "name": "Japanese & Indian National Standards", "scope": "Specified across regional infrastructure, automotive, fabrication, and domestic industrial projects." }
+    ]
+  },
+  "certifications": {
+    "verified": false,
+    "items": [],
+    "todo": "TODO: Add verified company certifications (e.g., ISO 9001 certificate number, registrar, validity dates) once officially supplied by Global Metal Hub. Do not add unverified certifications."
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "id": "brass",
+  "name": "Brass",
+  "slug": "brass",
+  "shortDescription": "Copper-zinc brass alloys prized for machinability, formability, low friction, and corrosion resistance in fittings and marine hardware.",
+  "fullDescription": "Global Metal Hub supplies industrial brass alloys covering cartridge brass for forming, free-machining brass for high-speed turned components, and naval brass for seawater-resistant marine applications.",
+  "category": "non-ferrous-metals",
+  "featured": false,
+  "displayOrder": 7,
+  "seo": {
+    "title": "Brass Supplier & Exporter — C26000, C36000 & C46400 Bars, Sheets & Tubes | Global Metal Hub",
+    "description": "Source industrial brass alloys including C26000, C36000, and C46400 in round bars, hex bars, sheets, plates, tubes, wire, and fittings."
+  },
+  "grades": [
+    {
+      "id": "brass-c26000",
+      "name": "Brass C26000",
+      "slug": "c26000",
+      "materialId": "brass",
+      "shortDescription": "Cartridge brass alloy valued for superior cold workability, ductility, and clean deep-drawing performance.",
+      "description": "Brass C26000 combines ductility and strength for deep-drawn shells, radiator cores, electrical terminals, and formed industrial hardware.",
+      "commonAliases": ["Cartridge Brass", "70/30 Brass"],
+      "applicableStandards": [],
+      "chemicalComposition": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "elements": []
+      },
+      "mechanicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "condition": null,
+        "notes": null,
+        "properties": []
+      },
+      "physicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "properties": []
+      },
+      "availableProducts": [
+        { "productTypeId": "sheet", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "plate", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "coil", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "tube", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "wire", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "circle", "applicableStandards": [], "supplyConditions": [] }
+      ],
+      "applications": [
+        "Deep-drawn industrial components and ferrules",
+        "Electrical terminals and connectors",
+        "Heat exchanger and radiator assemblies"
+      ],
+      "industries": [
+        "Electrical & Electronics",
+        "Automotive & Transport",
+        "HVAC & Thermal"
+      ],
+      "relatedGrades": ["brass-c36000", "brass-c46400", "copper-c11000"],
+      "seo": {
+        "title": "Brass C26000 (Cartridge Brass) — Sheets, Coils, Tubes & Wire | Global Metal Hub",
+        "description": "Industrial Brass C26000 supplied in sheets, plates, coils, tubes, wire, and circles for forming and electrical components."
+      },
+      "featured": false,
+      "displayOrder": 1
+    },
+    {
+      "id": "brass-c36000",
+      "name": "Brass C36000",
+      "slug": "c36000",
+      "materialId": "brass",
+      "shortDescription": "Free-machining brass benchmarked for high-speed CNC turning, precision threads, valve stems, and fittings.",
+      "description": "Brass C36000 is the industrial reference alloy for automatic screw-machine production of precision fasteners, hydraulic couplings, and instrument valves.",
+      "commonAliases": ["Free-Machining Brass", "C360 Brass"],
+      "applicableStandards": [],
+      "chemicalComposition": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "elements": []
+      },
+      "mechanicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "condition": null,
+        "notes": null,
+        "properties": []
+      },
+      "physicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "properties": []
+      },
+      "availableProducts": [
+        { "productTypeId": "round-bar", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "hex-bar", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "square-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "flat-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "fittings", "applicableStandards": [], "supplyConditions": [] }
+      ],
+      "applications": [
+        "Precision pneumatic and hydraulic fittings",
+        "Valve stems, nozzles, and turned couplings",
+        "Machined electrical pins and industrial fasteners"
+      ],
+      "industries": [
+        "Precision Machining",
+        "Electrical & Electronics",
+        "Plumbing & Instrumentation"
+      ],
+      "relatedGrades": ["brass-c46400", "brass-c26000"],
+      "seo": {
+        "title": "Brass C36000 — Free-Machining Round, Hex, Flat & Square Bars | Global Metal Hub",
+        "description": "Free-machining Brass C36000 supplied in round bars, hex bars, square bars, flat bars, and fittings for precision CNC machining."
+      },
+      "featured": true,
+      "displayOrder": 2
+    },
+    {
+      "id": "brass-c46400",
+      "name": "Brass C46400",
+      "slug": "c46400",
+      "materialId": "brass",
+      "shortDescription": "Tin-bearing naval brass engineered for saltwater resistance in condenser plates, shafts, and marine fittings.",
+      "description": "Brass C46400 offers enhanced dezincification and seawater corrosion resistance for marine propulsion shafts, heat-exchanger tube sheets, and coastal hardware.",
+      "commonAliases": ["Naval Brass", "C464 Brass"],
+      "applicableStandards": [],
+      "chemicalComposition": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "elements": []
+      },
+      "mechanicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "condition": null,
+        "notes": null,
+        "properties": []
+      },
+      "physicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "properties": []
+      },
+      "availableProducts": [
+        { "productTypeId": "plate", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "round-bar", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "flat-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "hex-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "ring", "applicableStandards": [], "supplyConditions": [] }
+      ],
+      "applications": [
+        "Marine propeller shafts and rudder fittings",
+        "Condenser and heat-exchanger tube sheets",
+        "Saltwater valve stems and marine fasteners"
+      ],
+      "industries": [
+        "Marine & Offshore",
+        "Power Generation",
+        "Heavy Engineering"
+      ],
+      "relatedGrades": ["brass-c36000", "monel-400"],
+      "seo": {
+        "title": "Brass C46400 (Naval Brass) — Marine Plates, Bars & Rings | Global Metal Hub",
+        "description": "Marine-grade Naval Brass C46400 supplied in plates, round bars, flat bars, hex bars, and rings for seawater applications."
+      },
+      "featured": false,
+      "displayOrder": 3
+    }
+  ]
+}

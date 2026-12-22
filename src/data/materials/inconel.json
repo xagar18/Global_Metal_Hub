@@ -1,0 +1,186 @@
+{
+  "id": "inconel",
+  "name": "Inconel",
+  "slug": "inconel",
+  "shortDescription": "Nickel-chromium superalloys engineered for extreme heat, oxidation resistance, and high-strength corrosive environments.",
+  "fullDescription": "Global Metal Hub supplies Inconel nickel-chromium superalloys (including 600, 625, and 718) in selected tubular, flat-rolled, bar, ring, and piping component forms for oil and gas, power, marine, and aerospace service.",
+  "category": "nickel-and-superalloys",
+  "featured": true,
+  "displayOrder": 10,
+  "seo": {
+    "title": "Inconel Supplier & Exporter — Inconel 600, 625 & 718 Pipes, Plates & Bars | Global Metal Hub",
+    "description": "Industrial Inconel 600, 625, and 718 superalloys supplied in pipes, tubes, plates, sheets, round bars, fittings, flanges, and rings."
+  },
+  "grades": [
+    {
+      "id": "inconel-600",
+      "name": "Inconel 600",
+      "slug": "600",
+      "materialId": "inconel",
+      "shortDescription": "Nickel-chromium alloy engineered for high-temperature oxidation resistance and chloride stress-corrosion cracking immunity.",
+      "description": "Inconel 600 is a non-magnetic nickel-chromium alloy chosen for heat-treating furnace hardware, chemical reactors, and high-temperature process piping.",
+      "commonAliases": ["Alloy 600", "Inconel Alloy 600"],
+      "applicableStandards": [],
+      "chemicalComposition": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "elements": []
+      },
+      "mechanicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "condition": null,
+        "notes": null,
+        "properties": []
+      },
+      "physicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "properties": []
+      },
+      "availableProducts": [
+        { "productTypeId": "pipe", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "tube", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "plate", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "sheet", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "round-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "fittings", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "flanges", "applicableStandards": [], "supplyConditions": [] }
+      ],
+      "applications": [
+        "Heat-treating retorts, muffles, and furnace rollers",
+        "Chemical processing heaters and evaporator tubing",
+        "High-temperature thermowells and process piping"
+      ],
+      "industries": [
+        "Thermal Processing & Furnaces",
+        "Chemical Processing",
+        "Power Generation",
+        "Petrochemical"
+      ],
+      "relatedGrades": ["inconel-625", "incoloy-800", "nickel-200"],
+      "seo": {
+        "title": "Inconel 600 — High-Temperature Pipes, Tubes, Plates & Bars | Global Metal Hub",
+        "description": "Industrial Inconel 600 supplied in pipes, tubes, plates, sheets, round bars, fittings, and flanges for furnace and chemical service."
+      },
+      "featured": false,
+      "displayOrder": 1
+    },
+    {
+      "id": "inconel-625",
+      "name": "Inconel 625",
+      "slug": "625",
+      "materialId": "inconel",
+      "shortDescription": "Nickel-chromium-molybdenum-niobium superalloy delivering high strength and outstanding marine and sour-service corrosion resistance.",
+      "description": "Inconel 625 combines high fatigue strength and fabricability with resistance to pitting, crevice corrosion, and high-temperature oxidation across subsea, offshore, and chemical plant environments.",
+      "commonAliases": ["Alloy 625", "Inconel Alloy 625"],
+      "applicableStandards": [],
+      "chemicalComposition": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "elements": []
+      },
+      "mechanicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "condition": null,
+        "notes": null,
+        "properties": []
+      },
+      "physicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "properties": []
+      },
+      "availableProducts": [
+        { "productTypeId": "pipe", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "tube", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "plate", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "sheet", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "round-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "wire", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "fittings", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "flanges", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "ring", "applicableStandards": [], "supplyConditions": [] }
+      ],
+      "applications": [
+        "Offshore seawater piping, bellows, and subsea controls",
+        "Sour-gas production tubing and chemical process vessels",
+        "Aerospace exhaust ducting and turbine shrouds"
+      ],
+      "industries": [
+        "Oil & Gas",
+        "Marine & Offshore",
+        "Chemical Processing",
+        "Aerospace"
+      ],
+      "relatedGrades": ["inconel-718", "inconel-600", "hastelloy-c276"],
+      "seo": {
+        "title": "Inconel 625 — Superalloy Pipes, Tubes, Plates, Bars & Flanges | Global Metal Hub",
+        "description": "Industrial Inconel 625 supplied in pipes, tubes, plates, sheets, round bars, wire, fittings, flanges, and rings for offshore and chemical engineering."
+      },
+      "featured": true,
+      "displayOrder": 2
+    },
+    {
+      "id": "inconel-718",
+      "name": "Inconel 718",
+      "slug": "718",
+      "materialId": "inconel",
+      "shortDescription": "Precipitation-hardenable nickel-chromium superalloy built for extreme mechanical strength in oilfield downhole and turbine service.",
+      "description": "Inconel 718 delivers high tensile, creep-rupture, and fatigue strength across cryogenic-to-elevated operating temperatures, widely specified for oilfield wellhead tools, fasteners, and turbine rings.",
+      "commonAliases": ["Alloy 718", "Inconel Alloy 718"],
+      "applicableStandards": [],
+      "chemicalComposition": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "elements": []
+      },
+      "mechanicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "condition": null,
+        "notes": null,
+        "properties": []
+      },
+      "physicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "properties": []
+      },
+      "availableProducts": [
+        { "productTypeId": "round-bar", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "plate", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "sheet", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "pipe", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "tube", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "flanges", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "ring", "applicableStandards": [], "supplyConditions": [], "featured": true }
+      ],
+      "applications": [
+        "Oilfield downhole hangers, shafts, and sour-service valves",
+        "Gas-turbine rings, casings, and high-strength fasteners",
+        "Cryogenic and high-temperature aerospace hardware"
+      ],
+      "industries": [
+        "Oil & Gas",
+        "Aerospace",
+        "Power Generation",
+        "Heavy Engineering"
+      ],
+      "relatedGrades": ["inconel-625", "ti-grade-5"],
+      "seo": {
+        "title": "Inconel 718 — High-Strength Bars, Rings, Plates & Pipes | Global Metal Hub",
+        "description": "Precipitation-hardened Inconel 718 supplied in round bars, plates, sheets, pipes, tubes, flanges, and rings."
+      },
+      "featured": true,
+      "displayOrder": 3
+    }
+  ]
+}

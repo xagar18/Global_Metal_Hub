@@ -1,0 +1,127 @@
+{
+  "id": "super-duplex-steel",
+  "name": "Super Duplex Steel",
+  "slug": "super-duplex-steel",
+  "shortDescription": "High-alloy super duplex stainless steels engineered for extreme marine, subsea, and aggressive chloride environments.",
+  "fullDescription": "Super Duplex steels deliver high mechanical strength and elevated resistance to pitting, crevice corrosion, and stress corrosion cracking in severe offshore, subsea, and chemical process applications.",
+  "category": "stainless-and-duplex",
+  "featured": true,
+  "displayOrder": 3,
+  "seo": {
+    "title": "Super Duplex Steel Supplier — S32750 & S32760 Pipes, Plates & Flanges | Global Metal Hub",
+    "description": "Industrial Super Duplex Steel grades S32750 and S32760 supplied in pipes, tubes, plates, round bars, fittings, and flanges."
+  },
+  "grades": [
+    {
+      "id": "super-duplex-s32750",
+      "name": "Super Duplex S32750",
+      "slug": "s32750",
+      "materialId": "super-duplex-steel",
+      "shortDescription": "25% chromium super duplex stainless steel for severe seawater, offshore, and high-pressure process systems.",
+      "description": "Super Duplex S32750 is formulated for high-chloride and acidic environments requiring high mechanical integrity alongside resistance to localized pitting and crevice attack.",
+      "commonAliases": ["UNS S32750", "Super Duplex 2507"],
+      "applicableStandards": [],
+      "chemicalComposition": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "elements": []
+      },
+      "mechanicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "condition": null,
+        "notes": null,
+        "properties": []
+      },
+      "physicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "properties": []
+      },
+      "availableProducts": [
+        { "productTypeId": "pipe", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "tube", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "plate", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "round-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "fittings", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "flanges", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "ring", "applicableStandards": [], "supplyConditions": [] }
+      ],
+      "applications": [
+        "Offshore seawater cooling and firefighting systems",
+        "Reverse-osmosis desalination high-pressure piping",
+        "Subsea manifolds, valves, and risers"
+      ],
+      "industries": [
+        "Oil & Gas",
+        "Marine & Offshore",
+        "Desalination & Water Treatment",
+        "Chemical Processing"
+      ],
+      "relatedGrades": ["super-duplex-s32760", "duplex-s32205", "ss-254-smo"],
+      "seo": {
+        "title": "Super Duplex S32750 (2507) — Pipes, Tubes, Plates & Flanges | Global Metal Hub",
+        "description": "Industrial Super Duplex S32750 supplied in pipes, tubes, plates, round bars, fittings, flanges, and rings for offshore and subsea applications."
+      },
+      "featured": true,
+      "displayOrder": 1
+    },
+    {
+      "id": "super-duplex-s32760",
+      "name": "Super Duplex S32760",
+      "slug": "s32760",
+      "materialId": "super-duplex-steel",
+      "shortDescription": "Tungsten- and copper-modified super duplex stainless steel for sour service, subsea, and aggressive chemical plants.",
+      "description": "Super Duplex S32760 combines high chromium and molybdenum with controlled copper and tungsten additions for strong resistance to mineral acids and seawater corrosion.",
+      "commonAliases": ["UNS S32760", "Zeron 100"],
+      "applicableStandards": [],
+      "chemicalComposition": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "elements": []
+      },
+      "mechanicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "condition": null,
+        "notes": null,
+        "properties": []
+      },
+      "physicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "properties": []
+      },
+      "availableProducts": [
+        { "productTypeId": "pipe", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "tube", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "plate", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "round-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "fittings", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "flanges", "applicableStandards": [], "supplyConditions": [] }
+      ],
+      "applications": [
+        "Offshore subsea manifolds and umbilical systems",
+        "Flue-gas desulfurization and acid plant piping",
+        "High-pressure pump shafts and valve bodies"
+      ],
+      "industries": [
+        "Oil & Gas",
+        "Marine & Offshore",
+        "Chemical Processing",
+        "Power Generation"
+      ],
+      "relatedGrades": ["super-duplex-s32750", "duplex-s32205", "ss-254-smo"],
+      "seo": {
+        "title": "Super Duplex S32760 Steel — Pipes, Plates, Bars & Flanges | Global Metal Hub",
+        "description": "Industrial Super Duplex S32760 supplied in pipes, tubes, plates, round bars, fittings, and flanges for aggressive marine and chemical service."
+      },
+      "featured": false,
+      "displayOrder": 2
+    }
+  ]
+}

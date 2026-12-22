@@ -1,0 +1,9 @@
+# Global Metal Hub — Robots Exclusion Protocol
+# Allows search engines to crawl all public pages, CSS, JS, and images.
+
+User-agent: *
+Allow: /
+Disallow: /404.html
+Disallow: /__not-found__
+
+Sitemap: https://gmhmetal.com/sitemap.xml

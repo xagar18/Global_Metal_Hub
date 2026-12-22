@@ -1,0 +1,129 @@
+{
+  "id": "titanium",
+  "name": "Titanium",
+  "slug": "titanium",
+  "shortDescription": "High strength-to-weight, corrosion-immune commercially pure and alloyed titanium grades for marine, chemical, and aerospace engineering.",
+  "fullDescription": "Global Metal Hub supplies industrial titanium across commercially pure corrosion-service grades (Grade 2) and high-strength structural alloy grades (Grade 5) in tubular, flat, bar, ring, and piping forms.",
+  "category": "specialty-metals",
+  "featured": true,
+  "displayOrder": 14,
+  "seo": {
+    "title": "Titanium Supplier & Exporter — Grade 2 & Grade 5 Pipes, Plates, Bars & Rings | Global Metal Hub",
+    "description": "Industrial Titanium Grade 2 and Grade 5 (Ti-6Al-4V) supplied in pipes, tubes, plates, sheets, round bars, wire, fittings, flanges, and rings."
+  },
+  "grades": [
+    {
+      "id": "ti-grade-2",
+      "name": "Titanium Grade 2",
+      "slug": "grade-2",
+      "materialId": "titanium",
+      "shortDescription": "Commercially pure titanium workhorse grade prized for seawater immunity, formability, weldability, and chemical corrosion resistance.",
+      "description": "Titanium Grade 2 balances moderate strength with outstanding resistance to seawater, chlorine, and oxidizing chemical media in desalination, power condensers, and chemical process plants.",
+      "commonAliases": ["CP Titanium Grade 2", "Ti Gr. 2"],
+      "applicableStandards": [],
+      "chemicalComposition": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "elements": []
+      },
+      "mechanicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "condition": null,
+        "notes": null,
+        "properties": []
+      },
+      "physicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "properties": []
+      },
+      "availableProducts": [
+        { "productTypeId": "pipe", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "tube", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "plate", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "sheet", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "round-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "wire", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "fittings", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "flanges", "applicableStandards": [], "supplyConditions": [] }
+      ],
+      "applications": [
+        "Desalination and power-plant seawater condenser tubes",
+        "Chemical heat exchangers, scrubbers, and chlor-alkali anodes",
+        "Offshore ballast and cooling piping systems"
+      ],
+      "industries": [
+        "Desalination & Water Treatment",
+        "Chemical Processing",
+        "Marine & Offshore",
+        "Power Generation"
+      ],
+      "relatedGrades": ["ti-grade-5", "super-duplex-s32750"],
+      "seo": {
+        "title": "Titanium Grade 2 — Commercially Pure Pipes, Tubes, Plates & Flanges | Global Metal Hub",
+        "description": "Commercially pure Titanium Grade 2 supplied in pipes, tubes, plates, sheets, round bars, wire, fittings, and flanges."
+      },
+      "featured": true,
+      "displayOrder": 1
+    },
+    {
+      "id": "ti-grade-5",
+      "name": "Titanium Grade 5",
+      "slug": "grade-5",
+      "materialId": "titanium",
+      "shortDescription": "High-strength alpha-beta titanium alloy (Ti-6Al-4V) engineered for aerospace, subsea, defense, and high-performance mechanical parts.",
+      "description": "Titanium Grade 5 offers high specific strength, fatigue performance, and corrosion resistance across solid bars, plates, forged rings, and precision machined components.",
+      "commonAliases": ["Ti-6Al-4V", "Ti Gr. 5"],
+      "applicableStandards": [],
+      "chemicalComposition": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "elements": []
+      },
+      "mechanicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "condition": null,
+        "notes": null,
+        "properties": []
+      },
+      "physicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "properties": []
+      },
+      "availableProducts": [
+        { "productTypeId": "round-bar", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "flat-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "plate", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "sheet", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "pipe", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "ring", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "flanges", "applicableStandards": [], "supplyConditions": [] }
+      ],
+      "applications": [
+        "Aerospace airframe structures and turbine components",
+        "Offshore subsea risers, couplings, and high-strength fasteners",
+        "Precision high-load forged rings and machined parts"
+      ],
+      "industries": [
+        "Aerospace",
+        "Marine & Offshore",
+        "Oil & Gas",
+        "Precision Machining"
+      ],
+      "relatedGrades": ["ti-grade-2", "inconel-718", "al-7075"],
+      "seo": {
+        "title": "Titanium Grade 5 (Ti-6Al-4V) — Bars, Plates, Sheets & Forged Rings | Global Metal Hub",
+        "description": "High-strength Titanium Grade 5 supplied in round bars, flat bars, plates, sheets, pipes, rings, and flanges."
+      },
+      "featured": true,
+      "displayOrder": 2
+    }
+  ]
+}

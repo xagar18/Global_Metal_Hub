@@ -1,0 +1,49 @@
+/* ==========================================================================
+   GLOBAL METAL HUB — ACCESSIBILITY & STRUCTURAL UTILITIES
+   ========================================================================== */
+
+@layer utilities {
+  /* Screen-reader only text */
+  .gmh-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* Breakpoint visibility helpers */
+  .gmh-desktop-only {
+    display: none;
+  }
+
+  @media (min-width: 1024px) {
+    .gmh-desktop-only {
+      display: initial;
+    }
+
+    .gmh-mobile-only {
+      display: none;
+    }
+  }
+
+  /* Surface context hooks */
+  .gmh-surface-white {
+    background-color: var(--color-bg-page);
+    color: var(--color-text-primary);
+  }
+
+  .gmh-surface-grey {
+    background-color: var(--color-bg-subtle);
+    color: var(--color-text-primary);
+  }
+
+  .gmh-surface-navy {
+    background-color: var(--color-bg-navy);
+    color: var(--color-text-inverse);
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "id": "hastelloy",
+  "name": "Hastelloy",
+  "slug": "hastelloy",
+  "shortDescription": "Nickel-molybdenum-chromium corrosion-resistant superalloys designed for severe oxidizing and reducing chemical process media.",
+  "fullDescription": "Global Metal Hub supplies Hastelloy corrosion-resistant alloys (including C276 and C22) engineered to withstand wet chlorine, strong mineral acids, and aggressive chemical reactor environments.",
+  "category": "nickel-and-superalloys",
+  "featured": false,
+  "displayOrder": 11,
+  "seo": {
+    "title": "Hastelloy Supplier & Exporter — Hastelloy C276 & C22 Pipes, Plates & Flanges | Global Metal Hub",
+    "description": "Industrial Hastelloy C276 and C22 supplied in pipes, tubes, plates, sheets, round bars, fittings, and flanges for severe chemical corrosion service."
+  },
+  "grades": [
+    {
+      "id": "hastelloy-c276",
+      "name": "Hastelloy C276",
+      "slug": "c276",
+      "materialId": "hastelloy",
+      "shortDescription": "Versatile nickel-molybdenum-chromium-tungsten alloy built for severe wet-chlorine, acid, and flue-gas corrosion environments.",
+      "description": "Hastelloy C276 resists localized pitting, crevice corrosion, and weld-zone carbide precipitation across chemical reactors, pollution-control scrubbers, and sour-gas piping.",
+      "commonAliases": ["Alloy C276", "Hastelloy Alloy C-276"],
+      "applicableStandards": [],
+      "chemicalComposition": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "elements": []
+      },
+      "mechanicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "condition": null,
+        "notes": null,
+        "properties": []
+      },
+      "physicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "properties": []
+      },
+      "availableProducts": [
+        { "productTypeId": "pipe", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "tube", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "plate", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "sheet", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "round-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "fittings", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "flanges", "applicableStandards": [], "supplyConditions": [] }
+      ],
+      "applications": [
+        "Flue-gas desulfurization scrubbers and dampers",
+        "Chemical processing reactors and heat exchangers",
+        "Sour-gas production and pharmaceutical vessels"
+      ],
+      "industries": [
+        "Chemical Processing",
+        "Oil & Gas",
+        "Pharmaceutical",
+        "Power Generation"
+      ],
+      "relatedGrades": ["hastelloy-c22", "inconel-625", "incoloy-825"],
+      "seo": {
+        "title": "Hastelloy C276 — Corrosion-Resistant Pipes, Tubes, Plates & Flanges | Global Metal Hub",
+        "description": "Industrial Hastelloy C276 supplied in pipes, tubes, plates, sheets, round bars, fittings, and flanges for aggressive chemical environments."
+      },
+      "featured": true,
+      "displayOrder": 1
+    },
+    {
+      "id": "hastelloy-c22",
+      "name": "Hastelloy C22",
+      "slug": "c22",
+      "materialId": "hastelloy",
+      "shortDescription": "Enhanced nickel-chromium-molybdenum-tungsten alloy offering broad resistance to oxidizing aqueous media and localized corrosion.",
+      "description": "Hastelloy C22 provides strong resistance to oxidizing acids, ferric/cupric chlorides, and mixed chemical streams across pharmaceutical, chemical, and waste-treatment facilities.",
+      "commonAliases": ["Alloy C22", "Hastelloy Alloy C-22"],
+      "applicableStandards": [],
+      "chemicalComposition": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "elements": []
+      },
+      "mechanicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "condition": null,
+        "notes": null,
+        "properties": []
+      },
+      "physicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "properties": []
+      },
+      "availableProducts": [
+        { "productTypeId": "pipe", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "tube", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "plate", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "sheet", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "round-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "fittings", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "flanges", "applicableStandards": [], "supplyConditions": [] }
+      ],
+      "applications": [
+        "Pharmaceutical reactors and fine-chemical piping",
+        "Chlorination systems and acid-pickling equipment",
+        "Waste incineration scrubbers and heat exchangers"
+      ],
+      "industries": [
+        "Chemical Processing",
+        "Pharmaceutical",
+        "Power Generation",
+        "Petrochemical"
+      ],
+      "relatedGrades": ["hastelloy-c276", "inconel-625"],
+      "seo": {
+        "title": "Hastelloy C22 — Pipes, Tubes, Plates, Bars & Flanges | Global Metal Hub",
+        "description": "Industrial Hastelloy C22 supplied in pipes, tubes, plates, sheets, round bars, fittings, and flanges for oxidizing chemical environments."
+      },
+      "featured": false,
+      "displayOrder": 2
+    }
+  ]
+}

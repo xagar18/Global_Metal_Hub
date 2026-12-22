@@ -1,0 +1,604 @@
+{
+  "id": "stainless-steel",
+  "name": "Stainless Steel",
+  "slug": "stainless-steel",
+  "shortDescription": "Corrosion-resistant austenitic and high-alloy stainless steel grades for chemical processing, oil and gas, pharmaceutical, food, and architectural supply.",
+  "fullDescription": "Global Metal Hub supplies industrial stainless steel across standard austenitic, stabilized, high-temperature, and super-austenitic grades. Each grade is stocked and sourced in selected tubular, flat-rolled, bar, and piping component forms tailored to project requirements.",
+  "category": "stainless-and-duplex",
+  "featured": true,
+  "displayOrder": 1,
+  "seo": {
+    "title": "Stainless Steel Supplier & Exporter — Grades, Pipes, Plates & Bars | Global Metal Hub",
+    "description": "Explore industrial stainless steel grades including SS 304, 304L, 316, 316L, 321, 347, 310S, 904L, 317L, and 254 SMO in pipes, tubes, sheets, plates, bars, fittings, and flanges."
+  },
+  "grades": [
+    {
+      "id": "ss-304",
+      "name": "SS 304",
+      "slug": "304",
+      "materialId": "stainless-steel",
+      "shortDescription": "General-purpose austenitic stainless steel widely used across industrial fabrication, process piping, and food-grade equipment.",
+      "description": "SS 304 is the foundational austenitic stainless steel grade selected for general corrosion resistance, formability, and weldability across commercial and industrial environments.",
+      "commonAliases": ["Stainless Steel 304", "Type 304"],
+      "applicableStandards": [],
+      "chemicalComposition": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "elements": []
+      },
+      "mechanicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "condition": null,
+        "notes": null,
+        "properties": []
+      },
+      "physicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "properties": []
+      },
+      "availableProducts": [
+        { "productTypeId": "pipe", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "tube", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "plate", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "sheet", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "coil", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "round-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "flat-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "square-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "hex-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "wire", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "fittings", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "flanges", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "circle", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "ring", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "structural-sections", "applicableStandards": [], "supplyConditions": [] }
+      ],
+      "applications": [
+        "Process piping and fluid transfer lines",
+        "Storage tanks and pressure vessels",
+        "Food and beverage processing equipment",
+        "Architectural and structural fabrication"
+      ],
+      "industries": [
+        "Food & Beverage",
+        "Chemical Processing",
+        "Pharmaceutical",
+        "Architecture & Construction"
+      ],
+      "relatedGrades": ["ss-304l", "ss-316", "ss-321"],
+      "seo": {
+        "title": "SS 304 Stainless Steel — Pipes, Tubes, Plates, Sheets & Bars | Global Metal Hub",
+        "description": "Industrial SS 304 stainless steel supplied in pipes, tubes, plates, sheets, coils, bars, fittings, flanges, circles, rings, and structural sections."
+      },
+      "featured": true,
+      "displayOrder": 1
+    },
+    {
+      "id": "ss-304l",
+      "name": "SS 304L",
+      "slug": "304l",
+      "materialId": "stainless-steel",
+      "shortDescription": "Low-carbon variant of SS 304 engineered for heavy-gauge welded fabrications requiring reduced carbide precipitation.",
+      "description": "SS 304L offers the core corrosion resistance and fabricability of SS 304 with reduced carbon content to improve intergranular corrosion resistance in welded industrial assemblies.",
+      "commonAliases": ["Stainless Steel 304L", "Type 304L"],
+      "applicableStandards": [],
+      "chemicalComposition": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "elements": []
+      },
+      "mechanicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "condition": null,
+        "notes": null,
+        "properties": []
+      },
+      "physicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "properties": []
+      },
+      "availableProducts": [
+        { "productTypeId": "pipe", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "tube", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "plate", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "sheet", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "coil", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "round-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "flat-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "fittings", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "flanges", "applicableStandards": [], "supplyConditions": [] }
+      ],
+      "applications": [
+        "Welded process vessels and heat exchangers",
+        "Chemical and cryogenic piping assemblies",
+        "Heavy-section welded tanks"
+      ],
+      "industries": [
+        "Chemical Processing",
+        "Petrochemical",
+        "Food & Beverage",
+        "Pharmaceutical"
+      ],
+      "relatedGrades": ["ss-304", "ss-316l", "ss-321"],
+      "seo": {
+        "title": "SS 304L Stainless Steel — Low-Carbon Pipes, Plates & Flanges | Global Metal Hub",
+        "description": "Source SS 304L low-carbon stainless steel in pipes, tubes, plates, sheets, coils, bars, fittings, and flanges for welded industrial applications."
+      },
+      "featured": true,
+      "displayOrder": 2
+    },
+    {
+      "id": "ss-316",
+      "name": "SS 316",
+      "slug": "316",
+      "materialId": "stainless-steel",
+      "shortDescription": "Molybdenum-alloyed austenitic stainless steel offering enhanced pitting and chloride corrosion resistance.",
+      "description": "SS 316 incorporates molybdenum for improved resistance to chloride-induced pitting and crevice corrosion compared to 304-series grades, making it standard in marine and chemical service.",
+      "commonAliases": ["Stainless Steel 316", "Type 316"],
+      "applicableStandards": [],
+      "chemicalComposition": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "elements": []
+      },
+      "mechanicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "condition": null,
+        "notes": null,
+        "properties": []
+      },
+      "physicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "properties": []
+      },
+      "availableProducts": [
+        { "productTypeId": "pipe", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "tube", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "plate", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "sheet", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "coil", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "round-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "flat-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "square-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "hex-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "wire", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "fittings", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "flanges", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "ring", "applicableStandards": [], "supplyConditions": [] }
+      ],
+      "applications": [
+        "Marine hardware and coastal process lines",
+        "Chemical and pharmaceutical processing vessels",
+        "Heat exchangers and condensers",
+        "Pulp and paper processing equipment"
+      ],
+      "industries": [
+        "Marine & Offshore",
+        "Chemical Processing",
+        "Pharmaceutical",
+        "Oil & Gas"
+      ],
+      "relatedGrades": ["ss-316l", "ss-304", "ss-317l"],
+      "seo": {
+        "title": "SS 316 Stainless Steel — Marine & Chemical Grade Supply | Global Metal Hub",
+        "description": "Industrial SS 316 molybdenum-bearing stainless steel in pipes, tubes, plates, sheets, bars, fittings, and flanges for corrosive service."
+      },
+      "featured": true,
+      "displayOrder": 3
+    },
+    {
+      "id": "ss-316l",
+      "name": "SS 316L",
+      "slug": "316l",
+      "materialId": "stainless-steel",
+      "shortDescription": "Low-carbon molybdenum austenitic stainless steel designed for welded corrosive, marine, and pharmaceutical systems.",
+      "description": "SS 316L combines chloride pitting resistance with low carbon content to minimize weld-zone sensitization across heavy process piping, instrumentation tubing, and hygienic vessels.",
+      "commonAliases": ["Stainless Steel 316L", "Type 316L"],
+      "applicableStandards": [],
+      "chemicalComposition": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "elements": []
+      },
+      "mechanicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "condition": null,
+        "notes": null,
+        "properties": []
+      },
+      "physicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "properties": []
+      },
+      "availableProducts": [
+        { "productTypeId": "pipe", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "tube", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "plate", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "sheet", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "coil", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "round-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "flat-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "square-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "hex-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "wire", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "fittings", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "flanges", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "circle", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "ring", "applicableStandards": [], "supplyConditions": [] }
+      ],
+      "applications": [
+        "Pharmaceutical and biotech process piping",
+        "Offshore and desalination tubing and flanges",
+        "Chemical reactors and welded storage tanks",
+        "Instrumentation and hydraulic lines"
+      ],
+      "industries": [
+        "Pharmaceutical",
+        "Marine & Offshore",
+        "Chemical Processing",
+        "Oil & Gas",
+        "Desalination & Water Treatment"
+      ],
+      "relatedGrades": ["ss-316", "ss-304l", "ss-904l", "duplex-s32205"],
+      "seo": {
+        "title": "SS 316L Stainless Steel — Pipes, Tubes, Plates, Fittings & Flanges | Global Metal Hub",
+        "description": "Low-carbon SS 316L stainless steel supplied in pipes, tubes, plates, sheets, coils, bars, fittings, and flanges for marine and chemical industries."
+      },
+      "featured": true,
+      "displayOrder": 4
+    },
+    {
+      "id": "ss-321",
+      "name": "SS 321",
+      "slug": "321",
+      "materialId": "stainless-steel",
+      "shortDescription": "Titanium-stabilized austenitic stainless steel suited for elevated-temperature and thermal cycling environments.",
+      "description": "SS 321 is stabilized with titanium to prevent chromium carbide precipitation during welding and prolonged elevated-temperature service.",
+      "commonAliases": ["Stainless Steel 321", "Type 321"],
+      "applicableStandards": [],
+      "chemicalComposition": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "elements": []
+      },
+      "mechanicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "condition": null,
+        "notes": null,
+        "properties": []
+      },
+      "physicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "properties": []
+      },
+      "availableProducts": [
+        { "productTypeId": "pipe", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "tube", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "plate", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "sheet", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "round-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "fittings", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "flanges", "applicableStandards": [], "supplyConditions": [] }
+      ],
+      "applications": [
+        "Thermal oxidizers and exhaust manifolds",
+        "Refinery process piping and expansion joints",
+        "High-temperature heat exchanger tubing"
+      ],
+      "industries": [
+        "Petrochemical",
+        "Power Generation",
+        "Aerospace",
+        "Chemical Processing"
+      ],
+      "relatedGrades": ["ss-347", "ss-310s", "ss-304l"],
+      "seo": {
+        "title": "SS 321 Stainless Steel — Titanium-Stabilized Pipes, Tubes & Plates | Global Metal Hub",
+        "description": "Titanium-stabilized SS 321 stainless steel supplied in pipes, tubes, plates, sheets, round bars, fittings, and flanges for high-temperature service."
+      },
+      "featured": false,
+      "displayOrder": 5
+    },
+    {
+      "id": "ss-347",
+      "name": "SS 347",
+      "slug": "347",
+      "materialId": "stainless-steel",
+      "shortDescription": "Columbium-stabilized austenitic stainless steel engineered for high-temperature corrosive and refinery service.",
+      "description": "SS 347 uses columbium (niobium) stabilization to resist intergranular corrosion after welding and under sustained elevated-temperature exposure.",
+      "commonAliases": ["Stainless Steel 347", "Type 347"],
+      "applicableStandards": [],
+      "chemicalComposition": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "elements": []
+      },
+      "mechanicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "condition": null,
+        "notes": null,
+        "properties": []
+      },
+      "physicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "properties": []
+      },
+      "availableProducts": [
+        { "productTypeId": "pipe", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "tube", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "plate", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "sheet", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "round-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "fittings", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "flanges", "applicableStandards": [], "supplyConditions": [] }
+      ],
+      "applications": [
+        "Refinery heater tubes and catalytic units",
+        "Boiler superheater and steam piping",
+        "High-temperature chemical processing equipment"
+      ],
+      "industries": [
+        "Oil & Gas",
+        "Petrochemical",
+        "Power Generation",
+        "Chemical Processing"
+      ],
+      "relatedGrades": ["ss-321", "ss-310s", "ss-316l"],
+      "seo": {
+        "title": "SS 347 Stainless Steel — Stabilized Industrial Pipes, Tubes & Plates | Global Metal Hub",
+        "description": "Supply of SS 347 stabilized stainless steel in pipes, tubes, plates, sheets, bars, fittings, and flanges for refinery and power applications."
+      },
+      "featured": false,
+      "displayOrder": 6
+    },
+    {
+      "id": "ss-310s",
+      "name": "SS 310S",
+      "slug": "310s",
+      "materialId": "stainless-steel",
+      "shortDescription": "High-chromium, high-nickel heat-resistant austenitic stainless steel for furnace and high-temperature oxidation service.",
+      "description": "SS 310S is a low-carbon heat-resistant austenitic alloy engineered for continuous high-temperature oxidation resistance in furnaces, kilns, and thermal processing hardware.",
+      "commonAliases": ["Stainless Steel 310S", "Type 310S"],
+      "applicableStandards": [],
+      "chemicalComposition": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "elements": []
+      },
+      "mechanicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "condition": null,
+        "notes": null,
+        "properties": []
+      },
+      "physicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "properties": []
+      },
+      "availableProducts": [
+        { "productTypeId": "pipe", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "tube", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "plate", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "sheet", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "round-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "flat-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "fittings", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "flanges", "applicableStandards": [], "supplyConditions": [] }
+      ],
+      "applications": [
+        "Industrial furnace linings and radiant tubes",
+        "Heat treatment baskets and fixtures",
+        "Thermowells and high-temperature burners"
+      ],
+      "industries": [
+        "Thermal Processing & Furnaces",
+        "Petrochemical",
+        "Power Generation",
+        "Cement & Mining"
+      ],
+      "relatedGrades": ["ss-321", "ss-347", "incoloy-800"],
+      "seo": {
+        "title": "SS 310S Stainless Steel — Heat-Resistant Pipes, Plates & Bars | Global Metal Hub",
+        "description": "High-temperature SS 310S stainless steel supplied in pipes, tubes, plates, sheets, bars, fittings, and flanges for thermal processing applications."
+      },
+      "featured": false,
+      "displayOrder": 7
+    },
+    {
+      "id": "ss-904l",
+      "name": "SS 904L",
+      "slug": "904l",
+      "materialId": "stainless-steel",
+      "shortDescription": "Super-austenitic high-alloy stainless steel formulated for severe acid and chloride-bearing process environments.",
+      "description": "SS 904L is a non-stabilized low-carbon high-alloy austenitic stainless steel containing copper for enhanced resistance to strong reducing acids and localized chloride attack.",
+      "commonAliases": ["Stainless Steel 904L", "Type 904L"],
+      "applicableStandards": [],
+      "chemicalComposition": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "elements": []
+      },
+      "mechanicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "condition": null,
+        "notes": null,
+        "properties": []
+      },
+      "physicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "properties": []
+      },
+      "availableProducts": [
+        { "productTypeId": "pipe", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "tube", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "plate", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "sheet", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "round-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "fittings", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "flanges", "applicableStandards": [], "supplyConditions": [] }
+      ],
+      "applications": [
+        "Sulfuric and phosphoric acid processing systems",
+        "Seawater cooling heat exchangers",
+        "Flue-gas desulfurization scrubbers"
+      ],
+      "industries": [
+        "Chemical Processing",
+        "Petrochemical",
+        "Oil & Gas",
+        "Desalination & Water Treatment"
+      ],
+      "relatedGrades": ["ss-254-smo", "ss-317l", "ss-316l", "incoloy-825"],
+      "seo": {
+        "title": "SS 904L Super-Austenitic Stainless Steel — Pipes, Tubes & Plates | Global Metal Hub",
+        "description": "Industrial SS 904L stainless steel supplied in pipes, tubes, plates, sheets, round bars, fittings, and flanges for aggressive acid and chloride environments."
+      },
+      "featured": false,
+      "displayOrder": 8
+    },
+    {
+      "id": "ss-317l",
+      "name": "SS 317L",
+      "slug": "317l",
+      "materialId": "stainless-steel",
+      "shortDescription": "Higher-molybdenum low-carbon austenitic stainless steel offering greater chemical corrosion resistance than SS 316L.",
+      "description": "SS 317L provides elevated molybdenum content relative to SS 316L for improved resistance to pitting, crevice corrosion, and acidic condensates in welded chemical plant equipment.",
+      "commonAliases": ["Stainless Steel 317L", "Type 317L"],
+      "applicableStandards": [],
+      "chemicalComposition": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "elements": []
+      },
+      "mechanicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "condition": null,
+        "notes": null,
+        "properties": []
+      },
+      "physicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "properties": []
+      },
+      "availableProducts": [
+        { "productTypeId": "pipe", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "tube", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "plate", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "sheet", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "round-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "fittings", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "flanges", "applicableStandards": [], "supplyConditions": [] }
+      ],
+      "applications": [
+        "Flue-gas scrubbers and chemical process lines",
+        "Pulp and paper bleaching equipment",
+        "Heat exchangers handling acidic media"
+      ],
+      "industries": [
+        "Chemical Processing",
+        "Pulp & Paper",
+        "Power Generation",
+        "Petrochemical"
+      ],
+      "relatedGrades": ["ss-316l", "ss-904l", "ss-254-smo"],
+      "seo": {
+        "title": "SS 317L Stainless Steel — Corrosion-Resistant Pipes, Plates & Flanges | Global Metal Hub",
+        "description": "Source SS 317L low-carbon molybdenum stainless steel in pipes, tubes, plates, sheets, round bars, fittings, and flanges."
+      },
+      "featured": false,
+      "displayOrder": 9
+    },
+    {
+      "id": "ss-254-smo",
+      "name": "254 SMO",
+      "slug": "254-smo",
+      "materialId": "stainless-steel",
+      "shortDescription": "High-molybdenum super-austenitic stainless steel developed for severe seawater and halide corrosion resistance.",
+      "description": "254 SMO is a high-alloy super-austenitic grade selected as a corrosion-resistant alternative to conventional austenitic stainless steels in high-chloride marine, offshore, and chemical environments.",
+      "commonAliases": ["Stainless Steel 254 SMO", "SMO 254"],
+      "applicableStandards": [],
+      "chemicalComposition": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "elements": []
+      },
+      "mechanicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "condition": null,
+        "notes": null,
+        "properties": []
+      },
+      "physicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "properties": []
+      },
+      "availableProducts": [
+        { "productTypeId": "pipe", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "tube", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "plate", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "sheet", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "round-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "fittings", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "flanges", "applicableStandards": [], "supplyConditions": [] }
+      ],
+      "applications": [
+        "Seawater handling and desalination systems",
+        "Offshore oil and gas process piping",
+        "Pulp mill bleach washers and tall-oil columns"
+      ],
+      "industries": [
+        "Marine & Offshore",
+        "Desalination & Water Treatment",
+        "Oil & Gas",
+        "Chemical Processing"
+      ],
+      "relatedGrades": ["ss-904l", "super-duplex-s32750", "super-duplex-s32760"],
+      "seo": {
+        "title": "254 SMO Super-Austenitic Stainless Steel — Pipes, Tubes & Plates | Global Metal Hub",
+        "description": "Industrial 254 SMO stainless steel supplied in pipes, tubes, plates, sheets, round bars, fittings, and flanges for marine and high-chloride service."
+      },
+      "featured": false,
+      "displayOrder": 10
+    }
+  ]
+}

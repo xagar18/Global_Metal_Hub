@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" width="800" height="540" role="img" aria-label="Forged industrial pipe flanges and butt-weld elbows and fittings">
+  <defs>
+    <linearGradient id="pipBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#001033" />
+      <stop offset="100%" stop-color="#001848" />
+    </linearGradient>
+    <linearGradient id="pipAlloy" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="50%" stop-color="#C2C8D1" />
+      <stop offset="100%" stop-color="#556072" />
+    </linearGradient>
+    <pattern id="pipGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#A7A9AC" stroke-opacity="0.14" stroke-width="1" />
+    </pattern>
+  </defs>
+  <rect width="800" height="540" fill="url(#pipBg)" />
+  <rect width="800" height="540" fill="url(#pipGrid)" />
+  <rect width="800" height="5" fill="#D4A017" />
+
+  <!-- Forged Raised-Face Flange (Left) -->
+  <g transform="translate(260, 274)">
+    <circle r="154" fill="url(#pipAlloy)" stroke="#FFFFFF" stroke-width="2.6" />
+    <circle r="102" fill="#E5E9F0" stroke="#001848" stroke-width="2" />
+    <circle r="60" fill="#001033" stroke="#D4A017" stroke-width="2.5" />
+    <circle r="128" fill="none" stroke="#001848" stroke-dasharray="6 6" stroke-width="1.4" />
+    <g fill="#001033" stroke="#D4A017" stroke-width="1.6">
+      <circle cx="0" cy="-128" r="11" />
+      <circle cx="90.5" cy="-90.5" r="11" />
+      <circle cx="128" cy="0" r="11" />
+      <circle cx="90.5" cy="90.5" r="11" />
+      <circle cx="0" cy="128" r="11" />
+      <circle cx="-90.5" cy="90.5" r="11" />
+      <circle cx="-128" cy="0" r="11" />
+      <circle cx="-90.5" cy="-90.5" r="11" />
+    </g>
+  </g>
+
+  <!-- 90-Degree Industrial Pipe Elbow Fitting (Right) -->
+  <g transform="translate(495, 130)">
+    <path d="M 40 280 V 145 C 40 60 95 10 180 10 H 235 V 116 H 180 C 154 116 146 126 146 148 V 280 Z" fill="url(#pipAlloy)" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" />
+    <rect x="28" y="274" width="130" height="16" fill="#D4A017" />
+    <rect x="228" y="-2" width="16" height="130" fill="#D4A017" />
+  </g>
+
+  <g stroke="#D4A017" stroke-width="1.5" fill="none" stroke-opacity="0.8">
+    <path d="M 30 56 L 30 32 L 54 32" />
+    <path d="M 770 484 L 770 508 L 746 508" />
+  </g>
+</svg>

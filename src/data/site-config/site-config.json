@@ -1,0 +1,29 @@
+{
+  "brandName": "Global Metal Hub",
+  "tradeName": "GLOBAL METAL HUB",
+  "shortName": "GMH",
+  "tagline": "Metal Trading & Supply",
+  "siteUrl": "https://gmhmetal.com",
+  "siteUrlVerified": false,
+  "logoPath": "/brand/gmh-logo-96.png",
+  "logoRetinaPath": "/brand/gmh-logo-192.png",
+  "schemaLogoPath": "/brand/gmh-logo-512.png",
+  "ogImagePath": "/brand/gmh-og-card.png",
+  "comingSoon": {
+    "enabled": true,
+    "routePath": "/coming-soon"
+  },
+  "contact": {
+    "salesEmail": "sales@gmhmetal.com",
+    "phoneDisplay": "+91 7506690181",
+    "phoneHref": "tel:+917506690181",
+    "gstin": "27CBYPC3668K1ZW",
+    "headquartersLocation": "Mumbai, Maharashtra, India",
+    "registeredOfficeAddress": "Floor No. 1, First Floor, Room No. 13, Plot No. 44, Chaurasia Bhavan, Durgadevi Street, Girgaon, 2nd Kumbharwada, Mumbai, Maharashtra – 400004, India."
+  },
+  "certifications": [],
+  "defaultSeo": {
+    "title": "Global Metal Hub — International Industrial Metals Supplier & Exporter",
+    "description": "Global Metal Hub supplies industrial stainless steel, duplex steel, carbon steel, alloy steel, aluminium, copper, brass, nickel alloys, and titanium in pipes, tubes, plates, sheets, bars, fittings, and flanges."
+  }
+}

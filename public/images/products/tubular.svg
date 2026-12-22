@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" width="800" height="540" role="img" aria-label="Industrial seamless and welded metal pipes and precision heat-exchanger tubes">
+  <defs>
+    <linearGradient id="tubBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#001033" />
+      <stop offset="100%" stop-color="#001848" />
+    </linearGradient>
+    <linearGradient id="tubMetal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F5F7FA" />
+      <stop offset="35%" stop-color="#C2C8D1" />
+      <stop offset="72%" stop-color="#606A7B" />
+      <stop offset="100%" stop-color="#22304C" />
+    </linearGradient>
+    <pattern id="tubGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#A7A9AC" stroke-opacity="0.14" stroke-width="1" />
+    </pattern>
+  </defs>
+  <rect width="800" height="540" fill="url(#tubBg)" />
+  <rect width="800" height="540" fill="url(#tubGrid)" />
+  <rect width="800" height="5" fill="#D4A017" />
+
+  <!-- Tubular Pipe Bundle Isometric Drawing -->
+  <g transform="translate(160, 165)">
+    <g transform="translate(150, 0)">
+      <path d="M 0 -54 L 330 -105 L 330 3 L 0 54 Z" fill="url(#tubMetal)" opacity="0.72" />
+      <circle r="54" fill="url(#tubMetal)" stroke="#FFFFFF" stroke-width="2" />
+      <circle r="35" fill="#001033" stroke="#A7A9AC" stroke-width="1.6" />
+    </g>
+    <g transform="translate(72, 114)">
+      <path d="M 0 -62 L 380 -122 L 380 2 L 0 62 Z" fill="url(#tubMetal)" opacity="0.88" />
+      <circle r="62" fill="url(#tubMetal)" stroke="#FFFFFF" stroke-width="2.4" />
+      <circle r="41" fill="#001033" stroke="#A7A9AC" stroke-width="1.8" />
+      <circle r="34" fill="none" stroke="#D4A017" stroke-width="1.8" />
+    </g>
+    <g transform="translate(216, 114)">
+      <path d="M 0 -62 L 340 -108 L 340 16 L 0 62 Z" fill="url(#tubMetal)" opacity="0.84" />
+      <circle r="62" fill="url(#tubMetal)" stroke="#FFFFFF" stroke-width="2.2" />
+      <circle r="41" fill="#001033" stroke="#A7A9AC" stroke-width="1.8" />
+    </g>
+    <g transform="translate(0, 232)">
+      <path d="M 0 -68 L 430 -138 L 430 -2 L 0 68 Z" fill="url(#tubMetal)" opacity="0.95" />
+      <circle r="68" fill="url(#tubMetal)" stroke="#FFFFFF" stroke-width="2.5" />
+      <circle r="46" fill="#001033" stroke="#A7A9AC" stroke-width="2" />
+      <circle r="38" fill="none" stroke="#D4A017" stroke-width="1.8" />
+    </g>
+    <g transform="translate(154, 232)">
+      <path d="M 0 -68 L 400 -128 L 400 8 L 0 68 Z" fill="url(#tubMetal)" opacity="0.92" />
+      <circle r="68" fill="url(#tubMetal)" stroke="#FFFFFF" stroke-width="2.4" />
+      <circle r="46" fill="#001033" stroke="#A7A9AC" stroke-width="2" />
+    </g>
+  </g>
+
+  <!-- OD / Wall Thickness Callout Lines -->
+  <g stroke="#D4A017" stroke-width="1.5" fill="none" stroke-opacity="0.8">
+    <line x1="92" y1="329" x2="92" y2="465" />
+    <line x1="84" y1="329" x2="100" y2="329" />
+    <line x1="84" y1="465" x2="100" y2="465" />
+    <path d="M 30 56 L 30 32 L 54 32" />
+    <path d="M 770 484 L 770 508 L 746 508" />
+  </g>
+</svg>

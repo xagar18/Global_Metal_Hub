@@ -1,0 +1,128 @@
+{
+  "id": "incoloy",
+  "name": "Incoloy",
+  "slug": "incoloy",
+  "shortDescription": "Nickel-iron-chromium alloys balancing elevated-temperature strength, carburization resistance, and aqueous acid corrosion control.",
+  "fullDescription": "Global Metal Hub supplies Incoloy nickel-iron-chromium alloys (including Incoloy 800 and Incoloy 825) for petrochemical heat exchangers, furnace tubes, sour-gas piping, and acid processing equipment.",
+  "category": "nickel-and-superalloys",
+  "featured": false,
+  "displayOrder": 13,
+  "seo": {
+    "title": "Incoloy Supplier & Exporter — Incoloy 800 & 825 Pipes, Tubes, Plates & Flanges | Global Metal Hub",
+    "description": "Industrial Incoloy 800 and Incoloy 825 supplied in pipes, tubes, plates, sheets, round bars, fittings, and flanges."
+  },
+  "grades": [
+    {
+      "id": "incoloy-800",
+      "name": "Incoloy 800",
+      "slug": "800",
+      "materialId": "incoloy",
+      "shortDescription": "Nickel-iron-chromium alloy engineered for structural stability and oxidation/carburization resistance at elevated temperatures.",
+      "description": "Incoloy 800 resists oxidation, carburization, and sigma-phase embrittlement under sustained thermal exposure in petrochemical crackers, process heaters, and heat-treating equipment.",
+      "commonAliases": ["Alloy 800", "Incoloy Alloy 800"],
+      "applicableStandards": [],
+      "chemicalComposition": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "elements": []
+      },
+      "mechanicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "condition": null,
+        "notes": null,
+        "properties": []
+      },
+      "physicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "properties": []
+      },
+      "availableProducts": [
+        { "productTypeId": "pipe", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "tube", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "plate", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "sheet", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "round-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "fittings", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "flanges", "applicableStandards": [], "supplyConditions": [] }
+      ],
+      "applications": [
+        "Ethylene and steam-methane reformer furnace tubes",
+        "Process heat exchangers and superheater piping",
+        "Industrial electric heating element sheathing"
+      ],
+      "industries": [
+        "Petrochemical",
+        "Thermal Processing & Furnaces",
+        "Power Generation",
+        "Chemical Processing"
+      ],
+      "relatedGrades": ["incoloy-825", "inconel-600", "ss-310s"],
+      "seo": {
+        "title": "Incoloy 800 — High-Temperature Pipes, Tubes, Plates & Flanges | Global Metal Hub",
+        "description": "Industrial Incoloy 800 supplied in pipes, tubes, plates, sheets, round bars, fittings, and flanges for petrochemical and thermal service."
+      },
+      "featured": false,
+      "displayOrder": 1
+    },
+    {
+      "id": "incoloy-825",
+      "name": "Incoloy 825",
+      "slug": "825",
+      "materialId": "incoloy",
+      "shortDescription": "Molybdenum-, copper-, and titanium-stabilized nickel-iron-chromium alloy designed for sulfuric/phosphoric acids and sour-gas service.",
+      "description": "Incoloy 825 delivers robust resistance to both reducing and oxidizing acids, chloride stress-corrosion cracking, and sour oilfield production fluids.",
+      "commonAliases": ["Alloy 825", "Incoloy Alloy 825"],
+      "applicableStandards": [],
+      "chemicalComposition": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "elements": []
+      },
+      "mechanicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "condition": null,
+        "notes": null,
+        "properties": []
+      },
+      "physicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "properties": []
+      },
+      "availableProducts": [
+        { "productTypeId": "pipe", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "tube", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "plate", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "sheet", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "round-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "fittings", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "flanges", "applicableStandards": [], "supplyConditions": [] }
+      ],
+      "applications": [
+        "Sour-gas gathering flowlines and downhole tubing",
+        "Sulfuric and phosphoric acid pickling and processing units",
+        "Pollution-control scrubbers and seawater heat exchangers"
+      ],
+      "industries": [
+        "Oil & Gas",
+        "Chemical Processing",
+        "Marine & Offshore",
+        "Petrochemical"
+      ],
+      "relatedGrades": ["incoloy-800", "ss-904l", "hastelloy-c276"],
+      "seo": {
+        "title": "Incoloy 825 — Acid & Sour-Service Pipes, Tubes, Plates & Flanges | Global Metal Hub",
+        "description": "Industrial Incoloy 825 supplied in pipes, tubes, plates, sheets, round bars, fittings, and flanges for sour-gas and acid plants."
+      },
+      "featured": true,
+      "displayOrder": 2
+    }
+  ]
+}

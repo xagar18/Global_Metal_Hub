@@ -1,0 +1,198 @@
+/* ==========================================================================
+   GLOBAL METAL HUB — SEMANTIC BASE RESET & ACCESSIBILITY DEFAULTS
+   ========================================================================== */
+
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    font-size: 100%;
+    font-family: var(--font-body);
+    line-height: var(--leading-normal);
+    color: var(--color-text-primary);
+    background-color: var(--color-bg-page);
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+    /* clip prevents horizontal overflow without breaking position: sticky */
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background-color: var(--color-bg-page);
+    color: var(--color-text-primary);
+    overflow-x: clip;
+  }
+
+  #root {
+    min-height: 100svh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  main {
+    flex: 1 0 auto;
+  }
+
+  /* Offset hash-anchor scrolls for sticky header */
+  [id] {
+    scroll-margin-top: calc(var(--header-height-desktop) + var(--space-6));
+  }
+
+  @media (max-width: 1023px) {
+    [id] {
+      scroll-margin-top: calc(var(--header-height-mobile) + var(--space-5));
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p,
+  figure,
+  blockquote,
+  dl,
+  dd {
+    margin: 0;
+  }
+
+  ul[class],
+  ol[class] {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  img,
+  picture,
+  svg,
+  video,
+  canvas {
+    display: block;
+    max-width: 100%;
+  }
+
+  img {
+    height: auto;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+  }
+
+  button {
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+  }
+
+  button:disabled,
+  [aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  table {
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+
+  hr {
+    border: 0;
+    border-top: 1px solid var(--color-border-default);
+    margin: var(--space-8) 0;
+  }
+
+  /* Accessible Keyboard Focus Indicator */
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: var(--focus-ring-width) solid var(--focus-ring-color);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  /* High-contrast focus ring on Navy dark surfaces */
+  :where(
+    .gmh-surface-navy,
+    .gmh-section--navy,
+    .gmh-cta--navy,
+    .gmh-topbar,
+    .gmh-hero,
+    .gmh-site-footer
+  )
+    :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline-color: var(--focus-ring-color-inverse);
+  }
+
+  /* Skip to main content link for keyboard and assistive technology users */
+  .gmh-skip-link {
+    position: fixed;
+    top: var(--space-3);
+    left: var(--space-3);
+    z-index: var(--z-skip-link);
+    padding: var(--space-3) var(--space-5);
+    background-color: var(--color-bg-navy);
+    color: var(--color-text-inverse);
+    border: 2px solid var(--color-border-accent);
+    border-radius: var(--radius-xs);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+    text-decoration: none;
+    transform: translateY(-200%);
+    transition: transform var(--duration-fast) var(--ease-out);
+  }
+
+  .gmh-skip-link:focus-visible {
+    transform: translateY(0);
+  }
+
+  /* Body scroll lock for mobile drawer / overlays */
+  .gmh-scroll-lock {
+    overflow: hidden;
+  }
+
+  ::selection {
+    background-color: var(--color-bg-navy);
+    color: var(--color-text-inverse);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

@@ -1,0 +1,513 @@
+{
+  "id": "aluminium",
+  "name": "Aluminium",
+  "slug": "aluminium",
+  "shortDescription": "Lightweight corrosion-resistant aluminium alloys spanning 1xxx to 7xxx series for marine, aerospace, architectural, and structural manufacturing.",
+  "fullDescription": "Global Metal Hub supplies industrial aluminium alloys from commercially pure forming grades to marine-grade 5xxx plates, versatile 6xxx structural extrusions and piping, and high-strength 2xxx/7xxx aerospace alloys.",
+  "category": "non-ferrous-metals",
+  "featured": true,
+  "displayOrder": 6,
+  "seo": {
+    "title": "Aluminium Supplier & Exporter — 1100, 2024, 3003, 5052, 5083, 6061, 6063, 6082 & 7075 | Global Metal Hub",
+    "description": "Industrial aluminium grades supplied in pipes, tubes, plates, sheets, coils, bars, circles, and structural sections for marine, aerospace, and engineering sectors."
+  },
+  "grades": [
+    {
+      "id": "al-1100",
+      "name": "Aluminium 1100",
+      "slug": "1100",
+      "materialId": "aluminium",
+      "shortDescription": "Commercially pure aluminium grade valued for workability, thermal conductivity, and chemical corrosion resistance.",
+      "description": "Aluminium 1100 is a commercially pure non-heat-treatable alloy chosen for deep drawing, spinning, chemical storage equipment, and heat-transfer fins where formability is prioritized over high strength.",
+      "commonAliases": ["AA 1100", "Alloy 1100"],
+      "applicableStandards": [],
+      "chemicalComposition": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "elements": []
+      },
+      "mechanicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "condition": null,
+        "notes": null,
+        "properties": []
+      },
+      "physicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "properties": []
+      },
+      "availableProducts": [
+        { "productTypeId": "sheet", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "plate", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "coil", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "circle", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "wire", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "round-bar", "applicableStandards": [], "supplyConditions": [] }
+      ],
+      "applications": [
+        "Chemical processing tanks and cladding",
+        "Heat exchanger fins and thermal shields",
+        "Spun hollowware, discs, and decorative trim"
+      ],
+      "industries": [
+        "Chemical Processing",
+        "HVAC & Thermal",
+        "Food & Beverage",
+        "Electrical & Electronics"
+      ],
+      "relatedGrades": ["al-3003", "al-5052"],
+      "seo": {
+        "title": "Aluminium 1100 — Sheets, Plates, Coils, Circles & Wire | Global Metal Hub",
+        "description": "Commercially pure Aluminium 1100 supplied in sheets, plates, coils, circles, wire, and round bars for forming and thermal uses."
+      },
+      "featured": false,
+      "displayOrder": 1
+    },
+    {
+      "id": "al-2024",
+      "name": "Aluminium 2024",
+      "slug": "2024",
+      "materialId": "aluminium",
+      "shortDescription": "High-strength copper-alloyed heat-treatable aluminium engineered for fatigue-critical aerospace and precision machined parts.",
+      "description": "Aluminium 2024 offers a high strength-to-weight ratio and strong fatigue resistance, widely used for aircraft structures, precision machined fittings, and heavy-duty mechanical parts.",
+      "commonAliases": ["AA 2024", "Alloy 2024"],
+      "applicableStandards": [],
+      "chemicalComposition": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "elements": []
+      },
+      "mechanicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "condition": null,
+        "notes": null,
+        "properties": []
+      },
+      "physicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "properties": []
+      },
+      "availableProducts": [
+        { "productTypeId": "plate", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "sheet", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "round-bar", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "flat-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "tube", "applicableStandards": [], "supplyConditions": [] }
+      ],
+      "applications": [
+        "Aerospace fuselage and wing structural panels",
+        "Precision machined couplings and gears",
+        "High-fatigue structural fasteners and shafts"
+      ],
+      "industries": [
+        "Aerospace",
+        "Defense & Industrial Machinery",
+        "Precision Machining"
+      ],
+      "relatedGrades": ["al-7075", "al-6061"],
+      "seo": {
+        "title": "Aluminium 2024 — Aerospace Plates, Sheets, Bars & Tubes | Global Metal Hub",
+        "description": "High-strength Aluminium 2024 supplied in plates, sheets, round bars, flat bars, and tubes for aerospace and precision engineering."
+      },
+      "featured": false,
+      "displayOrder": 2
+    },
+    {
+      "id": "al-3003",
+      "name": "Aluminium 3003",
+      "slug": "3003",
+      "materialId": "aluminium",
+      "shortDescription": "Manganese-alloyed general-purpose aluminium offering higher strength than 1100 with excellent formability and corrosion resistance.",
+      "description": "Aluminium 3003 is a widely used non-heat-treatable sheet, coil, and tubing alloy for chemical equipment, architectural roofing, insulation jacketing, and heat exchangers.",
+      "commonAliases": ["AA 3003", "Alloy 3003"],
+      "applicableStandards": [],
+      "chemicalComposition": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "elements": []
+      },
+      "mechanicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "condition": null,
+        "notes": null,
+        "properties": []
+      },
+      "physicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "properties": []
+      },
+      "availableProducts": [
+        { "productTypeId": "sheet", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "plate", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "coil", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "circle", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "tube", "applicableStandards": [], "supplyConditions": [] }
+      ],
+      "applications": [
+        "Thermal insulation jacketing and ducting",
+        "Chemical drums, tanks, and heat exchanger tubes",
+        "Architectural cladding and formed panels"
+      ],
+      "industries": [
+        "HVAC & Thermal",
+        "Architecture & Construction",
+        "Chemical Processing",
+        "Food & Beverage"
+      ],
+      "relatedGrades": ["al-1100", "al-5052"],
+      "seo": {
+        "title": "Aluminium 3003 — Sheets, Plates, Coils, Circles & Tubes | Global Metal Hub",
+        "description": "Industrial Aluminium 3003 supplied in sheets, plates, coils, circles, and tubes for forming, cladding, and HVAC systems."
+      },
+      "featured": false,
+      "displayOrder": 3
+    },
+    {
+      "id": "al-5052",
+      "name": "Aluminium 5052",
+      "slug": "5052",
+      "materialId": "aluminium",
+      "shortDescription": "Magnesium-alloyed sheet and plate aluminium noted for marine corrosion resistance, fatigue strength, and formability.",
+      "description": "Aluminium 5052 is a versatile non-heat-treatable magnesium alloy extensively fabricated into marine components, fuel tanks, electronic enclosures, and sheet metal assemblies.",
+      "commonAliases": ["AA 5052", "Alloy 5052"],
+      "applicableStandards": [],
+      "chemicalComposition": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "elements": []
+      },
+      "mechanicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "condition": null,
+        "notes": null,
+        "properties": []
+      },
+      "physicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "properties": []
+      },
+      "availableProducts": [
+        { "productTypeId": "sheet", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "plate", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "coil", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "circle", "applicableStandards": [], "supplyConditions": [] }
+      ],
+      "applications": [
+        "Marine superstructures and boat hulls",
+        "Hydraulic tubes, fuel tanks, and enclosures",
+        "Precision formed industrial sheet metal cabinets"
+      ],
+      "industries": [
+        "Marine & Offshore",
+        "Automotive & Transport",
+        "Electrical & Electronics",
+        "Heavy Fabrication"
+      ],
+      "relatedGrades": ["al-5083", "al-3003", "al-6061"],
+      "seo": {
+        "title": "Aluminium 5052 — Marine Sheets, Plates, Coils & Circles | Global Metal Hub",
+        "description": "Corrosion-resistant Aluminium 5052 supplied in sheets, plates, coils, and circles for marine and precision sheet fabrication."
+      },
+      "featured": true,
+      "displayOrder": 4
+    },
+    {
+      "id": "al-5083",
+      "name": "Aluminium 5083",
+      "slug": "5083",
+      "materialId": "aluminium",
+      "shortDescription": "High-strength marine and cryogenic aluminium alloy offering exceptional resistance to seawater and industrial chemicals.",
+      "description": "Aluminium 5083 retains strong structural integrity after welding and performs reliably in seawater exposure and cryogenic vessels such as LNG tanks and shipbuilding.",
+      "commonAliases": ["AA 5083", "Alloy 5083"],
+      "applicableStandards": [],
+      "chemicalComposition": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "elements": []
+      },
+      "mechanicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "condition": null,
+        "notes": null,
+        "properties": []
+      },
+      "physicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "properties": []
+      },
+      "availableProducts": [
+        { "productTypeId": "plate", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "sheet", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "round-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "flat-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "pipe", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "structural-sections", "applicableStandards": [], "supplyConditions": [] }
+      ],
+      "applications": [
+        "Shipbuilding hulls, decks, and offshore superstructures",
+        "Cryogenic and LNG pressure vessels",
+        "Heavy transport bodies and welded marine frames"
+      ],
+      "industries": [
+        "Marine & Offshore",
+        "Oil & Gas",
+        "Automotive & Transport",
+        "Heavy Fabrication"
+      ],
+      "relatedGrades": ["al-5052", "al-6082", "al-6061"],
+      "seo": {
+        "title": "Aluminium 5083 — Marine & Cryogenic Plates, Sheets & Bars | Global Metal Hub",
+        "description": "Marine-grade Aluminium 5083 supplied in plates, sheets, bars, pipes, and structural sections for shipbuilding and cryogenic vessels."
+      },
+      "featured": true,
+      "displayOrder": 5
+    },
+    {
+      "id": "al-6061",
+      "name": "Aluminium 6061",
+      "slug": "6061",
+      "materialId": "aluminium",
+      "shortDescription": "Versatile precipitation-hardened aluminium alloy balancing structural strength, machinability, weldability, and corrosion resistance.",
+      "description": "Aluminium 6061 is one of the most broadly utilized structural engineering aluminium alloys, stocked and supplied across tubular, plate, bar, and piping forms for global B2B manufacturing.",
+      "commonAliases": ["AA 6061", "Alloy 6061"],
+      "applicableStandards": [],
+      "chemicalComposition": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "elements": []
+      },
+      "mechanicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "condition": null,
+        "notes": null,
+        "properties": []
+      },
+      "physicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "properties": []
+      },
+      "availableProducts": [
+        { "productTypeId": "pipe", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "tube", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "plate", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "sheet", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "round-bar", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "flat-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "square-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "hex-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "fittings", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "flanges", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "structural-sections", "applicableStandards": [], "supplyConditions": [] }
+      ],
+      "applications": [
+        "Structural industrial frames, trusses, and platforms",
+        "Precision CNC-machined housings and manifolds",
+        "Industrial piping, tubing, and transport equipment"
+      ],
+      "industries": [
+        "Heavy Engineering",
+        "Automotive & Transport",
+        "Marine & Offshore",
+        "Aerospace",
+        "Architecture & Construction"
+      ],
+      "relatedGrades": ["al-6082", "al-6063", "al-7075", "al-5083"],
+      "seo": {
+        "title": "Aluminium 6061 — Pipes, Tubes, Plates, Bars & Structural Sections | Global Metal Hub",
+        "description": "Industrial Aluminium 6061 supplied in pipes, tubes, plates, sheets, round/flat/square/hex bars, fittings, flanges, and structural sections."
+      },
+      "featured": true,
+      "displayOrder": 6
+    },
+    {
+      "id": "al-6063",
+      "name": "Aluminium 6063",
+      "slug": "6063",
+      "materialId": "aluminium",
+      "shortDescription": "Architectural extrusion aluminium alloy offering smooth surface finish, anodizing quality, and corrosion resistance.",
+      "description": "Aluminium 6063 is primarily supplied in extruded pipes, tubes, bars, and architectural profiles where surface finish quality, complex cross-sections, and corrosion resistance are required.",
+      "commonAliases": ["AA 6063", "Alloy 6063"],
+      "applicableStandards": [],
+      "chemicalComposition": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "elements": []
+      },
+      "mechanicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "condition": null,
+        "notes": null,
+        "properties": []
+      },
+      "physicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "properties": []
+      },
+      "availableProducts": [
+        { "productTypeId": "pipe", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "tube", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "round-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "flat-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "square-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "structural-sections", "applicableStandards": [], "supplyConditions": [], "featured": true }
+      ],
+      "applications": [
+        "Architectural framing, railings, and curtain-wall extrusions",
+        "Irrigation and fluid transfer tubing",
+        "Heat-sink profiles and electrical busbar supports"
+      ],
+      "industries": [
+        "Architecture & Construction",
+        "Electrical & Electronics",
+        "HVAC & Thermal"
+      ],
+      "relatedGrades": ["al-6061", "al-6082"],
+      "seo": {
+        "title": "Aluminium 6063 — Extruded Pipes, Tubes, Bars & Sections | Global Metal Hub",
+        "description": "Architectural Aluminium 6063 supplied in extruded pipes, tubes, bars, and structural sections with clean anodizing performance."
+      },
+      "featured": false,
+      "displayOrder": 7
+    },
+    {
+      "id": "al-6082",
+      "name": "Aluminium 6082",
+      "slug": "6082",
+      "materialId": "aluminium",
+      "shortDescription": "High-strength 6xxx structural aluminium alloy widely specified across European and international heavy engineering projects.",
+      "description": "Aluminium 6082 is a structural medium-to-high-strength alloy incorporating manganese to control grain structure, commonly chosen for cranes, bridges, trusses, and heavy machined components.",
+      "commonAliases": ["AA 6082", "EN AW-6082"],
+      "applicableStandards": [],
+      "chemicalComposition": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "elements": []
+      },
+      "mechanicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "condition": null,
+        "notes": null,
+        "properties": []
+      },
+      "physicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "properties": []
+      },
+      "availableProducts": [
+        { "productTypeId": "plate", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "sheet", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "round-bar", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "flat-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "square-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "pipe", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "tube", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "structural-sections", "applicableStandards": [], "supplyConditions": [] }
+      ],
+      "applications": [
+        "Heavy structural trusses, cranes, and modular bridges",
+        "Transport chassis and offshore gangways",
+        "High-stress machined blocks and shafts"
+      ],
+      "industries": [
+        "Heavy Engineering",
+        "EPC & Infrastructure",
+        "Automotive & Transport",
+        "Marine & Offshore"
+      ],
+      "relatedGrades": ["al-6061", "al-5083", "al-7075"],
+      "seo": {
+        "title": "Aluminium 6082 — Structural Plates, Bars, Pipes & Sections | Global Metal Hub",
+        "description": "Structural Aluminium 6082 supplied in plates, sheets, round/flat/square bars, pipes, tubes, and structural sections."
+      },
+      "featured": false,
+      "displayOrder": 8
+    },
+    {
+      "id": "al-7075",
+      "name": "Aluminium 7075",
+      "slug": "7075",
+      "materialId": "aluminium",
+      "shortDescription": "Ultra-high-strength zinc-alloyed aluminium engineered for aerospace, tooling, defense, and highly stressed machined components.",
+      "description": "Aluminium 7075 delivers strength comparable to many steels at a fraction of the weight, supplied in plates, sheets, and solid bars for precision CNC tooling and high-load structural parts.",
+      "commonAliases": ["AA 7075", "Alloy 7075"],
+      "applicableStandards": [],
+      "chemicalComposition": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "elements": []
+      },
+      "mechanicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "condition": null,
+        "notes": null,
+        "properties": []
+      },
+      "physicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "properties": []
+      },
+      "availableProducts": [
+        { "productTypeId": "plate", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "sheet", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "round-bar", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "flat-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "square-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "hex-bar", "applicableStandards": [], "supplyConditions": [] }
+      ],
+      "applications": [
+        "Aerospace structural spars and precision brackets",
+        "Injection molding and precision tooling plates",
+        "High-stress gears, shafts, and actuator bodies"
+      ],
+      "industries": [
+        "Aerospace",
+        "Precision Machining",
+        "Defense & Industrial Machinery",
+        "Automotive & Transport"
+      ],
+      "relatedGrades": ["al-2024", "al-6061", "ti-grade-5"],
+      "seo": {
+        "title": "Aluminium 7075 — High-Strength Plates, Sheets & Solid Bars | Global Metal Hub",
+        "description": "High-strength Aluminium 7075 supplied in plates, sheets, and round, flat, square, and hex bars for aerospace and precision CNC applications."
+      },
+      "featured": true,
+      "displayOrder": 9
+    }
+  ]
+}

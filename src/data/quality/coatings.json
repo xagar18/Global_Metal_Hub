@@ -1,0 +1,49 @@
+{
+  "eyebrow": "Value-Added Supply Options",
+  "heading": "Coating & Surface Treatments",
+  "lead": "Surface condition and corrosion-protection treatments coordinated on an enquiry basis through our vetted mill and supply network.",
+  "networkDisclosure": "Global Metal Hub operates as an industrial metal supplier, stockist, and exporter and does not own or operate in-house coating, pickling, or heat-treatment plants. Surface finishes and protective coatings listed below are enquiry-based options coordinated with qualified mills or approved processing partners subject to material grade, product form, and order quantity.",
+  "treatments": [
+    {
+      "id": "pickling-passivation",
+      "name": "Pickling & Passivation",
+      "availabilityStatus": "enquiry_based",
+      "summary": "Acid pickling removes mill scale, weld discoloration, and surface iron contamination, while passivation restores a uniform chromium-oxide passive film on stainless, duplex, and nickel alloys.",
+      "applicableMaterialsNote": "Typically requested for stainless steel, duplex steel, super duplex steel, and nickel-alloy pipes, tubes, plates, sheets, fittings, and flanges.",
+      "enquiryGuidance": "Specify required pickling/passivation standard or surface cleanliness criteria in your RFQ."
+    },
+    {
+      "id": "polishing",
+      "name": "Mechanical & Sanitary Polishing",
+      "availabilityStatus": "enquiry_based",
+      "summary": "Abrasive belt or mechanical polishing achieves defined grit finishes and surface roughness (Ra) levels for hygienic, architectural, and corrosion-sensitive components.",
+      "applicableMaterialsNote": "Commonly requested for austenitic stainless steel tubes, pipes, sheets, and round bars in pharmaceutical, food, and architectural applications.",
+      "enquiryGuidance": "Indicate target grit finish (e.g., 180–600 grit), internal vs. external polishing, or maximum Ra roughness requirement."
+    },
+    {
+      "id": "surface-finishing",
+      "name": "Mill & Flat-Rolled Surface Finishes",
+      "availabilityStatus": "enquiry_based",
+      "summary": "Flat-rolled sheets, plates, and coils—as well as cold-drawn or peeled bars—can be sourced in standard mill-produced surface conditions depending on alloy grade and rolling route.",
+      "applicableMaterialsNote": "Relevant to stainless steel sheets/plates/coils (e.g., hot-rolled No. 1, cold-rolled 2B, brushed No. 4) and aluminium/non-ferrous sheet or extruded profiles.",
+      "enquiryGuidance": "Specify desired mill finish designation and whether protective PVC/PE film is required on flat sheets or coils."
+    },
+    {
+      "id": "protective-coatings",
+      "name": "External & Internal Protective Coatings",
+      "availabilityStatus": "enquiry_based",
+      "summary": "Industrial anti-corrosion coating systems—such as FBE, 3LPE, liquid epoxy, or temporary export varnish/oil protection—help safeguard carbon and alloy steel piping during storage, transit, and underground or marine service.",
+      "applicableMaterialsNote": "Primarily requested for carbon steel line pipes, structural plates, alloy steel piping, and export shipments requiring corrosion protection.",
+      "enquiryGuidance": "Confirm exact coating system, dry film thickness (DFT), cutback length for weld ends, and inspection standard."
+    },
+    {
+      "id": "galvanizing-anodizing",
+      "name": "Hot-Dip Galvanizing & Anodizing Coordination",
+      "availabilityStatus": "enquiry_based",
+      "summary": "Zinc coating for carbon steel structural/piping elements or anodizing-quality surface preparation for architectural aluminium extrusions and sheets can be evaluated per project requirement.",
+      "applicableMaterialsNote": "Hot-dip galvanizing applies to carbon steel sections and pipes; anodizing-grade finish applies to aluminium grades such as 6063 and 5052.",
+      "enquiryGuidance": "Specify coating thickness/mass or anodizing grade requirement along with order volume for feasibility confirmation."
+    }
+  ],
+  "todo": "TODO: Confirm which specific coating, polishing, and surface treatment services are formally verified across Global Metal Hub's approved supply partners, and update `availabilityStatus` accordingly."
+}

@@ -1,0 +1,130 @@
+{
+  "id": "duplex-steel",
+  "name": "Duplex Steel",
+  "slug": "duplex-steel",
+  "shortDescription": "Austenitic-ferritic duplex stainless steels combining higher strength with strong resistance to chloride stress corrosion cracking.",
+  "fullDescription": "Duplex stainless steels feature a balanced dual-phase microstructure that delivers significantly higher mechanical strength than standard austenitic grades alongside superior resistance to chloride stress corrosion cracking.",
+  "category": "stainless-and-duplex",
+  "featured": true,
+  "displayOrder": 2,
+  "seo": {
+    "title": "Duplex Steel Supplier & Exporter — S31803 & S32205 Pipes, Plates & Flanges | Global Metal Hub",
+    "description": "Source industrial Duplex Steel grades UNS S31803 and UNS S32205 in pipes, tubes, plates, sheets, round bars, fittings, and flanges."
+  },
+  "grades": [
+    {
+      "id": "duplex-s31803",
+      "name": "Duplex S31803",
+      "slug": "s31803",
+      "materialId": "duplex-steel",
+      "shortDescription": "Standard duplex stainless steel widely specified for offshore piping, pressure vessels, and chemical plant heat exchangers.",
+      "description": "Duplex S31803 provides a robust balance of strength and chloride corrosion resistance for demanding oil and gas, desalination, and chemical processing installations.",
+      "commonAliases": ["UNS S31803", "Duplex 2205"],
+      "applicableStandards": [],
+      "chemicalComposition": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "elements": []
+      },
+      "mechanicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "condition": null,
+        "notes": null,
+        "properties": []
+      },
+      "physicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "properties": []
+      },
+      "availableProducts": [
+        { "productTypeId": "pipe", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "tube", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "plate", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "sheet", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "round-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "fittings", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "flanges", "applicableStandards": [], "supplyConditions": [] }
+      ],
+      "applications": [
+        "Offshore oil and gas flowlines",
+        "Heat exchangers and process pressure vessels",
+        "Chemical tankers and cargo piping"
+      ],
+      "industries": [
+        "Oil & Gas",
+        "Marine & Offshore",
+        "Chemical Processing",
+        "Desalination & Water Treatment"
+      ],
+      "relatedGrades": ["duplex-s32205", "super-duplex-s32750", "ss-316l"],
+      "seo": {
+        "title": "Duplex S31803 Steel — Pipes, Tubes, Plates, Fittings & Flanges | Global Metal Hub",
+        "description": "Industrial Duplex S31803 supplied in pipes, tubes, plates, sheets, round bars, fittings, and flanges for corrosive high-strength applications."
+      },
+      "featured": true,
+      "displayOrder": 1
+    },
+    {
+      "id": "duplex-s32205",
+      "name": "Duplex S32205",
+      "slug": "s32205",
+      "materialId": "duplex-steel",
+      "shortDescription": "Tighter-composition 22% chromium duplex stainless steel preferred for high-integrity welded corrosive service.",
+      "description": "Duplex S32205 refines the compositional range of standard 2205 duplex steel to maintain consistent pitting resistance and mechanical strength across pipes, plates, bars, and forged piping components.",
+      "commonAliases": ["UNS S32205", "Duplex 2205"],
+      "applicableStandards": [],
+      "chemicalComposition": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "elements": []
+      },
+      "mechanicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "condition": null,
+        "notes": null,
+        "properties": []
+      },
+      "physicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "properties": []
+      },
+      "availableProducts": [
+        { "productTypeId": "pipe", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "tube", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "plate", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "sheet", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "round-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "flat-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "fittings", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "flanges", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "ring", "applicableStandards": [], "supplyConditions": [] }
+      ],
+      "applications": [
+        "Subsea and topside process piping",
+        "Desalination high-pressure vessels and headers",
+        "Chemical processing separators and scrubbers"
+      ],
+      "industries": [
+        "Oil & Gas",
+        "Marine & Offshore",
+        "Desalination & Water Treatment",
+        "Chemical Processing"
+      ],
+      "relatedGrades": ["duplex-s31803", "super-duplex-s32750", "super-duplex-s32760"],
+      "seo": {
+        "title": "Duplex S32205 (2205) Steel — Pipes, Plates, Bars & Flanges | Global Metal Hub",
+        "description": "Industrial Duplex S32205 supplied in pipes, tubes, plates, sheets, bars, fittings, flanges, and rings for offshore and chemical engineering."
+      },
+      "featured": true,
+      "displayOrder": 2
+    }
+  ]
+}

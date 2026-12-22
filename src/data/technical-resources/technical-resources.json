@@ -1,0 +1,101 @@
+{
+  "eyebrow": "Technical Resources & Knowledge Hub",
+  "heading": "Technical Information, Material Guides & References",
+  "lead": "Navigate verified catalogue material profiles, grade comparison pathways, international standards overview, sizing guidance, and technical procurement FAQs.",
+  "gradeComparisons": [
+    {
+      "id": "ss-304-vs-316l",
+      "title": "SS 304 vs. SS 304L vs. SS 316L",
+      "summary": "Compare general-purpose austenitic stainless steel against low-carbon welded grades and molybdenum-bearing marine/chemical grades.",
+      "gradeIds": ["ss-304", "ss-304l", "ss-316l"]
+    },
+    {
+      "id": "duplex-vs-super-duplex",
+      "title": "Duplex S32205 vs. Super Duplex S32750",
+      "summary": "Compare standard 22% Cr duplex steel against high-alloy 25% Cr super duplex steel for offshore, desalination, and severe chloride service.",
+      "gradeIds": ["duplex-s32205", "super-duplex-s32750", "super-duplex-s32760"]
+    },
+    {
+      "id": "aluminium-6xxx-vs-7xxx",
+      "title": "Aluminium 6061 vs. 6063 vs. 6082 vs. 7075",
+      "summary": "Compare versatile structural 6xxx aluminium alloys and architectural extrusions against high-strength aerospace 7075.",
+      "gradeIds": ["al-6061", "al-6063", "al-6082", "al-7075"]
+    },
+    {
+      "id": "nickel-superalloys",
+      "title": "Inconel 625 vs. Hastelloy C276 vs. Incoloy 825",
+      "summary": "Compare high-nickel corrosion-resistant superalloys across marine, sour-gas, acid processing, and high-temperature applications.",
+      "gradeIds": ["inconel-625", "hastelloy-c276", "incoloy-825"]
+    }
+  ],
+  "standardsOverview": [
+    {
+      "code": "ASTM / ASME",
+      "scope": "Primary North American and international engineering specifications governing pipes, tubes, plates, sheets, bars, fittings, and flanges."
+    },
+    {
+      "code": "EN / DIN",
+      "scope": "European and German material and dimensional norms, including EN 10204 inspection certificate classifications."
+    },
+    {
+      "code": "API",
+      "scope": "Oil and gas pipeline and energy tubular specifications (such as API 5L line-pipe classifications)."
+    },
+    {
+      "code": "ISO / JIS / IS",
+      "scope": "International, Japanese, and Indian industrial standards applied across global and regional engineering projects."
+    }
+  ],
+  "pipeDimensionsGuidance": {
+    "heading": "Pipe Schedules & Dimensional Specification Guide",
+    "summary": "Because wall thickness varies by Nominal Pipe Size (NPS / DN), schedule designation, and governing standard (e.g., ASME B36.10M for carbon/alloy steel vs. ASME B36.19M for stainless steel), Global Metal Hub does not publish unverified generic dimension tables. Provide these exact parameters when requesting pipe or tube quotations:",
+    "keyParameters": [
+      "Nominal Pipe Size (NPS in inches / DN in mm) or exact Outside Diameter (OD in mm)",
+      "Wall Thickness (mm or BWG for heat-exchanger tubes) or Pipe Schedule (e.g., Sch 10S, Sch 40S, Sch 80)",
+      "Manufacturing Type: Seamless, Welded, ERW, or EFW",
+      "Length Requirement: Single Random (SRL), Double Random (DRL), or exact Cut Lengths",
+      "End Finish: Plain End (PE), Beveled End (BE), or Threaded"
+    ]
+  },
+  "weightCalculationGuidance": {
+    "heading": "Theoretical Weight Estimation Reference",
+    "summary": "Theoretical dispatch weight depends on verified alloy density and exact finished tolerances. We refrain from publishing unverified density constants online; share your dimensional bill of materials with our sales desk for exact calculated tonnage per grade and product form:",
+    "formInputs": [
+      { "form": "Pipes & Tubes", "inputs": "Outside Diameter (OD), Wall Thickness (WT), Total Length, and Material Grade" },
+      { "form": "Plates, Sheets & Coils", "inputs": "Thickness, Width, Length (or Coil Weight), Piece Count, and Material Grade" },
+      { "form": "Round, Square & Hex Bars", "inputs": "Diameter or Across-Flats (A/F), Length, Quantity, and Material Grade" },
+      { "form": "Flat Bars & Structural Sections", "inputs": "Cross-Section Dimensions, Web/Flange Thickness, Length, and Material Grade" }
+    ]
+  },
+  "articles": {
+    "items": [],
+    "todo": "TODO: Add verified technical blog articles and metallurgy guides (title, slug, summary, category, verified content) when editorial publishing begins."
+  },
+  "faqs": [
+    {
+      "id": "faq-role",
+      "question": "Does Global Metal Hub manufacture metals or operate as a supplier and exporter?",
+      "answer": "Global Metal Hub operates as an industrial metal supplier, stockist, and international exporter. We source and coordinate stock and mill supplies across ferrous, non-ferrous, nickel-alloy, and titanium grades to match buyer project specifications."
+    },
+    {
+      "id": "faq-product-forms",
+      "question": "Are all product forms available in every material grade?",
+      "answer": "No. Product form availability varies by alloy and metallurgical route. Each grade page in our catalogue displays only the specific product forms assigned to that grade—for example, pipes, tubes, plates, sheets, bars, fittings, or flanges."
+    },
+    {
+      "id": "faq-mtc",
+      "question": "How are chemical composition, mechanical properties, and Mill Test Certificates provided?",
+      "answer": "We publish only audited standard data on our website and never invent technical values. Official Mill Test Certificates (MTC) with heat-specific chemical analysis and mechanical test results are coordinated and supplied against confirmed orders."
+    },
+    {
+      "id": "faq-coatings",
+      "question": "Can Global Metal Hub supply pickled, polished, or coated metal products?",
+      "answer": "Surface finishes, pickling and passivation, polishing, and protective coatings can be reviewed on an enquiry basis through our vetted mill and supply network. Availability depends on grade, product form, and order quantity."
+    },
+    {
+      "id": "faq-rfq",
+      "question": "What details should I include for the fastest quotation turnaround?",
+      "answer": "Include your required Material Category, Grade, Product Form, Dimensions (OD/WT/Schedule or Thickness × Width × Length), Quantity, Applicable Standard, and Delivery Location (city or destination port). You can prefill Material, Grade, and Product Form directly from any product page."
+    }
+  ]
+}

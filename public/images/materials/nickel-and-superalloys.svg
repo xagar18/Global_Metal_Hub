@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" width="800" height="540" role="img" aria-label="Nickel and high-temperature superalloy heat exchanger tube bundles, forged flanges, and seamless rings">
+  <defs>
+    <linearGradient id="niBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#001033" />
+      <stop offset="100%" stop-color="#062055" />
+    </linearGradient>
+    <linearGradient id="niAlloy" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E5E9F0" />
+      <stop offset="50%" stop-color="#A7A9AC" />
+      <stop offset="100%" stop-color="#4B5563" />
+    </linearGradient>
+    <pattern id="niGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#A7A9AC" stroke-opacity="0.14" stroke-width="1" />
+    </pattern>
+  </defs>
+  <rect width="800" height="540" fill="url(#niBg)" />
+  <rect width="800" height="540" fill="url(#niGrid)" />
+  <rect x="0" y="0" width="800" height="5" fill="#D4A017" />
+
+  <!-- Heat Exchanger Tube Sheet / Forged Flange Assembly (Left) -->
+  <g transform="translate(265, 272)">
+    <circle r="154" fill="url(#niAlloy)" stroke="#FFFFFF" stroke-width="2.5" />
+    <circle r="126" fill="#001848" stroke="#A7A9AC" stroke-width="1.6" />
+    <circle r="112" fill="none" stroke="#D4A017" stroke-width="1.6" stroke-dasharray="6 6" />
+    <!-- Precision Tube Bundle Bore Grid -->
+    <g fill="#001033" stroke="#E5E9F0" stroke-width="2">
+      <circle cx="0" cy="0" r="18" stroke="#D4A017" stroke-width="2.2" />
+      <circle cx="52" cy="0" r="18" />
+      <circle cx="-52" cy="0" r="18" />
+      <circle cx="26" cy="-45" r="18" />
+      <circle cx="-26" cy="-45" r="18" />
+      <circle cx="26" cy="45" r="18" />
+      <circle cx="-26" cy="45" r="18" />
+      <circle cx="78" cy="-45" r="14" />
+      <circle cx="-78" cy="-45" r="14" />
+      <circle cx="78" cy="45" r="14" />
+      <circle cx="-78" cy="45" r="14" />
+      <circle cx="0" cy="-86" r="14" />
+      <circle cx="0" cy="86" r="14" />
+    </g>
+    <!-- Bolt Circle Holes -->
+    <g fill="#D4A017">
+      <circle cx="0" cy="-140" r="5" />
+      <circle cx="99" cy="-99" r="5" />
+      <circle cx="140" cy="0" r="5" />
+      <circle cx="99" cy="99" r="5" />
+      <circle cx="0" cy="140" r="5" />
+      <circle cx="-99" cy="99" r="5" />
+      <circle cx="-140" cy="0" r="5" />
+      <circle cx="-99" cy="-99" r="5" />
+    </g>
+  </g>
+
+  <!-- Seamless Forged Ring & Bar Stock (Right) -->
+  <g transform="translate(600, 272)">
+    <circle r="102" fill="none" stroke="url(#niAlloy)" stroke-width="28" />
+    <circle r="116" fill="none" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="1.5" />
+    <circle r="88" fill="none" stroke="#D4A017" stroke-width="2" />
+  </g>
+
+  <g stroke="#D4A017" stroke-width="1.5" fill="none" stroke-opacity="0.75">
+    <path d="M 30 56 L 30 32 L 54 32" />
+    <path d="M 770 484 L 770 508 L 746 508" />
+  </g>
+</svg>

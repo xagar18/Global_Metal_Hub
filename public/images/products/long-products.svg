@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" width="800" height="540" role="img" aria-label="Industrial solid round bars, hex bars, square bars, flat bars, and drawn alloy wire">
+  <defs>
+    <linearGradient id="lngBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#001033" />
+      <stop offset="100%" stop-color="#0A255E" />
+    </linearGradient>
+    <linearGradient id="lngMetal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="50%" stop-color="#B8C0CC" />
+      <stop offset="100%" stop-color="#4A5568" />
+    </linearGradient>
+    <pattern id="lngGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#A7A9AC" stroke-opacity="0.14" stroke-width="1" />
+    </pattern>
+  </defs>
+  <rect width="800" height="540" fill="url(#lngBg)" />
+  <rect width="800" height="540" fill="url(#lngGrid)" />
+  <rect width="800" height="5" fill="#D4A017" />
+
+  <!-- Solid Round Bar -->
+  <g transform="translate(215, 210)">
+    <path d="M 0 -74 L 310 -145 L 310 3 L 0 74 Z" fill="url(#lngMetal)" opacity="0.86" />
+    <circle r="74" fill="url(#lngMetal)" stroke="#FFFFFF" stroke-width="2.4" />
+    <circle r="54" fill="none" stroke="#001848" stroke-opacity="0.3" stroke-width="1.5" />
+    <circle r="10" fill="#D4A017" />
+  </g>
+
+  <!-- Hex Bar Profile -->
+  <g transform="translate(565, 225)">
+    <polygon points="0,-78 68,-39 68,39 0,78 -68,39 -68,-39" fill="url(#lngMetal)" stroke="#FFFFFF" stroke-width="2.4" />
+    <polygon points="0,-46 40,-23 40,23 0,46 -40,23 -40,-23" fill="none" stroke="#D4A017" stroke-width="2" />
+  </g>
+
+  <!-- Square Bar & Flat Bar Profiles -->
+  <g transform="translate(150, 345)">
+    <rect x="0" y="0" width="112" height="112" fill="url(#lngMetal)" stroke="#FFFFFF" stroke-width="2.2" />
+    <line x1="0" y1="112" x2="112" y2="0" stroke="#D4A017" stroke-width="2" />
+
+    <rect x="160" y="28" width="350" height="56" fill="url(#lngMetal)" stroke="#FFFFFF" stroke-width="2.2" />
+    <line x1="160" y1="56" x2="510" y2="56" stroke="#D4A017" stroke-width="2.4" />
+  </g>
+
+  <g stroke="#D4A017" stroke-width="1.5" fill="none" stroke-opacity="0.8">
+    <path d="M 30 56 L 30 32 L 54 32" />
+    <path d="M 770 484 L 770 508 L 746 508" />
+  </g>
+</svg>

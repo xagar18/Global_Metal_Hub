@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" width="960" height="720" role="img" aria-label="Organized industrial metal stockyard distribution racking showing stainless plates, coils, bars, and seamless pipes">
+  <defs>
+    <pattern id="bayGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#A7A9AC" stroke-opacity="0.22" stroke-width="1" />
+    </pattern>
+    <linearGradient id="metalSheen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="48%" stop-color="#D6DCE5" />
+      <stop offset="100%" stop-color="#9CA3AF" />
+    </linearGradient>
+    <linearGradient id="navyRack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#001848" />
+      <stop offset="100%" stop-color="#001033" />
+    </linearGradient>
+  </defs>
+
+  <rect width="960" height="720" fill="#F5F7FA" />
+  <rect width="960" height="720" fill="url(#bayGrid)" />
+
+  <!-- Architectural Stockyard Frame -->
+  <rect x="44" y="44" width="872" height="632" fill="#FFFFFF" stroke="#A7A9AC" stroke-width="1.5" />
+  <rect x="44" y="44" width="872" height="8" fill="#001848" />
+  <rect x="44" y="52" width="240" height="3" fill="#D4A017" />
+
+  <!-- Bay Divider Lines -->
+  <line x1="480" y1="84" x2="480" y2="640" stroke="#A7A9AC" stroke-opacity="0.45" stroke-width="1" />
+  <line x1="76" y1="362" x2="884" y2="362" stroke="#A7A9AC" stroke-opacity="0.45" stroke-width="1" />
+
+  <!-- Quadrant 1: Seamless Pipes & Tubes Bundle -->
+  <g transform="translate(100, 108)">
+    <rect x="0" y="0" width="340" height="220" fill="#F5F7FA" stroke="#A7A9AC" stroke-opacity="0.5" />
+    <!-- Steel Racking Stanchions -->
+    <rect x="34" y="176" width="272" height="14" fill="url(#navyRack)" />
+    <rect x="48" y="36" width="10" height="154" fill="url(#navyRack)" />
+    <rect x="282" y="36" width="10" height="154" fill="url(#navyRack)" />
+    <!-- Pipe Cross-Section Pyramid -->
+    <g transform="translate(104, 152)" stroke="#001848" stroke-width="2.2">
+      <circle cx="0" cy="0" r="22" fill="url(#metalSheen)" />
+      <circle cx="0" cy="0" r="12" fill="#001848" />
+      <circle cx="46" cy="0" r="22" fill="url(#metalSheen)" />
+      <circle cx="46" cy="0" r="12" fill="#001848" />
+      <circle cx="92" cy="0" r="22" fill="url(#metalSheen)" />
+      <circle cx="92" cy="0" r="12" fill="#001848" />
+      <circle cx="138" cy="0" r="22" fill="url(#metalSheen)" />
+      <circle cx="138" cy="0" r="12" fill="#001848" />
+
+      <circle cx="23" cy="-40" r="22" fill="url(#metalSheen)" />
+      <circle cx="23" cy="-40" r="12" fill="#001848" />
+      <circle cx="69" cy="-40" r="22" fill="url(#metalSheen)" />
+      <circle cx="69" cy="-40" r="12" fill="#001848" />
+      <circle cx="115" cy="-40" r="22" fill="url(#metalSheen)" />
+      <circle cx="115" cy="-40" r="12" fill="#001848" />
+
+      <circle cx="46" cy="-80" r="22" fill="url(#metalSheen)" />
+      <circle cx="46" cy="-80" r="12" fill="#001848" />
+      <circle cx="92" cy="-80" r="22" fill="url(#metalSheen)" stroke="#D4A017" stroke-width="2.5" />
+      <circle cx="92" cy="-80" r="12" fill="#001848" />
+    </g>
+    <rect x="0" y="0" width="96" height="4" fill="#D4A017" />
+  </g>
+
+  <!-- Quadrant 2: Precision Stacked Plates & Sheets -->
+  <g transform="translate(520, 108)">
+    <rect x="0" y="0" width="340" height="220" fill="#F5F7FA" stroke="#A7A9AC" stroke-opacity="0.5" />
+    <g transform="translate(36, 48)">
+      <polygon points="0,120 220,120 268,94 48,94" fill="#001848" />
+      <rect x="0" y="120" width="220" height="14" fill="#001033" />
+      <polygon points="0,98 220,98 268,72 48,72" fill="url(#metalSheen)" stroke="#001848" stroke-width="1.5" />
+      <polygon points="0,78 220,78 268,52 48,52" fill="#FFFFFF" stroke="#001848" stroke-width="1.5" />
+      <polygon points="0,58 220,58 268,32 48,32" fill="url(#metalSheen)" stroke="#001848" stroke-width="1.5" />
+      <polygon points="0,38 220,38 268,12 48,12" fill="#FFFFFF" stroke="#001848" stroke-width="1.8" />
+      <line x1="0" y1="38" x2="220" y2="38" stroke="#D4A017" stroke-width="3" />
+    </g>
+    <rect x="0" y="0" width="96" height="4" fill="#001848" />
+  </g>
+
+  <!-- Quadrant 3: Slit Coils & Rolled Strip -->
+  <g transform="translate(100, 394)">
+    <rect x="0" y="0" width="340" height="220" fill="#F5F7FA" stroke="#A7A9AC" stroke-opacity="0.5" />
+    <g transform="translate(170, 112)">
+      <circle r="76" fill="url(#metalSheen)" stroke="#001848" stroke-width="2.5" />
+      <circle r="58" fill="none" stroke="#001848" stroke-opacity="0.55" stroke-width="1.5" />
+      <circle r="42" fill="none" stroke="#D4A017" stroke-width="2.5" />
+      <circle r="26" fill="#001848" />
+      <line x1="0" y1="76" x2="128" y2="76" stroke="#001848" stroke-width="3" />
+    </g>
+    <rect x="0" y="0" width="96" height="4" fill="#001848" />
+  </g>
+
+  <!-- Quadrant 4: Long Products (Round, Hex, Flat Bars & Flanges) -->
+  <g transform="translate(520, 394)">
+    <rect x="0" y="0" width="340" height="220" fill="#F5F7FA" stroke="#A7A9AC" stroke-opacity="0.5" />
+    <!-- Forged Flange Technical Drawing -->
+    <g transform="translate(115, 112)">
+      <circle r="60" fill="url(#metalSheen)" stroke="#001848" stroke-width="2.5" />
+      <circle r="24" fill="#FFFFFF" stroke="#001848" stroke-width="2" />
+      <circle r="42" fill="none" stroke="#A7A9AC" stroke-dasharray="4 4" stroke-width="1.4" />
+      <circle cx="0" cy="-42" r="5" fill="#001848" />
+      <circle cx="42" cy="0" r="5" fill="#001848" />
+      <circle cx="0" cy="42" r="5" fill="#001848" />
+      <circle cx="-42" cy="0" r="5" fill="#001848" />
+      <circle cx="29.7" cy="-29.7" r="4.5" fill="#D4A017" />
+      <circle cx="29.7" cy="29.7" r="4.5" fill="#D4A017" />
+      <circle cx="-29.7" cy="29.7" r="4.5" fill="#D4A017" />
+      <circle cx="-29.7" cy="-29.7" r="4.5" fill="#D4A017" />
+    </g>
+    <!-- Hex & Round Bar End Profiles -->
+    <g transform="translate(248, 86)">
+      <polygon points="0,-32 28,-16 28,16 0,32 -28,16 -28,-16" fill="url(#metalSheen)" stroke="#001848" stroke-width="2.2" />
+      <polygon points="0,-16 14,-8 14,8 0,16 -14,8 -14,-8" fill="none" stroke="#D4A017" stroke-width="1.6" />
+    </g>
+    <g transform="translate(248, 158)">
+      <rect x="-34" y="-14" width="68" height="28" fill="#001848" />
+      <rect x="-30" y="-10" width="60" height="20" fill="url(#metalSheen)" />
+      <line x1="-30" y1="0" x2="30" y2="0" stroke="#D4A017" stroke-width="2" />
+    </g>
+    <rect x="0" y="0" width="96" height="4" fill="#D4A017" />
+  </g>
+</svg>

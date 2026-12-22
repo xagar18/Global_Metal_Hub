@@ -1,0 +1,324 @@
+/* ==========================================================================
+   GLOBAL METAL HUB — DESIGN TOKENS
+   Single source of truth for brand palette, semantic surfaces, typography,
+   spacing, geometry, elevation, motion, and component-level tokens.
+
+   Official Brand Distribution Guidance:
+   - White (#FFFFFF) & Light Grey (#F5F7FA): ~55% combined (primary canvas)
+   - Primary Navy (#001848):                 ~20% (brand authority & anchors)
+   - Metallic Silver (#A7A9AC):              ~12% (structural rules & dividers)
+   - Gold (#D4A017):                          ~8% (selective accents & CTAs)
+   - Charcoal (#1F2937):                      ~5% (primary reading ink)
+   ========================================================================== */
+
+@layer tokens, reset, typography, layout, components, navigation, utilities;
+
+@layer tokens {
+  :root {
+    /* ----------------------------------------------------------------------
+       1. OFFICIAL BRAND PALETTE PRIMITIVES
+       ---------------------------------------------------------------------- */
+    --brand-white: #ffffff;
+    --brand-light-grey: #f5f7fa;
+    --brand-navy: #001848;
+    --brand-silver: #a7a9ac;
+    --brand-gold: #d4a017;
+    --brand-charcoal: #1f2937;
+
+    /* Calibrated tonal derivations strictly anchored to the official palette */
+    --brand-grey-100: #eef2f6;
+    --brand-grey-200: #dfe4ec;
+    --brand-grey-300: #c8ced6;
+    --brand-navy-deep: #001033;
+    --brand-navy-hover: #072258;
+    --brand-navy-soft: #0c2b68;
+    --brand-navy-tint: rgba(0, 24, 72, 0.05);
+    --brand-navy-tint-strong: rgba(0, 24, 72, 0.1);
+    --brand-silver-border: rgba(167, 169, 172, 0.42);
+    --brand-silver-subtle: rgba(167, 169, 172, 0.22);
+    --brand-silver-strong: #8c9096;
+    --brand-gold-hover: #be8e12;
+    --brand-gold-bright: #e5b73b;
+    /* Accessible dark-gold ink (>= 5.2:1 contrast on #FFFFFF / #F5F7FA) */
+    --brand-gold-ink: #856108;
+    --brand-gold-tint: rgba(212, 160, 23, 0.12);
+    --brand-gold-border: rgba(212, 160, 23, 0.48);
+    --brand-charcoal-secondary: #4b5563; /* ~7.5:1 on white (AAA) */
+    --brand-charcoal-muted: #5b6472;     /* ~6.0:1 on white (AA+) */
+
+    /* ----------------------------------------------------------------------
+       2. SEMANTIC BACKGROUND / SURFACE TOKENS
+       ---------------------------------------------------------------------- */
+    --color-bg-page: var(--brand-white);
+    --color-bg-surface: var(--brand-white);
+    --color-bg-subtle: var(--brand-light-grey);
+    --color-bg-muted: var(--brand-grey-100);
+    --color-bg-navy: var(--brand-navy);
+    --color-bg-navy-deep: var(--brand-navy-deep);
+    --color-bg-navy-elevated: var(--brand-navy-soft);
+    --color-bg-accent: var(--brand-gold);
+    --color-bg-accent-subtle: var(--brand-gold-tint);
+    --color-bg-overlay: rgba(0, 16, 51, 0.56);
+
+    /* ----------------------------------------------------------------------
+       3. SEMANTIC TEXT TOKENS (WCAG AA / AAA Verified Pairings)
+       Note: Metallic Silver (#A7A9AC) is used for text ONLY on dark Navy
+       backgrounds (~7.1:1 contrast). On light surfaces, use charcoal tokens.
+       ---------------------------------------------------------------------- */
+    --color-text-primary: var(--brand-charcoal);
+    --color-text-heading: var(--brand-navy);
+    --color-text-secondary: var(--brand-charcoal-secondary);
+    --color-text-muted: var(--brand-charcoal-muted);
+    --color-text-inverse: var(--brand-white);
+    --color-text-inverse-secondary: #d8dde6;
+    --color-text-inverse-muted: var(--brand-silver);
+    --color-text-accent: var(--brand-gold-ink);
+    --color-text-accent-inverse: var(--brand-gold-bright);
+    --color-text-on-gold: var(--brand-navy); /* ~6.7:1 on #D4A017 */
+
+    /* ----------------------------------------------------------------------
+       4. SEMANTIC BORDER & DIVIDER TOKENS
+       ---------------------------------------------------------------------- */
+    --color-border-subtle: var(--brand-silver-subtle);
+    --color-border-default: var(--brand-silver-border);
+    --color-border-strong: var(--brand-silver);
+    --color-border-navy: var(--brand-navy);
+    --color-border-accent: var(--brand-gold);
+    --color-border-accent-subtle: var(--brand-gold-border);
+    --color-border-inverse: rgba(167, 169, 172, 0.28);
+    --color-border-inverse-strong: rgba(167, 169, 172, 0.48);
+
+    /* ----------------------------------------------------------------------
+       5. SEMANTIC FEEDBACK / FORM VALIDATION TOKENS
+       ---------------------------------------------------------------------- */
+    --color-status-success: #14532d;
+    --color-status-success-bg: #eef7f1;
+    --color-status-success-border: #9ec9ae;
+    --color-status-warning: #7c4d03;
+    --color-status-warning-bg: #fdf7e7;
+    --color-status-warning-border: #e5c46a;
+    --color-status-error: #991b1b;
+    --color-status-error-bg: #fef2f2;
+    --color-status-error-border: #dc8a8a;
+    --color-status-info: var(--brand-navy);
+    --color-status-info-bg: var(--brand-light-grey);
+    --color-status-info-border: var(--brand-silver);
+
+    /* ----------------------------------------------------------------------
+       6. TYPOGRAPHY TOKENS
+       2-family modern industrial pairing: Space Grotesk + Inter
+       Zero-KB system monospace stack for UNS / ASTM / technical codes
+       ---------------------------------------------------------------------- */
+    --font-display: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+
+    /* Discrete & Fluid Font Size Scale */
+    --text-2xs: 0.6875rem;  /* 11px — fine technical codes */
+    --text-xs: 0.75rem;     /* 12px — labels, badges, metadata */
+    --text-sm: 0.875rem;    /* 14px — secondary UI, tables, nav */
+    --text-base: 1rem;      /* 16px — primary body text */
+    --text-lg: 1.125rem;    /* 18px — lead copy, card titles */
+    --text-xl: 1.25rem;     /* 20px — subsection headings */
+    --text-2xl: 1.5rem;     /* 24px */
+    --text-3xl: 1.875rem;   /* 30px */
+    --text-4xl: 2.25rem;    /* 36px */
+    --text-5xl: 3rem;       /* 48px */
+
+    /* Fluid Responsive Heading Scale */
+    --text-display: clamp(2.125rem, 1.5rem + 2.4vw, 3.25rem);
+    --text-h1: clamp(1.875rem, 1.45rem + 1.6vw, 2.75rem);
+    --text-h2: clamp(1.5rem, 1.25rem + 1vw, 2.125rem);
+    --text-h3: clamp(1.25rem, 1.1rem + 0.55vw, 1.5rem);
+    --text-h4: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+    --text-h5: 1rem;
+    --text-h6: 0.875rem;
+    --text-lead: clamp(1.03125rem, 0.98rem + 0.22vw, 1.1875rem);
+
+    /* Font Weights */
+    --weight-regular: 400;
+    --weight-medium: 500;
+    --weight-semibold: 600;
+    --weight-bold: 700;
+
+    /* Line Heights */
+    --leading-none: 1;
+    --leading-tight: 1.15;
+    --leading-snug: 1.3;
+    --leading-normal: 1.55;
+    --leading-relaxed: 1.7;
+
+    /* Letter Spacing */
+    --tracking-tighter: -0.03em;
+    --tracking-tight: -0.02em;
+    --tracking-normal: 0em;
+    --tracking-wide: 0.04em;
+    --tracking-wider: 0.08em;
+    --tracking-eyebrow: 0.14em;
+
+    /* ----------------------------------------------------------------------
+       7. SPACING SCALE (4px Base Architectural Rhythm)
+       ---------------------------------------------------------------------- */
+    --space-0: 0;
+    --space-1: 0.25rem;   /* 4px */
+    --space-2: 0.5rem;    /* 8px */
+    --space-3: 0.75rem;   /* 12px */
+    --space-4: 1rem;      /* 16px */
+    --space-5: 1.25rem;   /* 20px */
+    --space-6: 1.5rem;    /* 24px */
+    --space-8: 2rem;      /* 32px */
+    --space-10: 2.5rem;   /* 40px */
+    --space-12: 3rem;     /* 48px */
+    --space-14: 3.5rem;   /* 56px */
+    --space-16: 4rem;     /* 64px */
+    --space-20: 5rem;     /* 80px */
+    --space-24: 6rem;     /* 96px */
+
+    /* Semantic Section & Gutter Spacing */
+    --space-gutter: clamp(1rem, 3vw, 2.5rem);
+    --space-section-sm: clamp(2.5rem, 4vw, 3.5rem);
+    --space-section-md: clamp(3.5rem, 6vw, 5.5rem);
+    --space-section-lg: clamp(4.5rem, 7.5vw, 7rem);
+
+    /* ----------------------------------------------------------------------
+       8. CONTAINER WIDTHS & BREAKPOINT REFERENCE VALUES
+       Note: CSS @media queries use literal px values matching these tokens:
+       - Mobile:           < 640px   (--bp-sm: 640px)
+       - Tablet:           640-1023px (--bp-md: 768px, --bp-lg: 1024px)
+       - Standard Desktop: 1024-1279px (--bp-xl: 1280px)
+       - Large Desktop:    >= 1280px / >= 1440px (--bp-2xl: 1440px)
+       ---------------------------------------------------------------------- */
+    --bp-sm: 640px;
+    --bp-md: 768px;
+    --bp-lg: 1024px;
+    --bp-xl: 1280px;
+    --bp-2xl: 1440px;
+
+    --container-xs: 40rem;    /* 640px */
+    --container-sm: 48rem;    /* 768px */
+    --container-md: 64rem;    /* 1024px */
+    --container-lg: 75rem;    /* 1200px */
+    --container-xl: 80rem;    /* 1280px — primary B2B content width */
+    --container-2xl: 90rem;   /* 1440px — large desktop wide sections */
+    --container-prose: 68ch;
+
+    /* ----------------------------------------------------------------------
+       9. BORDER RADII (Crisp Industrial Geometry — No Pill/Blob Cards)
+       ---------------------------------------------------------------------- */
+    --radius-none: 0px;
+    --radius-xs: 2px;
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-full: 9999px;
+
+    /* ----------------------------------------------------------------------
+       10. SHADOWS & FOCUS RINGS (Restrained Structural Depth Only)
+       ---------------------------------------------------------------------- */
+    --shadow-none: none;
+    --shadow-xs: 0 1px 2px rgba(0, 24, 72, 0.05);
+    --shadow-sm: 0 2px 6px rgba(0, 24, 72, 0.06);
+    --shadow-md: 0 8px 24px -8px rgba(0, 24, 72, 0.12);
+    --shadow-header: 0 4px 16px -6px rgba(0, 24, 72, 0.1);
+    --shadow-dropdown: 0 16px 36px -12px rgba(0, 24, 72, 0.16), 0 0 0 1px var(--color-border-default);
+    --shadow-drawer: -12px 0 32px rgba(0, 16, 51, 0.22);
+    --focus-ring-width: 2px;
+    --focus-ring-offset: 2px;
+    --focus-ring-color: var(--brand-navy);
+    --focus-ring-color-inverse: var(--brand-gold-bright);
+
+    /* ----------------------------------------------------------------------
+       11. MOTION & ANIMATION DURATIONS
+       ---------------------------------------------------------------------- */
+    --duration-instant: 80ms;
+    --duration-fast: 150ms;
+    --duration-normal: 220ms;
+    --duration-slow: 320ms;
+    --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+    /* ----------------------------------------------------------------------
+       12. COMPONENT-SPECIFIC TOKENS
+       ---------------------------------------------------------------------- */
+    /* Buttons */
+    --btn-height-sm: 2.25rem;      /* 36px */
+    --btn-height-md: 2.75rem;      /* 44px — WCAG touch target */
+    --btn-height-lg: 3.125rem;     /* 50px */
+    --btn-padding-x-sm: 0.875rem;
+    --btn-padding-x-md: 1.375rem;
+    --btn-padding-x-lg: 1.75rem;
+    --btn-radius: var(--radius-xs);
+    --btn-font-weight: var(--weight-semibold);
+    --btn-letter-spacing: 0.02em;
+
+    /* Cards */
+    --card-bg: var(--color-bg-surface);
+    --card-bg-subtle: var(--color-bg-subtle);
+    --card-border: var(--color-border-default);
+    --card-border-hover: var(--color-border-navy);
+    --card-radius: var(--radius-sm);
+    --card-padding-sm: var(--space-5);
+    --card-padding-md: var(--space-6);
+    --card-padding-lg: var(--space-8);
+
+    /* Form Controls */
+    --field-height: 2.75rem;       /* 44px — touch-friendly */
+    --field-padding-x: 0.875rem;
+    --field-bg: var(--color-bg-surface);
+    --field-border: var(--color-border-strong);
+    --field-border-hover: var(--color-border-navy);
+    --field-radius: var(--radius-xs);
+
+    /* Tables */
+    --table-header-bg: var(--color-bg-navy);
+    --table-header-text: var(--color-text-inverse);
+    --table-row-hover: var(--color-bg-subtle);
+    --table-row-stripe: #fafbfd;
+    --table-border: var(--color-border-default);
+
+    /* Header & Navigation */
+    --topbar-height: 2.25rem;         /* 36px */
+    --header-height-desktop: 4.75rem; /* 76px */
+    --header-height-scrolled: 4rem;   /* 64px */
+    --header-height-mobile: 4rem;     /* 64px */
+    --megamenu-max-width: var(--container-xl);
+    --mobile-drawer-width: min(24rem, 90vw);
+
+    /* Z-Index Scale */
+    --z-base: 0;
+    --z-sticky: 20;
+    --z-header: 40;
+    --z-dropdown: 50;
+    --z-backdrop: 60;
+    --z-drawer: 70;
+    --z-modal: 80;
+    --z-skip-link: 100;
+
+    /* ----------------------------------------------------------------------
+       13. BACKWARDS-COMPATIBLE ALIASES (Preserves existing pre-launch view)
+       ---------------------------------------------------------------------- */
+    --gmh-white: var(--brand-white);
+    --gmh-light-grey: var(--brand-light-grey);
+    --gmh-navy: var(--brand-navy);
+    --gmh-navy-deep: var(--brand-navy-deep);
+    --gmh-navy-soft: var(--brand-navy-soft);
+    --gmh-silver: var(--brand-silver);
+    --gmh-silver-line: var(--brand-silver-border);
+    --gmh-silver-subtle: var(--brand-silver-subtle);
+    --gmh-gold: var(--brand-gold);
+    --gmh-gold-bright: var(--brand-gold-bright);
+    --gmh-gold-muted: var(--brand-gold-tint);
+    --gmh-charcoal: var(--brand-charcoal);
+    --gmh-charcoal-soft: var(--brand-charcoal-secondary);
+
+    color-scheme: light;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --duration-instant: 0ms;
+      --duration-fast: 0ms;
+      --duration-normal: 0ms;
+      --duration-slow: 0ms;
+    }
+  }
+}

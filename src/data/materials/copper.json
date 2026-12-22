@@ -1,0 +1,178 @@
+{
+  "id": "copper",
+  "name": "Copper",
+  "slug": "copper",
+  "shortDescription": "High-conductivity electrolytic, deoxidized, and oxygen-free copper grades for power distribution, HVAC, heat exchangers, and piping.",
+  "fullDescription": "Global Metal Hub supplies industrial copper across high-conductivity electrical grades and phosphorus-deoxidized plumbing and heat-exchanger grades in tubular, flat, bar, and wire forms.",
+  "category": "non-ferrous-metals",
+  "featured": false,
+  "displayOrder": 8,
+  "seo": {
+    "title": "Copper Supplier & Exporter — C11000, C12200 & C10100 Pipes, Tubes, Bars & Sheets | Global Metal Hub",
+    "description": "Industrial copper grades including C11000 ETP, C12200 DHP, and C10100 oxygen-free copper supplied in pipes, tubes, plates, sheets, coils, bars, and wire."
+  },
+  "grades": [
+    {
+      "id": "copper-c11000",
+      "name": "Copper C11000",
+      "slug": "c11000",
+      "materialId": "copper",
+      "shortDescription": "Electrolytic Tough Pitch (ETP) copper standard for electrical busbars, switchgear, windings, and grounding systems.",
+      "description": "Copper C11000 provides high electrical and thermal conductivity alongside reliable cold and hot formability for power generation, electrical distribution, and industrial buswork.",
+      "commonAliases": ["ETP Copper", "C110 Copper"],
+      "applicableStandards": [],
+      "chemicalComposition": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "elements": []
+      },
+      "mechanicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "condition": null,
+        "notes": null,
+        "properties": []
+      },
+      "physicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "properties": []
+      },
+      "availableProducts": [
+        { "productTypeId": "flat-bar", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "round-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "plate", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "sheet", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "coil", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "wire", "applicableStandards": [], "supplyConditions": [] }
+      ],
+      "applications": [
+        "Electrical busbars, transformers, and switchgear",
+        "Earthing and grounding conductors",
+        "Thermal transfer plates and electrical connectors"
+      ],
+      "industries": [
+        "Electrical & Electronics",
+        "Power Generation",
+        "EPC & Infrastructure"
+      ],
+      "relatedGrades": ["copper-c10100", "copper-c12200"],
+      "seo": {
+        "title": "Copper C11000 (ETP Copper) — Busbars, Sheets, Plates, Coils & Wire | Global Metal Hub",
+        "description": "Electrolytic Tough Pitch Copper C11000 supplied in flat bars, round bars, plates, sheets, coils, and wire for electrical engineering."
+      },
+      "featured": true,
+      "displayOrder": 1
+    },
+    {
+      "id": "copper-c12200",
+      "name": "Copper C12200",
+      "slug": "c12200",
+      "materialId": "copper",
+      "shortDescription": "Phosphorus-deoxidized (DHP) copper engineered for brazing, welding, refrigeration, HVAC, and heat-exchanger tubing.",
+      "description": "Copper C12200 resists hydrogen embrittlement during high-temperature brazing and welding, making it the primary copper alloy for industrial piping, condenser tubes, and HVAC coils.",
+      "commonAliases": ["DHP Copper", "C122 Copper"],
+      "applicableStandards": [],
+      "chemicalComposition": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "elements": []
+      },
+      "mechanicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "condition": null,
+        "notes": null,
+        "properties": []
+      },
+      "physicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "properties": []
+      },
+      "availableProducts": [
+        { "productTypeId": "pipe", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "tube", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "sheet", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "plate", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "coil", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "fittings", "applicableStandards": [], "supplyConditions": [] }
+      ],
+      "applications": [
+        "HVAC, chiller, and refrigeration tubing",
+        "Industrial heat exchangers and evaporators",
+        "Medical gas and industrial water piping"
+      ],
+      "industries": [
+        "HVAC & Thermal",
+        "Chemical Processing",
+        "Plumbing & Instrumentation"
+      ],
+      "relatedGrades": ["copper-c11000", "copper-c10100"],
+      "seo": {
+        "title": "Copper C12200 (DHP Copper) — Pipes, Tubes, Coils & Fittings | Global Metal Hub",
+        "description": "Deoxidized Copper C12200 supplied in pipes, tubes, sheets, plates, coils, and fittings for HVAC and heat-exchanger service."
+      },
+      "featured": true,
+      "displayOrder": 2
+    },
+    {
+      "id": "copper-c10100",
+      "name": "Copper C10100",
+      "slug": "c10100",
+      "materialId": "copper",
+      "shortDescription": "Oxygen-Free Electronic (OFE) high-purity copper for vacuum electronics, semiconductor tooling, and high-conductivity parts.",
+      "description": "Copper C10100 offers ultra-high purity and immunity to hydrogen embrittlement for precision electronic, vacuum, cryogenic, and specialized electrical engineering.",
+      "commonAliases": ["OFE Copper", "Oxygen-Free Copper"],
+      "applicableStandards": [],
+      "chemicalComposition": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "elements": []
+      },
+      "mechanicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "condition": null,
+        "notes": null,
+        "properties": []
+      },
+      "physicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "properties": []
+      },
+      "availableProducts": [
+        { "productTypeId": "round-bar", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "flat-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "plate", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "sheet", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "tube", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "wire", "applicableStandards": [], "supplyConditions": [] }
+      ],
+      "applications": [
+        "High-vacuum electronic and RF waveguides",
+        "Precision busbars and cryogenic conductors",
+        "Glass-to-metal seals and specialized electrodes"
+      ],
+      "industries": [
+        "Electrical & Electronics",
+        "Precision Machining",
+        "Power Generation"
+      ],
+      "relatedGrades": ["copper-c11000", "copper-c12200"],
+      "seo": {
+        "title": "Copper C10100 (Oxygen-Free Copper) — Bars, Plates, Sheets & Tubes | Global Metal Hub",
+        "description": "High-purity Oxygen-Free Copper C10100 supplied in round bars, flat bars, plates, sheets, tubes, and wire."
+      },
+      "featured": false,
+      "displayOrder": 3
+    }
+  ]
+}

@@ -138,8 +138,13 @@
    LEFT ZONE — Pure White Centered Luxury Brand Showcase
    ========================================================================== */
 .gmh-editorial {
-  background: var(--gmh-white);
-  padding: clamp(24px, 4vh, 52px) clamp(24px, 4.5vw, 64px);
+  background:
+    radial-gradient(
+      circle at 50% 28%,
+      rgba(245, 247, 250, 0.95) 0%,
+      rgba(255, 255, 255, 1) 62%
+    );
+  padding: clamp(24px, 4vh, 52px) clamp(24px, 4vw, 60px);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -150,74 +155,102 @@
 
 .gmh-brand-showcase {
   width: 100%;
-  max-width: 490px;
+  max-width: 500px;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
 }
 
-/* Commanding, Seamless Unboxed GMH Logo */
-.gmh-logo-wrap {
-  width: clamp(230px, min(28vw, 35vh), 340px);
-  overflow: hidden;
-  margin-bottom: clamp(16px, 2.6vh, 26px);
+/* Commanding Transparent PNG Emblem + Metallic Wordmark Lockup */
+.gmh-logo-lockup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(10px, 1.5vh, 14px);
+  margin-bottom: clamp(14px, 2.2vh, 24px);
   animation: revealUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.gmh-logo-img {
-  width: 100%;
-  height: auto;
-  margin-top: -4.2%;
-  margin-bottom: -9.2%;
-  filter: brightness(1.015) contrast(1.02);
-  mix-blend-mode: multiply;
-  user-select: none;
-}
-
-/* Metallic Silver & Gold Architectural Divider */
-.gmh-ornament {
+.gmh-logo-wrap {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  width: 100%;
-  max-width: 220px;
-  margin-bottom: clamp(16px, 2.5vh, 24px);
-  animation: revealUp 0.55s 0.08s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.gmh-ornament-line {
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--gmh-silver));
+.gmh-logo-img {
+  height: clamp(94px, 14.5vh, 136px);
+  width: auto;
+  object-fit: contain;
+  /* Optical horizontal centering for transparent emblem bounds (186..1236 of 1501) */
+  transform: translateX(2.6%);
+  filter: drop-shadow(0 12px 22px rgba(0, 24, 72, 0.14));
+  user-select: none;
 }
 
-.gmh-ornament-line--right {
-  background: linear-gradient(90deg, var(--gmh-silver), transparent);
+.gmh-wordmark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
 }
 
-.gmh-ornament-diamond {
-  width: 7px;
-  height: 7px;
-  background: var(--gmh-gold);
-  transform: rotate(45deg);
-  flex-shrink: 0;
+.gmh-wordmark-main {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, min(2.25vw, 3vh), 2rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1;
+}
+
+.gmh-word-navy {
+  color: var(--gmh-navy);
+}
+
+.gmh-word-gold {
+  background: linear-gradient(180deg, #e5b73b 0%, #d4a017 55%, #b3830e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gmh-word-silver {
+  background: linear-gradient(180deg, #6e7278 0%, #a7a9ac 48%, #5f6369 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gmh-wordmark-sub {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: clamp(0.62rem, 0.9vh, 0.7rem);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--gmh-navy);
+}
+
+.gmh-wordmark-rule {
+  width: 28px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gmh-gold), var(--gmh-gold-bright));
 }
 
 /* Refined Coming Soon Statement */
 .gmh-statement {
-  max-width: 450px;
-  margin-bottom: clamp(20px, 3vh, 30px);
-  animation: revealUp 0.55s 0.14s cubic-bezier(0.22, 1, 0.36, 1) both;
+  max-width: 455px;
+  margin-bottom: clamp(14px, 2.1vh, 22px);
+  animation: revealUp 0.55s 0.12s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .gmh-headline {
   font-family: var(--font-display);
-  font-size: clamp(1.45rem, min(2.25vw, 3.2vh), 2.05rem);
+  font-size: clamp(1.4rem, min(2.1vw, 3vh), 1.92rem);
   font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.025em;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
   color: var(--gmh-navy);
   margin: 0 0 10px;
 }
@@ -228,7 +261,7 @@
 
 .gmh-description {
   font-size: clamp(0.86rem, 1.35vh, 0.96rem);
-  line-height: 1.6;
+  line-height: 1.62;
   color: var(--gmh-charcoal-soft);
   margin: 0;
 }
@@ -238,10 +271,66 @@
   font-weight: 600;
 }
 
+/* Primary Action — Access Main Website Button */
+.gmh-access-actions {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: clamp(16px, 2.4vh, 24px);
+  animation: revealUp 0.55s 0.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.gmh-enter-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 248px;
+  min-height: 46px;
+  padding: 12px 26px;
+  border-radius: 4px;
+  border: 1px solid var(--gmh-navy);
+  border-bottom: 3px solid var(--gmh-gold);
+  background: linear-gradient(180deg, var(--gmh-navy-soft) 0%, var(--gmh-navy) 100%);
+  color: var(--gmh-white);
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  box-shadow: 0 14px 28px -14px rgba(0, 24, 72, 0.48);
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.gmh-enter-btn__icon {
+  color: var(--gmh-gold-bright);
+  transition: transform 0.18s ease;
+}
+
+.gmh-enter-btn:hover {
+  background: var(--gmh-navy-deep);
+  border-color: var(--gmh-gold);
+  box-shadow: 0 18px 34px -14px rgba(0, 24, 72, 0.56);
+  transform: translateY(-1px);
+}
+
+.gmh-enter-btn:hover .gmh-enter-btn__icon {
+  transform: translateX(3px);
+}
+
+.gmh-enter-btn:focus-visible {
+  outline: 2px solid var(--gmh-gold);
+  outline-offset: 3px;
+}
+
 /* Executive Contact & GSTIN Card */
 .gmh-contact-block {
   width: 100%;
-  animation: revealUp 0.55s 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: revealUp 0.55s 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .gmh-contact-card {
@@ -254,7 +343,7 @@
 }
 
 .gmh-contact-top-bar {
-  height: 2px;
+  height: 3px;
   width: 100%;
   background: linear-gradient(
     90deg,
@@ -266,7 +355,7 @@
 
 .gmh-contact-grid {
   display: grid;
-  grid-template-columns: 1.28fr 0.82fr;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.85fr);
   border-bottom: 1px solid var(--gmh-silver-line);
 }
 
@@ -274,11 +363,12 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: clamp(12px, 1.8vh, 16px) 16px;
+  gap: 11px;
+  padding: clamp(12px, 1.8vh, 16px) clamp(12px, 1.4vw, 16px);
   text-decoration: none;
   color: inherit;
   border-right: 1px solid var(--gmh-silver-line);
+  min-width: 0;
   transition: background-color 0.2s ease;
 }
 
@@ -328,10 +418,12 @@
 
 .gmh-contact-value {
   font-family: var(--font-display);
-  font-size: clamp(0.84rem, 1.05vw, 0.94rem);
+  font-size: clamp(0.8rem, 1.02vw, 0.94rem);
   font-weight: 600;
   color: var(--gmh-navy);
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .gmh-contact-value--mono {
@@ -907,8 +999,13 @@
     display: none;
   }
 
-  .gmh-logo-wrap {
-    width: 240px;
+  .gmh-logo-img {
+    height: 104px;
+  }
+
+  .gmh-enter-btn {
+    width: 100%;
+    min-width: 0;
   }
 
   .gmh-contact-grid {

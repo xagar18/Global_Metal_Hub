@@ -1,0 +1,127 @@
+{
+  "id": "nickel-alloys",
+  "name": "Nickel Alloys",
+  "slug": "nickel-alloys",
+  "shortDescription": "Commercially pure wrought nickel grades engineered for caustic alkali handling, chemical processing, and electronic applications.",
+  "fullDescription": "Global Metal Hub supplies commercially pure wrought nickel grades (Nickel 200 and low-carbon Nickel 201) for strong caustic soda resistance, electrical conductivity, and thermal stability. Dedicated high-nickel superalloy families (Inconel, Hastelloy, Monel, and Incoloy) are organized in their respective categories.",
+  "category": "nickel-and-superalloys",
+  "featured": true,
+  "displayOrder": 9,
+  "seo": {
+    "title": "Nickel Alloys Supplier & Exporter — Nickel 200 & Nickel 201 | Global Metal Hub",
+    "description": "Commercially pure wrought Nickel 200 and Nickel 201 supplied in pipes, tubes, plates, sheets, round bars, wire, fittings, and flanges."
+  },
+  "grades": [
+    {
+      "id": "nickel-200",
+      "name": "Nickel 200",
+      "slug": "200",
+      "materialId": "nickel-alloys",
+      "shortDescription": "Commercially pure wrought nickel offering exceptional resistance to caustic alkalis, neutral salts, and food-processing media.",
+      "description": "Nickel 200 is a ductile, ferromagnetic commercially pure nickel alloy widely used in caustic evaporator piping, chemical reactors, and electrical/electronic components.",
+      "commonAliases": ["Alloy 200", "Wrought Nickel 200"],
+      "applicableStandards": [],
+      "chemicalComposition": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "elements": []
+      },
+      "mechanicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "condition": null,
+        "notes": null,
+        "properties": []
+      },
+      "physicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "properties": []
+      },
+      "availableProducts": [
+        { "productTypeId": "pipe", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "tube", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "plate", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "sheet", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "round-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "wire", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "fittings", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "flanges", "applicableStandards": [], "supplyConditions": [] }
+      ],
+      "applications": [
+        "Caustic soda processing and handling equipment",
+        "Chemical storage drums and process reactors",
+        "Battery interconnects and electronic leads"
+      ],
+      "industries": [
+        "Chemical Processing",
+        "Electrical & Electronics",
+        "Food & Beverage"
+      ],
+      "relatedGrades": ["nickel-201", "monel-400", "inconel-600"],
+      "seo": {
+        "title": "Nickel 200 — Pipes, Tubes, Plates, Sheets, Bars & Flanges | Global Metal Hub",
+        "description": "Commercially pure Nickel 200 supplied in pipes, tubes, plates, sheets, round bars, wire, fittings, and flanges."
+      },
+      "featured": true,
+      "displayOrder": 1
+    },
+    {
+      "id": "nickel-201",
+      "name": "Nickel 201",
+      "slug": "201",
+      "materialId": "nickel-alloys",
+      "shortDescription": "Low-carbon commercially pure nickel engineered to resist graphitization during elevated-temperature caustic service.",
+      "description": "Nickel 201 mirrors the corrosion resistance of Nickel 200 with controlled low carbon content suited for higher-temperature caustic evaporators, combustion boats, and spun parts.",
+      "commonAliases": ["Alloy 201", "Low-Carbon Nickel 201"],
+      "applicableStandards": [],
+      "chemicalComposition": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "elements": []
+      },
+      "mechanicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "condition": null,
+        "notes": null,
+        "properties": []
+      },
+      "physicalProperties": {
+        "status": "pending_verification",
+        "sourceStandard": null,
+        "notes": null,
+        "properties": []
+      },
+      "availableProducts": [
+        { "productTypeId": "pipe", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "tube", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "plate", "applicableStandards": [], "supplyConditions": [], "featured": true },
+        { "productTypeId": "sheet", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "round-bar", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "fittings", "applicableStandards": [], "supplyConditions": [] },
+        { "productTypeId": "flanges", "applicableStandards": [], "supplyConditions": [] }
+      ],
+      "applications": [
+        "Elevated-temperature caustic evaporators",
+        "Chlor-alkali chemical processing systems",
+        "Thermal processing retorts and vessels"
+      ],
+      "industries": [
+        "Chemical Processing",
+        "Thermal Processing & Furnaces",
+        "Electrical & Electronics"
+      ],
+      "relatedGrades": ["nickel-200", "inconel-600"],
+      "seo": {
+        "title": "Nickel 201 — Low-Carbon Pipes, Plates, Sheets & Flanges | Global Metal Hub",
+        "description": "Low-carbon Nickel 201 supplied in pipes, tubes, plates, sheets, round bars, fittings, and flanges for elevated-temperature caustic service."
+      },
+      "featured": false,
+      "displayOrder": 2
+    }
+  ]
+}

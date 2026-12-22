@@ -1,0 +1,116 @@
+{
+  "primaryLinks": [
+    {
+      "id": "home",
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "id": "about",
+      "label": "About Us",
+      "href": "/about"
+    },
+    {
+      "id": "products",
+      "label": "Products",
+      "href": "/products",
+      "hasMegaMenu": true
+    },
+    {
+      "id": "industries",
+      "label": "Industries",
+      "href": "/industries"
+    },
+    {
+      "id": "quality",
+      "label": "Quality & Certifications",
+      "href": "/quality"
+    },
+    {
+      "id": "resources",
+      "label": "Technical Resources",
+      "href": "/technical-resources"
+    },
+    {
+      "id": "contact",
+      "label": "Contact Us",
+      "href": "/contact"
+    }
+  ],
+  "primaryCta": {
+    "label": "Request a Quote",
+    "href": "/request-a-quote"
+  },
+  "productsMenu": {
+    "allProductsHref": "/products",
+    "allProductsLabel": "View All Products",
+    "rfqHref": "/request-a-quote",
+    "rfqLabel": "Request a Quote",
+    "materialGroupLabels": {
+      "stainless-and-duplex": "Stainless & Duplex Steels",
+      "carbon-and-alloy-steel": "Carbon & Alloy Steels",
+      "non-ferrous-metals": "Non-Ferrous Metals",
+      "nickel-and-superalloys": "Nickel & High-Temp Alloys",
+      "specialty-metals": "Specialty Metals"
+    },
+    "megaMenuColumns": [
+      {
+        "id": "stainless-steel-col",
+        "title": "Stainless Steel",
+        "materialIds": ["stainless-steel"],
+        "layout": "detailed",
+        "maxGradesPerMaterial": 10
+      },
+      {
+        "id": "duplex-col",
+        "title": "Duplex & Super Duplex",
+        "materialIds": ["duplex-steel", "super-duplex-steel"],
+        "layout": "detailed",
+        "maxGradesPerMaterial": 6
+      },
+      {
+        "id": "carbon-alloy-col",
+        "title": "Carbon & Alloy Steel",
+        "materialIds": ["carbon-steel", "alloy-steel"],
+        "layout": "detailed",
+        "maxGradesPerMaterial": 6
+      },
+      {
+        "id": "aluminium-col",
+        "title": "Aluminium",
+        "materialIds": ["aluminium"],
+        "layout": "detailed",
+        "maxGradesPerMaterial": 10
+      },
+      {
+        "id": "other-materials-col",
+        "title": "Other Materials",
+        "includeRemaining": true,
+        "layout": "compact",
+        "maxGradesPerMaterial": 3
+      }
+    ]
+  },
+  "footerColumns": [
+    {
+      "id": "company",
+      "heading": "Company",
+      "links": [
+        { "label": "About Us", "href": "/about" },
+        { "label": "Industries", "href": "/industries" },
+        { "label": "Quality & Certifications", "href": "/quality" },
+        { "label": "Coating & Surface Treatments", "href": "/coating-and-surface-treatments" },
+        { "label": "Contact Us", "href": "/contact" }
+      ]
+    },
+    {
+      "id": "resources",
+      "heading": "Resources & Catalogue",
+      "links": [
+        { "label": "All Products", "href": "/products" },
+        { "label": "Technical Resources & Blog", "href": "/technical-resources" },
+        { "label": "Request a Quote", "href": "/request-a-quote" }
+      ]
+    }
+  ]
+}

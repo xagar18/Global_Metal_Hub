@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Precision industrial seamless steel pipes, stainless steel coils, and stacked alloy plates">
+  <defs>
+    <linearGradient id="bgNavy" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#001033" />
+      <stop offset="55%" stop-color="#001848" />
+      <stop offset="100%" stop-color="#08245E" />
+    </linearGradient>
+    <linearGradient id="steelBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D7DCE3" />
+      <stop offset="28%" stop-color="#A7A9AC" />
+      <stop offset="68%" stop-color="#596273" />
+      <stop offset="100%" stop-color="#22304C" />
+    </linearGradient>
+    <linearGradient id="steelLight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EEF2F6" />
+      <stop offset="45%" stop-color="#A7A9AC" />
+      <stop offset="100%" stop-color="#4A5568" />
+    </linearGradient>
+    <linearGradient id="goldEdge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#D4A017" stop-opacity="0.2" />
+      <stop offset="50%" stop-color="#E5B73B" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#D4A017" stop-opacity="0.25" />
+    </linearGradient>
+    <pattern id="cadGrid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#A7A9AC" stroke-opacity="0.11" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <!-- Deep Architectural Navy Field -->
+  <rect width="1600" height="900" fill="url(#bgNavy)" />
+  <rect width="1600" height="900" fill="url(#cadGrid)" />
+
+  <!-- Subtle Structural Datum Lines -->
+  <line x1="740" y1="0" x2="740" y2="900" stroke="#A7A9AC" stroke-opacity="0.18" stroke-width="1" />
+  <line x1="0" y1="740" x2="1600" y2="740" stroke="#A7A9AC" stroke-opacity="0.14" stroke-width="1" />
+  <line x1="780" y1="880" x2="1540" y2="120" stroke="url(#goldEdge)" stroke-width="1.5" />
+
+  <!-- Industrial Rolled Steel Coil (Upper Right Background) -->
+  <g transform="translate(1310, 235)" opacity="0.88">
+    <circle r="195" fill="none" stroke="#A7A9AC" stroke-opacity="0.24" stroke-width="1.5" />
+    <circle r="165" fill="none" stroke="#A7A9AC" stroke-opacity="0.34" stroke-width="14" />
+    <circle r="136" fill="none" stroke="#DCE1E8" stroke-opacity="0.28" stroke-width="10" />
+    <circle r="110" fill="none" stroke="#A7A9AC" stroke-opacity="0.25" stroke-width="8" />
+    <circle r="86" fill="none" stroke="#D4A017" stroke-opacity="0.55" stroke-width="2.5" />
+    <circle r="66" fill="#001033" stroke="#A7A9AC" stroke-opacity="0.45" stroke-width="2" />
+  </g>
+
+  <!-- Precision Stacked Heavy Alloy Plates (Lower Right Base) -->
+  <g transform="translate(830, 615)">
+    <polygon points="0,120 680,120 740,86 60,86" fill="#1C2C4E" stroke="#A7A9AC" stroke-opacity="0.4" stroke-width="1.2" />
+    <polygon points="0,92 680,92 740,58 60,58" fill="#2A3C61" stroke="#A7A9AC" stroke-opacity="0.48" stroke-width="1.2" />
+    <polygon points="0,64 680,64 740,30 60,30" fill="#3B4E73" stroke="#DCE1E8" stroke-opacity="0.55" stroke-width="1.2" />
+    <rect x="0" y="64" width="680" height="8" fill="url(#steelBody)" opacity="0.85" />
+    <rect x="0" y="92" width="680" height="8" fill="url(#steelBody)" opacity="0.7" />
+    <rect x="0" y="120" width="680" height="8" fill="url(#steelBody)" opacity="0.55" />
+    <line x1="0" y1="64" x2="680" y2="64" stroke="#D4A017" stroke-width="2" stroke-opacity="0.85" />
+  </g>
+
+  <!-- Stacked Seamless Industrial Pipes (Hero Focal Cluster) -->
+  <g transform="translate(870, 290)">
+    <!-- Row 1 (Back / Upper Pipes) -->
+    <g transform="translate(115, 0)">
+      <path d="M 0 -58 L 410 -145 L 410 -29 L 0 58 Z" fill="url(#steelBody)" opacity="0.75" />
+      <ellipse cx="0" cy="0" rx="58" ry="58" fill="url(#steelLight)" stroke="#EEF2F6" stroke-width="2" />
+      <ellipse cx="0" cy="0" rx="40" ry="40" fill="#001033" stroke="#A7A9AC" stroke-width="1.5" />
+      <ellipse cx="0" cy="0" rx="34" ry="34" fill="none" stroke="#D4A017" stroke-opacity="0.45" stroke-width="1" />
+    </g>
+    <g transform="translate(245, 0)">
+      <path d="M 0 -58 L 390 -140 L 390 -24 L 0 58 Z" fill="url(#steelBody)" opacity="0.82" />
+      <ellipse cx="0" cy="0" rx="58" ry="58" fill="url(#steelLight)" stroke="#EEF2F6" stroke-width="2" />
+      <ellipse cx="0" cy="0" rx="40" ry="40" fill="#001033" stroke="#A7A9AC" stroke-width="1.5" />
+    </g>
+
+    <!-- Row 2 (Middle Pipes) -->
+    <g transform="translate(52, 114)">
+      <path d="M 0 -64 L 460 -162 L 460 -34 L 0 64 Z" fill="url(#steelBody)" opacity="0.86" />
+      <ellipse cx="0" cy="0" rx="64" ry="64" fill="url(#steelLight)" stroke="#FFFFFF" stroke-width="2.2" />
+      <ellipse cx="0" cy="0" rx="44" ry="44" fill="#001033" stroke="#A7A9AC" stroke-width="1.8" />
+      <ellipse cx="0" cy="0" rx="37" ry="37" fill="none" stroke="#D4A017" stroke-opacity="0.7" stroke-width="1.5" />
+    </g>
+    <g transform="translate(192, 114)">
+      <path d="M 0 -64 L 440 -158 L 440 -30 L 0 64 Z" fill="url(#steelBody)" opacity="0.9" />
+      <ellipse cx="0" cy="0" rx="64" ry="64" fill="url(#steelLight)" stroke="#FFFFFF" stroke-width="2.2" />
+      <ellipse cx="0" cy="0" rx="44" ry="44" fill="#001033" stroke="#A7A9AC" stroke-width="1.8" />
+    </g>
+    <g transform="translate(332, 114)">
+      <path d="M 0 -64 L 380 -138 L 380 -10 L 0 64 Z" fill="url(#steelBody)" opacity="0.84" />
+      <ellipse cx="0" cy="0" rx="64" ry="64" fill="url(#steelLight)" stroke="#EEF2F6" stroke-width="2" />
+      <ellipse cx="0" cy="0" rx="44" ry="44" fill="#001033" stroke="#A7A9AC" stroke-width="1.6" />
+    </g>
+
+    <!-- Row 3 (Foreground Base Pipes) -->
+    <g transform="translate(0, 238)">
+      <path d="M 0 -70 L 500 -175 L 500 -35 L 0 70 Z" fill="url(#steelBody)" opacity="0.92" />
+      <ellipse cx="0" cy="0" rx="70" ry="70" fill="url(#steelLight)" stroke="#FFFFFF" stroke-width="2.5" />
+      <ellipse cx="0" cy="0" rx="48" ry="48" fill="#001033" stroke="#A7A9AC" stroke-width="2" />
+      <ellipse cx="0" cy="0" rx="41" ry="41" fill="none" stroke="#D4A017" stroke-opacity="0.8" stroke-width="1.6" />
+    </g>
+    <g transform="translate(152, 238)">
+      <path d="M 0 -70 L 480 -168 L 480 -28 L 0 70 Z" fill="url(#steelBody)" opacity="0.94" />
+      <ellipse cx="0" cy="0" rx="70" ry="70" fill="url(#steelLight)" stroke="#FFFFFF" stroke-width="2.5" />
+      <ellipse cx="0" cy="0" rx="48" ry="48" fill="#001033" stroke="#A7A9AC" stroke-width="2" />
+    </g>
+    <g transform="translate(304, 238)">
+      <path d="M 0 -70 L 440 -155 L 440 -15 L 0 70 Z" fill="url(#steelBody)" opacity="0.9" />
+      <ellipse cx="0" cy="0" rx="70" ry="70" fill="url(#steelLight)" stroke="#EEF2F6" stroke-width="2.2" />
+      <ellipse cx="0" cy="0" rx="48" ry="48" fill="#001033" stroke="#A7A9AC" stroke-width="1.8" />
+      <ellipse cx="0" cy="0" rx="41" ry="41" fill="none" stroke="#D4A017" stroke-opacity="0.6" stroke-width="1.4" />
+    </g>
+  </g>
+
+  <!-- Subtle Technical Registration Marks -->
+  <g stroke="#D4A017" stroke-width="1.5" stroke-opacity="0.7" fill="none">
+    <path d="M 760 72 L 760 52 L 780 52" />
+    <path d="M 1548 72 L 1548 52 L 1528 52" />
+    <path d="M 760 828 L 760 848 L 780 848" />
+    <path d="M 1548 828 L 1548 848 L 1528 848" />
+  </g>
+</svg>

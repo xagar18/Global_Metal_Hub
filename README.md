@@ -1,32 +1,52 @@
-# React + TypeScript + Vite
+# Global Metal Hub — Industrial Metals B2B Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+International B2B supplier, stockist, and exporter web platform built with **React 19**, **TypeScript**, **React Router**, and **Vite 8 (build-time SSG prerendering)**.
 
-Currently, two official plugins are available:
+## Architecture
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **3-Level Data-Driven Catalogue**:
+  - Level 1 — Material Categories (`/products/:materialSlug`): `14` materials in `src/data/materials/*.json`
+  - Level 2 — Material Grades (`/products/:materialSlug/:gradeSlug`): `50` alloy grades
+  - Level 3 — Grade × Product Forms (`/products/:materialSlug/:gradeSlug/:productSlug`): `342` assigned product offerings across `15` registered forms in `src/data/product-types/product-types.json`
+- **Corporate & Quotation Pages**: `/`, `/about`, `/industries`, `/quality`, `/coating-and-surface-treatments`, `/technical-resources`, `/contact`, `/request-a-quote`, `/privacy-policy`, `/terms`
+- **Build-Time SSG Prerendering**: `scripts/prerender.ts` emits static crawlable HTML for all **417** indexable routes into `dist/`, plus `dist/404.html` (`noindex, follow`) and `dist/sitemap.xml`.
 
-## React Compiler
+## Scripts
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+pnpm run dev            # Local Vite development server
+pnpm run validate:data  # Validate central product database & relationships
+pnpm run lint           # Run Oxlint checks
+pnpm run build          # Validate data, type-check, build client + SSR, prerender 417 routes + sitemap.xml
+pnpm run audit:seo      # Audit all 417 built HTML routes, JSON-LD, links, images, sitemap & robots.txt
+pnpm run qa:verify      # Run product hierarchy, enquiry validation & live static HTTP probe checks
+pnpm run preview        # Preview production build locally
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Coming Soon Page Toggle
+
+The Coming Soon page is currently **enabled on `/`** (with a direct **Access Main Website** button to enter the main site) and also remains available at `/coming-soon`.
+
+To enable or disable Coming Soon mode on `/`:
+
+1. **Config file (recommended)**: Set `"comingSoon": { "enabled": false }` (or `true`) in `src/data/site-config/site-config.json`.
+2. **Netlify environment variable override**: Set `VITE_COMING_SOON_ENABLED=false` (or `true`) in Netlify Site Configuration → Environment Variables and redeploy.
+
+## Environment Variables (Future Backend Integration)
+
+Enquiry forms and all website functionality are strictly **frontend-only** right now (validating inputs and providing `mailto:` and copy fallback). No backend API endpoint is connected yet. When you configure a backend separately later, you may set:
+
+- `VITE_ENQUIRY_API_URL` — Optional `POST` JSON endpoint for `src/lib/enquiry/submitEnquiry.ts`.
+
+## Deployment Configuration (Netlify)
+
+Configured for **Netlify** in [netlify.toml](netlify.toml):
+
+- **Build Command**: `pnpm run build`
+- **Publish Directory**: `dist`
+- **404 Handling**: Serves `dist/404.html` with a true HTTP `404` status (do **not** configure a `/* -> /index.html 200` SPA fallback, which causes Soft 404s for search engines).
+- **Pre-Launch Checklist**:
+  1. Confirm canonical production domain in `src/data/site-config/site-config.json` (`siteUrlVerified: true`) and `public/robots.txt`.
+  2. Complete any optional remaining `TODO` entries in `src/data/company/company.json`, `src/data/quality/quality.json`, and `src/data/contact/contact.json` (WhatsApp, Google Maps, business hours).
+  3. Connect backend / API endpoints separately when ready.
+  4. Verify site ownership and submit `/sitemap.xml` in Google Search Console after production launch.

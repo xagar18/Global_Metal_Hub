@@ -1,0 +1,57 @@
+{
+  "eyebrow": "About Global Metal Hub",
+  "heading": "Industrial Metal Supplier, Stockist & International Exporter",
+  "lead": "Global Metal Hub connects industrial buyers, EPC contractors, and fabrication teams with a broad multi-alloy portfolio across ferrous, non-ferrous, nickel-alloy, and specialty metals.",
+  "roleBadge": "Supplier · Stockist · Exporter",
+  "officialDetails": {
+    "tradeName": "GLOBAL METAL HUB",
+    "gstin": "27CBYPC3668K1ZW",
+    "registeredOfficeAddress": "Floor No. 1, First Floor, Room No. 13, Plot No. 44, Chaurasia Bhavan, Durgadevi Street, Girgaon, 2nd Kumbharwada, Mumbai, Maharashtra – 400004, India."
+  },
+  "introductionParagraphs": [
+    "Global Metal Hub operates strictly as an industrial metal supplier, stockist, and export trading house—not an OEM manufacturer or primary steel mill. This commercial model allows us to focus entirely on sourcing flexibility, material availability across multiple alloy grades, and disciplined enquiry execution.",
+    "Our product catalogue is organised cleanly across three engineering levels—Material Categories, Material Grades, and Assigned Product Forms—enabling procurement teams to review available options without ambiguity or inflated claims."
+  ],
+  "supplyApproachHeading": "Customer-Focused Sourcing & Supply Approach",
+  "supplyApproachLead": "Every commercial quotation and dispatch is structured around clear technical specifications, responsive communication, and domestic or international delivery requirements.",
+  "supplyApproachPillars": [
+    {
+      "id": "multi-alloy-access",
+      "index": "01",
+      "title": "Single-Desk Multi-Alloy Sourcing",
+      "description": "Consolidate stainless steel, duplex, carbon steel, alloy steel, aluminium, copper, brass, nickel superalloys, and titanium enquiries through one coordinated supply desk."
+    },
+    {
+      "id": "grade-form-clarity",
+      "index": "02",
+      "title": "Grade-Accurate Product Availability",
+      "description": "Product forms are matched explicitly to each grade—covering tubulars, flat-rolled plates and sheets, solid bars, wire, piping fittings, flanges, circles, rings, and structural sections."
+    },
+    {
+      "id": "documentation-focus",
+      "index": "03",
+      "title": "Documentation & Traceability Support",
+      "description": "Mill Test Certificates (MTC), chemical and mechanical test records, and inspection coordination are arranged in alignment with confirmed order specifications."
+    },
+    {
+      "id": "domestic-export",
+      "index": "04",
+      "title": "Domestic & Export Supply Coordination",
+      "description": "Commercial invoicing, export-grade packaging coordination, and delivery scheduling are managed for both domestic industrial orders and international shipments."
+    }
+  ],
+  "sourcingPrinciplesHeading": "How We Support Industrial Procurement",
+  "sourcingPrinciples": [
+    "Reviewing customer bills of materials by material category, grade designation, product form, dimensions, and required standard.",
+    "Coordinating ready-stock and mill-sourced supply across multiple alloy families without restricting buyers to a single production line.",
+    "Arranging export-worthy packing, marking, and standard commercial/mill test documentation where required by the purchase order.",
+    "Maintaining transparent communication on lead times, inspection requirements, and unverified technical parameters prior to order confirmation."
+  ],
+  "todoFields": {
+    "foundedYear": null,
+    "companyHistorySummary": null,
+    "warehouseLocations": [],
+    "exportRegionsConfirmed": [],
+    "todoNote": "TODO: Supply verified year of establishment, factual company history, stocking warehouse locations, and confirmed export markets if you wish to display them on About Us."
+  }
+}
