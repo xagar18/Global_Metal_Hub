@@ -1,6 +1,10 @@
 import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router'
 import { buildGradeUrl } from '../../lib/catalog/queries.ts'
+import {
+  getGradePrimaryStandards,
+  getGradeUnsNumber,
+} from '../../lib/technical/index.ts'
 import type { MaterialGrade } from '../../types/catalog.ts'
 
 export interface GradeCardProps {
@@ -16,7 +20,12 @@ export function GradeCard({
 }: GradeCardProps) {
   const href = buildGradeUrl(materialSlug, grade.slug)
   const formCount = grade.availableProducts.length
-  const primaryAlias = grade.commonAliases[0]
+  const unsNumber = getGradeUnsNumber(grade.id)
+  const primaryAlias = unsNumber ?? grade.commonAliases[0]
+  const displayStandards =
+    grade.applicableStandards.length > 0
+      ? grade.applicableStandards.slice(0, 2)
+      : getGradePrimaryStandards(grade.id, undefined, 1)
 
   return (
     <Link to={href} className="gmh-grade-card">
@@ -39,9 +48,9 @@ export function GradeCard({
         {materialName && (
           <span className="gmh-badge gmh-badge--neutral">{materialName}</span>
         )}
-        {grade.applicableStandards.slice(0, 2).map((std) => (
+        {displayStandards.map((std) => (
           <span key={std.code} className="gmh-badge gmh-badge--spec">
-            {std.code}
+            {std.code.split('(')[0].trim()}
           </span>
         ))}
         <span

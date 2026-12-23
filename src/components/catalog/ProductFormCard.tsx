@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router'
 import { buildEnquiryUrl } from '../../lib/catalog/queries.ts'
+import { getGradePrimaryStandards } from '../../lib/technical/index.ts'
 import type { ResolvedGradeProduct } from '../../types/catalog.ts'
 import { ProductFormIcon } from './ProductFormIcon.tsx'
 
@@ -25,6 +26,12 @@ export function ProductFormCard({
   const description = assignment.description ?? productType.description
   const categoryLabel =
     CATEGORY_LABELS[productType.category] ?? productType.category
+
+  const primaryFormStandard =
+    assignment.applicableStandards[0]?.code ??
+    getGradePrimaryStandards(grade.id, productType.id, 1)[0]?.code
+      .split('(')[0]
+      .trim()
 
   const quoteHref = buildEnquiryUrl({
     materialSlug: material.slug,
@@ -53,9 +60,9 @@ export function ProductFormCard({
           </div>
         </div>
 
-        {assignment.applicableStandards[0] ? (
+        {primaryFormStandard ? (
           <span className="gmh-badge gmh-badge--spec">
-            {assignment.applicableStandards[0].code}
+            {primaryFormStandard}
           </span>
         ) : (
           <span className="gmh-badge gmh-badge--neutral">{grade.name}</span>

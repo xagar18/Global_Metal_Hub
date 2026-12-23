@@ -1,31 +1,35 @@
 import {
+  AlertTriangle,
   ArrowRight,
-  BookOpen,
   CheckCircle2,
   ClipboardCheck,
-  FileCheck2,
   Layers,
+  Sparkles,
 } from 'lucide-react'
 import { Link } from 'react-router'
 import { getNavigationConfig } from '../../lib/catalog/navigation.ts'
 import {
   buildEnquiryUrl,
-  buildGradeUrl,
   getCatalogueBreadcrumbs,
   getMaterialProductRange,
-  getMaterialTechnicalSummary,
   getMaterialVisualPath,
   getRelatedMaterials,
   PRODUCTS_ROOT_PATH,
 } from '../../lib/catalog/queries.ts'
+import {
+  getMaterialTechnicalCoverage,
+  getMaterialTechnicalProfile,
+} from '../../lib/technical/index.ts'
 import type { MaterialCategory } from '../../types/catalog.ts'
 import { Breadcrumbs } from '../catalog/Breadcrumbs.tsx'
 import { EnquiryCTA } from '../catalog/EnquiryCTA.tsx'
 import { GradeCard } from '../catalog/GradeCard.tsx'
 import { MaterialCard } from '../catalog/MaterialCard.tsx'
 import { ProductFormIcon } from '../catalog/ProductFormIcon.tsx'
-import { TechnicalSpecificationTable } from '../catalog/TechnicalSpecificationTable.tsx'
-import type { TechnicalSpecRow } from '../catalog/TechnicalSpecificationTable.tsx'
+import { ApplicableStandardsSection } from '../technical/ApplicableStandardsSection.tsx'
+import { ApplicationsSection } from '../technical/ApplicationsSection.tsx'
+import { TechnicalFaqSection } from '../technical/TechnicalFaqSection.tsx'
+import { TechnicalInformationNotice } from '../technical/TechnicalInformationNotice.tsx'
 
 export interface MaterialPageTemplateProps {
   material: MaterialCategory
@@ -46,51 +50,41 @@ export function MaterialPageTemplate({ material }: MaterialPageTemplateProps) {
   const visualSrc = getMaterialVisualPath(material.category)
   const materialQuoteHref = buildEnquiryUrl({ materialSlug: material.slug })
 
-  // Data-driven product range (ONLY forms assigned to at least 1 grade of this material)
   const productRange = getMaterialProductRange(material)
-  const technicalSummary = getMaterialTechnicalSummary(material)
+  const techProfile = getMaterialTechnicalProfile(material.id)
+  const techCoverage = getMaterialTechnicalCoverage(material)
   const relatedMaterials = getRelatedMaterials(material.id, 4)
 
-  // Data-driven applications & industrial sectors derived from material's grades
   const applicationsSet = new Set<string>()
-  const industriesMap = new Map<string, number>()
+  const industriesSet = new Set<string>()
 
   for (const grade of material.grades) {
     for (const app of grade.applications) applicationsSet.add(app)
-    for (const ind of grade.industries) {
-      industriesMap.set(ind, (industriesMap.get(ind) ?? 0) + 1)
-    }
+    for (const ind of grade.industries) industriesSet.add(ind)
   }
 
   const uniqueApplications = [...applicationsSet]
-  const industryEntries = [...industriesMap.entries()].sort(
-    (a, b) => b[1] - a[1] || a[0].localeCompare(b[0]),
-  )
+  const uniqueIndustries = [...industriesSet]
 
   const totalGradeFormOfferings = material.grades.reduce(
     (sum, grade) => sum + grade.availableProducts.length,
     0,
   )
 
-  const verifiedStandardRows: TechnicalSpecRow[] =
-    technicalSummary.verifiedStandards.map((std) => ({
-      label: std.code,
-      value: std.organization,
-      notes: std.title ?? std.scope,
-    }))
-
   return (
     <article>
-      {/* SECTION 1 — BREADCRUMBS */}
+      {/* 1. BREADCRUMBS */}
       <Breadcrumbs items={breadcrumbs} />
 
-      {/* SECTION 2 — MATERIAL HERO */}
+      {/* 2. MATERIAL HERO */}
       <header className="gmh-mat-hero">
         <div className="gmh-container gmh-container--wide gmh-stack gmh-stack--lg">
           <div className="gmh-mat-hero__grid">
             <div className="gmh-page-hero__top">
               <span className="gmh-eyebrow">{groupLabel}</span>
-              <h1 className="gmh-h1">{material.name} Products &amp; Grades</h1>
+              <h1 className="gmh-h1">
+                {material.name} Products, Grades &amp; Technical Specifications
+              </h1>
               <p className="gmh-text-lead">{material.shortDescription}</p>
               <div className="gmh-page-hero__actions">
                 <a
@@ -120,7 +114,7 @@ export function MaterialPageTemplate({ material }: MaterialPageTemplateProps) {
                 decoding="async"
               />
               <figcaption className="gmh-mat-hero__caption">
-                <span>{material.name} · Industrial Supply Programme</span>
+                <span>{material.name} · Technical Supply Programme</span>
                 <span className="gmh-code-spec">
                   {material.grades.length}{' '}
                   {material.grades.length === 1 ? 'GRADE' : 'GRADES'}
@@ -145,38 +139,68 @@ export function MaterialPageTemplate({ material }: MaterialPageTemplateProps) {
               <span className="gmh-facts-bar__value">{productRange.length}</span>
             </div>
             <div className="gmh-facts-bar__item">
-              <span className="gmh-facts-bar__label">Grade × Form Items</span>
+              <span className="gmh-facts-bar__label">Verified Grade Specs</span>
               <span className="gmh-facts-bar__value">
-                {totalGradeFormOfferings}
+                {techCoverage.verifiedChemicalCount} / {techCoverage.totalGrades}
               </span>
             </div>
           </div>
+
+          <nav
+            className="gmh-jump-links"
+            aria-label={`${material.name} page sections`}
+          >
+            <a href="#mat-overview" className="gmh-jump-pill">
+              Material Overview
+            </a>
+            <a href="#available-grades" className="gmh-jump-pill">
+              Grades ({material.grades.length})
+            </a>
+            <a href="#product-range" className="gmh-jump-pill">
+              Product Forms ({productRange.length})
+            </a>
+            {techProfile && techProfile.governingStandards.length > 0 && (
+              <a href="#standards" className="gmh-jump-pill">
+                Standards
+              </a>
+            )}
+            <a href="#applications" className="gmh-jump-pill">
+              Applications
+            </a>
+            {techProfile && techProfile.faqs.length > 0 && (
+              <a href="#technical-faqs" className="gmh-jump-pill">
+                Technical FAQs
+              </a>
+            )}
+          </nav>
         </div>
       </header>
 
-      {/* SECTION 3 — MATERIAL OVERVIEW */}
+      {/* 3. MATERIAL OVERVIEW & METALLURGICAL FAMILIES */}
       <section
+        id="mat-overview"
         className="gmh-section gmh-section--grey gmh-section--bordered-bottom"
         aria-labelledby="mat-overview-heading"
       >
-        <div className="gmh-container gmh-container--wide">
+        <div className="gmh-container gmh-container--wide gmh-stack gmh-stack--lg">
           <div className="gmh-grid gmh-grid--sidebar">
             <div className="gmh-stack gmh-stack--md">
               <span className="gmh-eyebrow">Material Overview</span>
               <h2 id="mat-overview-heading" className="gmh-h2">
-                {material.name} Supply Characteristics &amp; Scope
+                {material.name} Metallurgy &amp; Supply Scope
               </h2>
               <div className="gmh-prose">
+                <p>{techProfile?.technicalOverview ?? material.fullDescription}</p>
                 <p>{material.fullDescription}</p>
                 <p>
-                  Global Metal Hub supplies {material.name.toLowerCase()} across{' '}
-                  {material.grades.length} structured{' '}
+                  Global Metal Hub operates as an industrial supplier, stockist,
+                  and exporter across {material.grades.length} catalogued{' '}
+                  {material.name.toLowerCase()}{' '}
                   {material.grades.length === 1 ? 'grade' : 'grades'} and{' '}
-                  {productRange.length} industrial product{' '}
-                  {productRange.length === 1 ? 'form' : 'forms'}, supporting
-                  project bills of materials across {industryEntries.length}{' '}
-                  industrial{' '}
-                  {industryEntries.length === 1 ? 'sector' : 'sectors'}.
+                  {totalGradeFormOfferings} grade-specific product-form pages,
+                  each backed by verified chemical composition, form-specific
+                  mechanical properties, physical data, and applicable
+                  international standards.
                 </p>
               </div>
             </div>
@@ -196,16 +220,20 @@ export function MaterialPageTemplate({ material }: MaterialPageTemplateProps) {
                   <dd className="gmh-tabular">{material.grades.length}</dd>
                 </div>
                 <div className="gmh-mat-overview-row">
-                  <dt>Supported Forms</dt>
+                  <dt>Supported Product Forms</dt>
                   <dd className="gmh-tabular">{productRange.length}</dd>
                 </div>
                 <div className="gmh-mat-overview-row">
-                  <dt>Primary Supply Model</dt>
+                  <dt>Grade × Form Pages</dt>
+                  <dd className="gmh-tabular">{totalGradeFormOfferings}</dd>
+                </div>
+                <div className="gmh-mat-overview-row">
+                  <dt>Supply Model</dt>
                   <dd>Supplier, Stockist &amp; Exporter</dd>
                 </div>
                 <div className="gmh-mat-overview-row">
-                  <dt>Documentation Support</dt>
-                  <dd>MTC &amp; Inspection on Request</dd>
+                  <dt>Documentation</dt>
+                  <dd>EN 10204 3.1 MTC on Request</dd>
                 </div>
               </dl>
               <Link
@@ -216,10 +244,78 @@ export function MaterialPageTemplate({ material }: MaterialPageTemplateProps) {
               </Link>
             </aside>
           </div>
+
+          {/* Metallurgical Sub-Families & Key Characteristics / Selection Notes */}
+          {techProfile && (
+            <>
+              {techProfile.metallurgicalFamilies.length > 0 && (
+                <div className="gmh-stack gmh-stack--md">
+                  <h3 className="gmh-h3">
+                    {material.name} Alloy Sub-Families
+                  </h3>
+                  <div className="gmh-grid gmh-grid--cols-3">
+                    {techProfile.metallurgicalFamilies.map((fam) => (
+                      <div key={fam.name} className="gmh-tech-mini-card">
+                        <h4 className="gmh-h4">{fam.name}</h4>
+                        <p className="gmh-text-sm">{fam.summary}</p>
+                        <div
+                          className="gmh-tag-list"
+                          style={{ marginTop: 'var(--space-2)' }}
+                        >
+                          {fam.grades.map((gName) => (
+                            <span
+                              key={gName}
+                              className="gmh-badge gmh-badge--spec"
+                            >
+                              {gName}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              <div className="gmh-grid gmh-grid--split">
+                <div className="gmh-tech-callout">
+                  <div className="gmh-tech-callout__head">
+                    <Sparkles size={18} aria-hidden="true" />
+                    <h3 className="gmh-h4">Key Characteristics</h3>
+                  </div>
+                  <ul className="gmh-compact-list">
+                    {techProfile.keyCharacteristics.map((item) => (
+                      <li key={item}>
+                        <CheckCircle2 size={14} aria-hidden="true" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="gmh-tech-callout gmh-tech-callout--caution">
+                  <div className="gmh-tech-callout__head">
+                    <AlertTriangle size={18} aria-hidden="true" />
+                    <h3 className="gmh-h4">
+                      Engineering Selection Considerations
+                    </h3>
+                  </div>
+                  <ul className="gmh-compact-list">
+                    {techProfile.selectionConsiderations.map((item) => (
+                      <li key={item}>
+                        <AlertTriangle size={14} aria-hidden="true" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </>
+          )}
         </div>
       </section>
 
-      {/* SECTION 4 — AVAILABLE GRADES (Primary Focus) */}
+      {/* 4. AVAILABLE GRADES */}
       <section
         id="available-grades"
         className="gmh-section"
@@ -230,12 +326,13 @@ export function MaterialPageTemplate({ material }: MaterialPageTemplateProps) {
             <div className="gmh-section-head__body">
               <span className="gmh-eyebrow">Level 2 — Material Grades</span>
               <h2 id="grades-heading" className="gmh-section-head__title">
-                Explore Available Grades
+                Explore {material.name} Grades
               </h2>
               <p className="gmh-section-head__lead">
-                Every {material.name.toLowerCase()} grade available in our
-                central catalogue. Open any grade to inspect its assigned
-                product forms, applications, and technical references.
+                Open any {material.name.toLowerCase()} grade below to view its
+                verified chemical composition, product-form mechanical
+                properties, physical properties, international standards, and
+                equivalents.
               </p>
             </div>
             <span className="gmh-badge gmh-badge--navy">
@@ -256,7 +353,7 @@ export function MaterialPageTemplate({ material }: MaterialPageTemplateProps) {
         </div>
       </section>
 
-      {/* SECTION 5 — PRODUCT RANGE (Direct Grade-Scoped Level 3 Links) */}
+      {/* 5. PRODUCT RANGE BY FORM */}
       <section
         id="product-range"
         className="gmh-section gmh-section--grey gmh-section--bordered-top gmh-section--bordered-bottom"
@@ -264,14 +361,13 @@ export function MaterialPageTemplate({ material }: MaterialPageTemplateProps) {
       >
         <div className="gmh-container gmh-container--wide">
           <div className="gmh-section-head">
-            <span className="gmh-eyebrow">Level 3 — Product Range</span>
+            <span className="gmh-eyebrow">Level 3 — Product Forms</span>
             <h2 id="product-range-heading" className="gmh-section-head__title">
-              {material.name} Product Forms
+              Available {material.name} Product Forms
             </h2>
             <p className="gmh-section-head__lead">
-              Product forms currently assigned across {material.name} grades.
-              Select a grade chip beneath any product form to open its exact
-              grade-level product page.
+              Select any grade chip beneath a product form to inspect its
+              form-specific specifications, standards, and mechanical limits.
             </p>
           </div>
 
@@ -335,181 +431,110 @@ export function MaterialPageTemplate({ material }: MaterialPageTemplateProps) {
         </div>
       </section>
 
-      {/* SECTION 6 — INDUSTRIAL APPLICATIONS */}
+      {/* 6. GOVERNING INTERNATIONAL STANDARDS & SURFACE / INSPECTION */}
+      {techProfile && techProfile.governingStandards.length > 0 && (
+        <section
+          id="standards"
+          className="gmh-section"
+          aria-labelledby="mat-standards-heading"
+        >
+          <div className="gmh-container gmh-container--wide gmh-stack gmh-stack--lg">
+            <div className="gmh-section-head" style={{ marginBottom: 0 }}>
+              <span className="gmh-eyebrow">Standards &amp; Specifications</span>
+              <h2
+                id="mat-standards-heading"
+                className="gmh-section-head__title"
+              >
+                Applicable International Standards for {material.name}
+              </h2>
+              <p className="gmh-section-head__lead">
+                Overview of verified material, product, dimensional, and testing
+                specifications across {material.name} grades. Open any grade or
+                product-form page for exact isolated standards.
+              </p>
+            </div>
+
+            <ApplicableStandardsSection
+              subjectName={material.name}
+              standards={techProfile.governingStandards}
+            />
+
+            <div className="gmh-grid gmh-grid--split">
+              <div className="gmh-tech-callout">
+                <div className="gmh-tech-callout__head">
+                  <Layers size={18} aria-hidden="true" />
+                  <h3 className="gmh-h4">Typical Surface Finishes</h3>
+                </div>
+                <ul className="gmh-compact-list">
+                  {techProfile.typicalSurfaceFinishes.map((fin) => (
+                    <li key={fin}>
+                      <CheckCircle2 size={14} aria-hidden="true" />
+                      <span>{fin}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="gmh-tech-callout">
+                <div className="gmh-tech-callout__head">
+                  <ClipboardCheck size={18} aria-hidden="true" />
+                  <h3 className="gmh-h4">
+                    Inspection &amp; Mill Test Documentation
+                  </h3>
+                </div>
+                <ul className="gmh-compact-list">
+                  {techProfile.inspectionAndDocumentation.map((doc) => (
+                    <li key={doc}>
+                      <CheckCircle2 size={14} aria-hidden="true" />
+                      <span>{doc}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 7. INDUSTRIAL APPLICATIONS */}
       <section
         id="applications"
-        className="gmh-section"
+        className="gmh-section gmh-section--grey gmh-section--bordered-top gmh-section--bordered-bottom"
         aria-labelledby="applications-heading"
       >
-        <div className="gmh-container gmh-container--wide">
-          <div className="gmh-section-head">
-            <span className="gmh-eyebrow">Industrial Relevance</span>
+        <div className="gmh-container gmh-container--wide gmh-stack gmh-stack--lg">
+          <div className="gmh-section-head" style={{ marginBottom: 0 }}>
+            <span className="gmh-eyebrow">Applications &amp; Industries</span>
             <h2 id="applications-heading" className="gmh-section-head__title">
               Industrial Applications of {material.name}
             </h2>
             <p className="gmh-section-head__lead">
-              Target industrial sectors and engineering uses supported by our{' '}
-              {material.name.toLowerCase()} grades.
+              Target industrial sectors and engineering uses supported across
+              our {material.name.toLowerCase()} grade portfolio.
             </p>
           </div>
 
-          <div className="gmh-grid gmh-grid--split">
-            <div className="gmh-stack">
-              <h3 className="gmh-h3">Key Industrial Sectors</h3>
-              <div className="gmh-grid gmh-grid--cols-2 gmh-grid--tight">
-                {industryEntries.map(([industryName, gradeCount]) => (
-                  <Link
-                    key={industryName}
-                    to="/industries"
-                    className="gmh-industry-card"
-                  >
-                    <span className="gmh-industry-card__title">
-                      {industryName}
-                    </span>
-                    <span className="gmh-industry-card__meta">
-                      {gradeCount} {material.name}{' '}
-                      {gradeCount === 1 ? 'grade' : 'grades'}
-                    </span>
-                  </Link>
-                ))}
-              </div>
-            </div>
-
-            <div className="gmh-stack">
-              <h3 className="gmh-h3">Representative Applications</h3>
-              <ul className="gmh-bullet-list">
-                {uniqueApplications.slice(0, 8).map((application) => (
-                  <li key={application} className="gmh-bullet-list__item">
-                    <CheckCircle2
-                      className="gmh-bullet-list__icon"
-                      aria-hidden="true"
-                    />
-                    <span>{application}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+          <ApplicationsSection
+            subjectName={material.name}
+            applications={uniqueApplications.slice(0, 10)}
+            industries={uniqueIndustries}
+          />
         </div>
       </section>
 
-      {/* SECTION 7 — TECHNICAL INFORMATION (Never Renders Empty Technical Tables) */}
-      <section
-        id="technical-information"
-        className="gmh-section gmh-section--grey gmh-section--bordered-top gmh-section--bordered-bottom"
-        aria-labelledby="tech-info-heading"
-      >
-        <div className="gmh-container gmh-container--wide gmh-stack gmh-stack--lg">
-          <div className="gmh-section-head" style={{ marginBottom: 0 }}>
-            <span className="gmh-eyebrow">Technical Information</span>
-            <h2 id="tech-info-heading" className="gmh-section-head__title">
-              {material.name} Standards &amp; Technical References
-            </h2>
-            <p className="gmh-section-head__lead">
-              Global Metal Hub publishes strictly verified specification data.
-              Project-specific chemical analyses, mechanical test reports, and
-              Mill Test Certificates are supplied per grade upon enquiry.
-            </p>
-          </div>
+      {/* 8. TECHNICAL FAQS */}
+      {techProfile && techProfile.faqs.length > 0 && (
+        <TechnicalFaqSection
+          headingId="mat-faqs-heading"
+          subjectName={material.name}
+          faqs={techProfile.faqs}
+        />
+      )}
 
-          {verifiedStandardRows.length > 0 && (
-            <TechnicalSpecificationTable
-              caption={`Verified Applicable Standards for ${material.name}`}
-              rows={verifiedStandardRows}
-            />
-          )}
-
-          <div className="gmh-mat-tech-grid">
-            <div className="gmh-mat-tech-card">
-              <div className="gmh-mat-tech-card__head">
-                <h3 className="gmh-h4">Applicable Standards</h3>
-                <Layers className="gmh-mat-tech-card__icon" aria-hidden="true" />
-              </div>
-              <p className="gmh-text-sm">
-                {verifiedStandardRows.length > 0
-                  ? `${verifiedStandardRows.length} verified standard specifications published across ${material.name} grades.`
-                  : `Applicable ASTM, ASME, EN, DIN, or IS standards for ${material.name} are confirmed by grade and product form at quotation stage.`}
-              </p>
-            </div>
-
-            <div className="gmh-mat-tech-card">
-              <div className="gmh-mat-tech-card__head">
-                <h3 className="gmh-h4">Chemical Composition References</h3>
-                <FileCheck2
-                  className="gmh-mat-tech-card__icon"
-                  aria-hidden="true"
-                />
-              </div>
-              <p className="gmh-text-sm">
-                {technicalSummary.verifiedChemicalCount > 0
-                  ? `Verified chemical composition limits available on ${technicalSummary.verifiedChemicalCount} of ${technicalSummary.totalGrades} grades.`
-                  : `Audited heat-analysis chemical limits for ${material.name} grades are supplied via Mill Test Certificates (MTC) upon request.`}
-              </p>
-            </div>
-
-            <div className="gmh-mat-tech-card">
-              <div className="gmh-mat-tech-card__head">
-                <h3 className="gmh-h4">Mechanical Properties References</h3>
-                <ClipboardCheck
-                  className="gmh-mat-tech-card__icon"
-                  aria-hidden="true"
-                />
-              </div>
-              <p className="gmh-text-sm">
-                {technicalSummary.verifiedMechanicalCount > 0
-                  ? `Verified tensile, yield, and elongation tables available on ${technicalSummary.verifiedMechanicalCount} of ${technicalSummary.totalGrades} grades.`
-                  : `Condition-specific mechanical test records for ${material.name} are provided against your target grade and product form enquiry.`}
-              </p>
-            </div>
-          </div>
-
-          <div className="gmh-mat-resources-strip">
-            <div className="gmh-cluster">
-              <BookOpen
-                size={18}
-                style={{ color: 'var(--color-text-heading)' }}
-                aria-hidden="true"
-              />
-              <div>
-                <p className="gmh-h5">Related Technical Resources</p>
-                <p className="gmh-text-xs">
-                  Inspect grade-level specifications, quality documentation, and
-                  engineering references.
-                </p>
-              </div>
-            </div>
-
-            <div className="gmh-cluster">
-              {material.grades.slice(0, 2).map((grade) => (
-                <Link
-                  key={grade.id}
-                  to={buildGradeUrl(material.slug, grade.slug)}
-                  className="gmh-btn gmh-btn--ghost gmh-btn--sm"
-                >
-                  {grade.name} Specs
-                </Link>
-              ))}
-              <Link
-                to="/quality"
-                className="gmh-btn gmh-btn--secondary gmh-btn--sm"
-              >
-                Quality &amp; Documentation
-              </Link>
-              <Link
-                to="/technical-resources"
-                className="gmh-btn gmh-btn--primary gmh-btn--sm"
-              >
-                Technical Resources
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 8 — RELATED MATERIALS (Data-Driven Graph Relationships) */}
+      {/* 9. RELATED MATERIALS */}
       {relatedMaterials.length > 0 && (
         <section
-          className="gmh-section"
+          className="gmh-section gmh-section--grey gmh-section--bordered-top gmh-section--bordered-bottom"
           aria-labelledby="related-materials-heading"
         >
           <div className="gmh-container gmh-container--wide">
@@ -550,11 +575,17 @@ export function MaterialPageTemplate({ material }: MaterialPageTemplateProps) {
         </section>
       )}
 
-      {/* SECTION 9 — ENQUIRY CTA */}
+      {/* 10. TECHNICAL INFORMATION NOTICE */}
+      <TechnicalInformationNotice
+        subjectName={material.name}
+        quoteHref={materialQuoteHref}
+      />
+
+      {/* 11. ENQUIRY CTA */}
       <EnquiryCTA
         subjectContext={material.name}
-        title={`Looking for ${material.name} in a Specific Grade?`}
-        description="Share your required grade, product form, dimensions and quantity. Our team will assist with your enquiry."
+        title={`Looking for ${material.name} in a Specific Grade or Form?`}
+        description="Share your required grade, product form, dimensions, applicable standard, and quantity. Our sales desk will prepare a quotation."
         primaryCtaLabel="Request a Quote"
         primaryCtaTo={materialQuoteHref}
         variant="navy"

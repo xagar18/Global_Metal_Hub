@@ -32,6 +32,16 @@ export default defineConfig(({ isSsrBuild }) => ({
                   priority: 15,
                 },
                 {
+                  name: 'technical-specs',
+                  test: /src[\\/]data[\\/]technical[\\/](chemical-compositions|mechanical-properties|physical-properties|material-standards|grade-equivalents|product-specifications|technical-faqs)/,
+                  priority: 14,
+                },
+                {
+                  name: 'technical-profiles',
+                  test: /src[\\/]data[\\/]technical[\\/](grade-profiles-ferrous|grade-profiles-nonferrous|material-category-profiles)/,
+                  priority: 13,
+                },
+                {
                   name: 'corporate-data',
                   test: /src[\\/]data[\\/](company|industries|quality|technical-resources|contact)[\\/]/,
                   priority: 10,

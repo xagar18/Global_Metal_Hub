@@ -14,6 +14,10 @@ import type {
 import type { BreadcrumbItem } from '../../types/navigation.ts'
 import type { SiteConfig } from '../../types/site.ts'
 import { contactPageData } from '../corporate/index.ts'
+import {
+  getGradeTechnicalData,
+  getProductFormTechnicalData,
+} from '../technical/index.ts'
 
 function buildVerifiedPostalAddress(): Record<string, unknown> | undefined {
   const addr = contactPageData.businessAddress
@@ -222,16 +226,50 @@ export function buildGradeProductSchema(params: {
     }
   }
 
-  // Keep product-form standards strictly isolated to assignment.applicableStandards
-  const standards = productForm
+  // Keep product-form standards strictly isolated to verified form-scoped standards
+  const gradeTech = getGradeTechnicalData(material, grade)
+  const formTech = productForm
+    ? getProductFormTechnicalData(material, grade, productForm.productType)
+    : null
+
+  if (gradeTech.unsNumber) {
+    additionalProperty.push({
+      '@type': 'PropertyValue',
+      name: 'UNS Designation',
+      value: gradeTech.unsNumber,
+    })
+  }
+
+  if (gradeTech.equivalents?.enNumber) {
+    additionalProperty.push({
+      '@type': 'PropertyValue',
+      name: 'EN Designation',
+      value: gradeTech.equivalents.enNumber,
+    })
+  }
+
+  const formScopedStandards = formTech
+    ? formTech.formStandards.filter(
+        (s) => s.category === 'product' || s.category === 'material',
+      )
+    : gradeTech.standards.filter(
+        (s) => s.category === 'product' || s.category === 'material',
+      )
+
+  const legacyStandards = productForm
     ? productForm.assignment.applicableStandards
     : grade.applicableStandards
 
-  if (standards.length > 0) {
+  const standardCodes =
+    formScopedStandards.length > 0
+      ? formScopedStandards.slice(0, 5).map((s) => s.code)
+      : legacyStandards.map((s) => s.code)
+
+  if (standardCodes.length > 0) {
     additionalProperty.push({
       '@type': 'PropertyValue',
       name: 'Applicable Standards',
-      value: standards.map((std) => std.code).join(', '),
+      value: standardCodes.join(', '),
     })
   }
 

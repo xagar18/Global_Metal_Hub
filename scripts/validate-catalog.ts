@@ -10,6 +10,12 @@ import path from 'node:path'
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 import { validateCatalogData } from '../src/lib/catalog/validator.ts'
+import {
+  getMaterialTechnicalProfile,
+  getProductFormTechnicalData,
+  getGradeTechnicalData,
+} from '../src/lib/technical/index.ts'
+import type { MaterialCategory, ProductType } from '../src/types/catalog.ts'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -50,6 +56,74 @@ function main(): void {
     siteConfig,
   })
 
+  // Validate Centralised Technical Database coverage & referential integrity
+  const typedMaterials = materials as MaterialCategory[]
+  const typedProductTypes = productTypes as ProductType[]
+  const productTypesById = new Map(typedProductTypes.map((pt) => [pt.id, pt]))
+
+  let verifiedChemicalGrades = 0
+  let verifiedMechanicalGrades = 0
+  let verifiedPhysicalGrades = 0
+  let verifiedStandardsGrades = 0
+  let verifiedEquivalentsGrades = 0
+  let verifiedFormPages = 0
+  let formMechanicalMatches = 0
+
+  for (const material of typedMaterials) {
+    const matProfile = getMaterialTechnicalProfile(material.id)
+    if (!matProfile) {
+      result.errors.push({
+        severity: 'error',
+        scope: `technical:material:${material.id}`,
+        message: 'Missing centralised material category technical profile.',
+      })
+    }
+
+    for (const grade of material.grades) {
+      const tech = getGradeTechnicalData(material, grade)
+      if (tech.chemicalComposition?.status === 'verified' && tech.chemicalComposition.elements.length > 0) {
+        verifiedChemicalGrades += 1
+      }
+      if (tech.mechanicalProperties?.status === 'verified' && tech.mechanicalProperties.sets.length > 0) {
+        verifiedMechanicalGrades += 1
+      }
+      if (tech.physicalProperties?.status === 'verified' && tech.physicalProperties.properties.length > 0) {
+        verifiedPhysicalGrades += 1
+      }
+      if (tech.standards.length > 0) {
+        verifiedStandardsGrades += 1
+      }
+      if (tech.equivalents) {
+        verifiedEquivalentsGrades += 1
+      }
+
+      for (const assignment of grade.availableProducts) {
+        const pt = productTypesById.get(assignment.productTypeId)
+        if (!pt) continue
+        const formTech = getProductFormTechnicalData(material, grade, pt)
+        if (!formTech) {
+          result.errors.push({
+            severity: 'error',
+            scope: `technical:form:${grade.id}/${pt.id}`,
+            message: 'Missing centralised product-form technical specification.',
+          })
+          continue
+        }
+        verifiedFormPages += 1
+        if (formTech.isFormSpecificMechanicalMatch && formTech.applicableMechanicalSets.length > 0) {
+          formMechanicalMatches += 1
+        }
+        if (formTech.formStandards.length === 0) {
+          result.warnings.push({
+            severity: 'warning',
+            scope: `technical:form:${grade.id}/${pt.id}`,
+            message: 'No verified product-form standards mapped.',
+          })
+        }
+      }
+    }
+  }
+
   const { stats, errors, warnings } = result
 
   console.log('\nGlobal Metal Hub — Central Catalogue Validation')
@@ -60,10 +134,22 @@ function main(): void {
   console.log(`Assigned Grade × Products:   ${stats.gradeProductCount}`)
   console.log(`Total Canonical URLs:        ${stats.totalCatalogueUrls}`)
   console.log(
-    `Pending Tech Spec Grades:    ${stats.gradesPendingTechnicalVerification} / ${stats.gradeCount}`,
+    `Verified Chemical Grades:    ${verifiedChemicalGrades} / ${stats.gradeCount}`,
   )
   console.log(
-    `Pending Standards Grades:    ${stats.gradesMissingApplicableStandards} / ${stats.gradeCount}`,
+    `Verified Mechanical Grades:  ${verifiedMechanicalGrades} / ${stats.gradeCount}`,
+  )
+  console.log(
+    `Verified Physical Grades:    ${verifiedPhysicalGrades} / ${stats.gradeCount}`,
+  )
+  console.log(
+    `Verified Standards Grades:   ${verifiedStandardsGrades} / ${stats.gradeCount}`,
+  )
+  console.log(
+    `Verified Equivalents Grades: ${verifiedEquivalentsGrades} / ${stats.gradeCount}`,
+  )
+  console.log(
+    `Form-Matched Mechanicals:    ${formMechanicalMatches} / ${verifiedFormPages}`,
   )
 
   if (warnings.length > 0) {

@@ -139,6 +139,110 @@ function testProductHierarchyAndBuildIsolation(): void {
     50 * 15 - 342,
     'Expected all 408 unassigned grade×form combinations absent from dist/',
   )
+
+  // Verify every single built Grade and Product Form HTML page contains populated technical tables & zero empty tbody
+  let verifiedTechPages = 0
+  for (const material of materials) {
+    const matHtml = fs.readFileSync(
+      path.join(DIST_DIR, 'products', material.slug, 'index.html'),
+      'utf8',
+    )
+    assert.ok(
+      matHtml.includes('id="standards"') && matHtml.includes('id="technical-faqs"'),
+      `Material page ${material.slug} missing expanded technical sections`,
+    )
+    verifiedTechPages += 1
+
+    for (const grade of material.grades) {
+      const gradeHtml = fs.readFileSync(
+        path.join(DIST_DIR, 'products', material.slug, grade.slug, 'index.html'),
+        'utf8',
+      )
+      assert.ok(
+        gradeHtml.includes('id="chemical-composition"') &&
+          gradeHtml.includes('id="mechanical-properties"') &&
+          gradeHtml.includes('id="physical-properties"') &&
+          gradeHtml.includes('id="applicable-standards"') &&
+          gradeHtml.includes('id="grade-equivalents"') &&
+          gradeHtml.includes('id="technical-faqs"'),
+        `Grade page ${material.slug}/${grade.slug} missing technical tables/sections`,
+      )
+      assert.equal(
+        /<tbody>\s*<\/tbody>/.test(gradeHtml),
+        false,
+        `Grade page ${material.slug}/${grade.slug} rendered an empty table`,
+      )
+      verifiedTechPages += 1
+
+      for (const assignment of grade.availableProducts) {
+        const pt = productTypeById.get(assignment.productTypeId)!
+        const formHtml = fs.readFileSync(
+          path.join(
+            DIST_DIR,
+            'products',
+            material.slug,
+            grade.slug,
+            pt.slug,
+            'index.html',
+          ),
+          'utf8',
+        )
+        assert.ok(
+          formHtml.includes('id="product-specifications"') &&
+            formHtml.includes('id="chemical-composition"') &&
+            formHtml.includes('id="mechanical-properties"') &&
+            formHtml.includes('id="physical-properties"') &&
+            formHtml.includes('id="product-standards"') &&
+            formHtml.includes('id="technical-faqs"'),
+          `Product form page ${material.slug}/${grade.slug}/${pt.slug} missing expanded technical sections`,
+        )
+        assert.equal(
+          /<tbody>\s*<\/tbody>/.test(formHtml),
+          false,
+          `Product form page ${material.slug}/${grade.slug}/${pt.slug} rendered an empty table`,
+        )
+        verifiedTechPages += 1
+      }
+    }
+  }
+  assert.equal(verifiedTechPages, 406, 'Expected all 406 product pages expanded & verified')
+
+  // Spot-check form-specific standards & mechanical accuracy across distinct forms
+  const ss304PipeHtml = fs.readFileSync(
+    path.join(DIST_DIR, 'products', 'stainless-steel', '304', 'pipes', 'index.html'),
+    'utf8',
+  )
+  assert.ok(
+    ss304PipeHtml.includes('ASTM A312/A312M') && ss304PipeHtml.includes('ASME B36.19M') && ss304PipeHtml.includes('≥ 35'),
+    'SS 304 Pipes must show ASTM A312, ASME B36.19M, and pipe 35% elongation',
+  )
+
+  const ss304PlateHtml = fs.readFileSync(
+    path.join(DIST_DIR, 'products', 'stainless-steel', '304', 'plates', 'index.html'),
+    'utf8',
+  )
+  assert.ok(
+    ss304PlateHtml.includes('ASTM A240/A240M') && ss304PlateHtml.includes('≥ 40') && !ss304PlateHtml.includes('ASME B36.19M'),
+    'SS 304 Plates must show ASTM A240 plate 40% elongation and NEVER pipe ASME B36.19M',
+  )
+
+  const a106FlangeHtml = fs.readFileSync(
+    path.join(DIST_DIR, 'products', 'carbon-steel', 'a106-grade-b', 'flanges', 'index.html'),
+    'utf8',
+  )
+  assert.ok(
+    a106FlangeHtml.includes('ASTM A105/A105M') && a106FlangeHtml.includes('ASME B16.5'),
+    'A106 Grade B Flanges must correctly reference mating ASTM A105 and ASME B16.5',
+  )
+
+  const monelK500PipeHtml = fs.readFileSync(
+    path.join(DIST_DIR, 'products', 'monel', 'k500', 'pipes', 'index.html'),
+    'utf8',
+  )
+  assert.ok(
+    monelK500PipeHtml.includes('BS 3074 NA18'),
+    'Monel K500 Pipes must reference BS 3074 NA18 (not Monel 400 ASTM B165)',
+  )
 }
 
 function testFrontendEnquiryValidation(): void {

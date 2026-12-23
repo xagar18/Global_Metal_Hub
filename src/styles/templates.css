@@ -1096,4 +1096,162 @@
       transform: rotate(360deg);
     }
   }
+
+  /* ------------------------------------------------------------------------
+     TECHNICAL CATALOGUE EXPANSION COMPONENTS
+     Structured industrial data blocks, callouts, standards matrices, and
+     responsive technical specifications aligned to GMH palette tokens.
+     ------------------------------------------------------------------------ */
+  .gmh-tech-block {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .gmh-tech-meta-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    background-color: var(--color-bg-surface);
+    border: 1px solid var(--color-border-default);
+    border-left: 3px solid var(--color-border-navy);
+    border-radius: var(--radius-xs);
+  }
+
+  .gmh-tech-callout {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    background-color: var(--color-bg-surface);
+    border: 1px solid var(--color-border-default);
+    border-top: 3px solid var(--color-border-navy);
+    border-radius: var(--radius-xs);
+  }
+
+  .gmh-tech-callout--caution {
+    border-top-color: var(--color-border-accent);
+  }
+
+  .gmh-tech-callout__head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-text-heading);
+  }
+
+  .gmh-tech-callout__head svg {
+    flex-shrink: 0;
+    color: var(--color-text-heading);
+  }
+
+  .gmh-tech-callout--caution .gmh-tech-callout__head svg {
+    color: var(--brand-gold-ink);
+  }
+
+  .gmh-tech-mini-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-5);
+    background-color: var(--color-bg-surface);
+    border: 1px solid var(--color-border-default);
+    border-left: 3px solid var(--color-border-navy);
+    border-radius: var(--radius-xs);
+  }
+
+  .gmh-compact-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+  }
+
+  .gmh-compact-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+    line-height: var(--leading-normal);
+  }
+
+  .gmh-compact-list li svg {
+    flex-shrink: 0;
+    margin-top: 4px;
+    color: var(--brand-gold-ink);
+  }
+
+  .gmh-standards-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    background-color: var(--color-bg-surface);
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-xs);
+  }
+
+  .gmh-standards-group__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .gmh-tech-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-4);
+    padding: var(--space-5) var(--space-6);
+    background-color: var(--color-bg-surface);
+    border: 1px solid var(--color-border-default);
+    border-left: 3px solid var(--color-border-accent);
+    border-radius: var(--radius-xs);
+  }
+
+  .gmh-tech-notice__icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--color-text-heading);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .gmh-tech-notice__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    line-height: var(--leading-normal);
+  }
+
+  .gmh-jump-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .gmh-jump-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.35rem 0.7rem;
+    background-color: var(--color-bg-surface);
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-xs);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
+    color: var(--color-text-heading);
+    text-decoration: none;
+    transition:
+      background-color var(--duration-fast) var(--ease-standard),
+      border-color var(--duration-fast) var(--ease-standard),
+      color var(--duration-fast) var(--ease-standard);
+  }
+
+  .gmh-jump-pill:hover {
+    background-color: var(--color-bg-navy);
+    border-color: var(--color-bg-navy);
+    color: var(--color-text-inverse);
+  }
 }

@@ -22,6 +22,12 @@ import {
 import { technicalResourcesData } from '../corporate/index.ts'
 import { getComingSoonRoutePath } from '../site/comingSoon.ts'
 import {
+  getGradeTechnicalData,
+  getMaterialTechnicalProfile,
+  getPrimaryFormStandard,
+  getProductFormTechnicalData,
+} from '../technical/index.ts'
+import {
   buildBreadcrumbListSchema,
   buildCollectionPageSchema,
   buildContactPageSchema,
@@ -279,6 +285,22 @@ export function resolveRouteSeo(rawPathname: string): ResolvedPageSeo {
       const path = buildMaterialUrl(material.slug)
       const canonicalUrl = buildCanonicalUrl(path)
       const breadcrumbs = getCatalogueBreadcrumbs({ materialSlug: material.slug })
+      const matProfile = getMaterialTechnicalProfile(material.id)
+      const jsonLd: Record<string, unknown>[] = [
+        buildBreadcrumbListSchema(breadcrumbs, site.siteUrl, path),
+        buildCollectionPageSchema({
+          name: `${material.name} Grades & Products`,
+          description: material.seo.description,
+          canonicalUrl,
+          itemUrls: material.grades.map((grade) => ({
+            name: grade.name,
+            url: buildCanonicalUrl(buildGradeUrl(material.slug, grade.slug)),
+          })),
+        }),
+      ]
+      if (matProfile && matProfile.faqs.length > 0) {
+        jsonLd.push(buildFaqPageSchema(matProfile.faqs))
+      }
 
       return {
         title: material.seo.title,
@@ -291,18 +313,7 @@ export function resolveRouteSeo(rawPathname: string): ResolvedPageSeo {
         ogUrl: canonicalUrl,
         ogSiteName: site.brandName,
         ogImage: material.seo.ogImage ?? ogImage,
-        jsonLd: [
-          buildBreadcrumbListSchema(breadcrumbs, site.siteUrl, path),
-          buildCollectionPageSchema({
-            name: `${material.name} Grades & Products`,
-            description: material.seo.description,
-            canonicalUrl,
-            itemUrls: material.grades.map((grade) => ({
-              name: grade.name,
-              url: buildCanonicalUrl(buildGradeUrl(material.slug, grade.slug)),
-            })),
-          }),
-        ],
+        jsonLd,
         isNotFound: false,
       }
     }
@@ -320,27 +331,36 @@ export function resolveRouteSeo(rawPathname: string): ResolvedPageSeo {
         materialSlug: material.slug,
         gradeSlug: grade.slug,
       })
+      const gradeTech = getGradeTechnicalData(material, grade)
+      const unsTag = gradeTech.unsNumber ? ` (${gradeTech.unsNumber})` : ''
+      const title = `${grade.name}${unsTag} Composition, Mechanical Properties & Products | ${site.brandName}`
+      const description = `${grade.name}${unsTag} ${material.name.toLowerCase()} technical catalogue: verified chemical composition, product-form mechanical & physical properties, ASTM/EN standards, equivalents, and ${grade.availableProducts.length} supplied forms.`
+
+      const jsonLd: Record<string, unknown>[] = [
+        buildBreadcrumbListSchema(breadcrumbs, site.siteUrl, path),
+        buildGradeProductSchema({
+          site,
+          material,
+          grade,
+          canonicalUrl,
+        }),
+      ]
+      if (gradeTech.faqs.length > 0) {
+        jsonLd.push(buildFaqPageSchema(gradeTech.faqs))
+      }
 
       return {
-        title: grade.seo.title,
-        description: grade.seo.description,
+        title,
+        description,
         canonicalUrl,
         robots: grade.seo.noIndex ? 'noindex, follow' : 'index, follow',
         ogType: 'product',
-        ogTitle: grade.seo.title,
-        ogDescription: grade.seo.description,
+        ogTitle: title,
+        ogDescription: description,
         ogUrl: canonicalUrl,
         ogSiteName: site.brandName,
         ogImage: grade.seo.ogImage ?? ogImage,
-        jsonLd: [
-          buildBreadcrumbListSchema(breadcrumbs, site.siteUrl, path),
-          buildGradeProductSchema({
-            site,
-            material,
-            grade,
-            canonicalUrl,
-          }),
-        ],
+        jsonLd,
         isNotFound: false,
       }
     }
@@ -364,14 +384,36 @@ export function resolveRouteSeo(rawPathname: string): ResolvedPageSeo {
         productSlug: productType.slug,
       })
 
+      const formTech = getProductFormTechnicalData(material, grade, productType)
+      const primaryStd = formTech
+        ? getPrimaryFormStandard(formTech.formStandards)
+            ?.code.split('(')[0]
+            .trim()
+        : undefined
+      const unsCode = formTech?.gradeTechnical.unsNumber
+
       const title =
         assignment.seo?.title ??
-        `${grade.name} ${productType.name} — ${material.name} Supplier | ${site.brandName}`
+        `${grade.name} ${productType.name}${primaryStd ? ` (${primaryStd})` : ''} — Specs & Properties | ${site.brandName}`
 
       const description =
         assignment.seo?.description ??
         assignment.description ??
-        `Industrial ${grade.name} ${productType.name.toLowerCase()} in ${material.name.toLowerCase()} supplied by ${site.brandName} for ${grade.industries.slice(0, 3).join(', ')} applications.`
+        `${grade.name} ${productType.name}${unsCode ? ` (${unsCode})` : ''}${primaryStd ? ` per ${primaryStd}` : ''}: chemical composition, ${productType.singularName.toLowerCase()} mechanical properties, physical data, international standards, and industrial supply by ${site.brandName}.`
+
+      const jsonLd: Record<string, unknown>[] = [
+        buildBreadcrumbListSchema(breadcrumbs, site.siteUrl, path),
+        buildGradeProductSchema({
+          site,
+          material,
+          grade,
+          canonicalUrl,
+          productForm: match,
+        }),
+      ]
+      if (formTech && formTech.faqs.length > 0) {
+        jsonLd.push(buildFaqPageSchema(formTech.faqs))
+      }
 
       return {
         title,
@@ -384,16 +426,7 @@ export function resolveRouteSeo(rawPathname: string): ResolvedPageSeo {
         ogUrl: canonicalUrl,
         ogSiteName: site.brandName,
         ogImage: assignment.seo?.ogImage ?? grade.seo.ogImage ?? ogImage,
-        jsonLd: [
-          buildBreadcrumbListSchema(breadcrumbs, site.siteUrl, path),
-          buildGradeProductSchema({
-            site,
-            material,
-            grade,
-            canonicalUrl,
-            productForm: match,
-          }),
-        ],
+        jsonLd,
         isNotFound: false,
       }
     }
