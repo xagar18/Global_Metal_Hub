@@ -175,7 +175,7 @@ export function SiteFooter() {
             <div style={{ paddingTop: 'var(--space-2)' }}>
               <Link
                 to={navConfig.primaryCta.href}
-                className="gmh-btn gmh-btn--accent gmh-btn--sm"
+                className="gmh-btn gmh-btn--primary gmh-btn--sm"
               >
                 {navConfig.primaryCta.label}
               </Link>

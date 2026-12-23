@@ -192,7 +192,7 @@ export function ContactPage() {
                       href={whatsappDirectUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="gmh-btn gmh-btn--accent gmh-btn--block"
+                      className="gmh-btn gmh-btn--outline-gold gmh-btn--block"
                     >
                       <MessageSquare size={15} aria-hidden="true" />
                       <span>

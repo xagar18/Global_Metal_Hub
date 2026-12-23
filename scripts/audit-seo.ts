@@ -375,8 +375,11 @@ function main(): void {
     if (htmlComingSoon.includes('rel="canonical"')) {
       errors.push('dist/coming-soon/index.html must not emit a canonical link')
     }
-    if (!htmlComingSoon.includes('href="/"')) {
-      errors.push('dist/coming-soon/index.html missing main website access link (href="/")')
+    if (htmlComingSoon.includes('Access Main Website')) {
+      errors.push('dist/coming-soon/index.html must not expose the "Access Main Website" button while in Coming Soon mode')
+    }
+    if (!htmlComingSoon.includes('Our Website is Coming Soon')) {
+      errors.push('dist/coming-soon/index.html missing Coming Soon headline')
     }
     if (htmlComingSoon.includes('logo gmh')) {
       errors.push('dist/coming-soon/index.html references unoptimized legacy logo')

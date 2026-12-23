@@ -15,6 +15,10 @@ import {
   getProductFormTechnicalData,
   getGradeTechnicalData,
 } from '../src/lib/technical/index.ts'
+import {
+  HINDALCO_DOP_MECHANICAL_MATRICES,
+  HINDALCO_SOURCE_REFERENCES,
+} from '../src/data/materials/aluminium/index.ts'
 import type { MaterialCategory, ProductType } from '../src/types/catalog.ts'
 
 const __filename = fileURLToPath(import.meta.url)
@@ -124,6 +128,35 @@ function main(): void {
     }
   }
 
+  // Validate Exclusive Hindalco Source Discipline for Aluminium
+  let hindalcoSourceCount = 0
+  let hindalcoDopRowCount = 0
+  for (const src of Object.values(HINDALCO_SOURCE_REFERENCES)) {
+    hindalcoSourceCount += 1
+    if (
+      !src.url.startsWith('https://www.hindalco.com/') &&
+      !src.url.startsWith('https://www.hindalcoalmex.com/')
+    ) {
+      result.errors.push({
+        severity: 'error',
+        scope: `aluminium:source:${src.id}`,
+        message: `Non-Hindalco source URL detected in Aluminium database: ${src.url}`,
+      })
+    }
+  }
+  for (const matrix of Object.values(HINDALCO_DOP_MECHANICAL_MATRICES)) {
+    for (const row of matrix.rows) {
+      hindalcoDopRowCount += 1
+      if (!row.sourceUrl.startsWith('https://www.hindalco.com/Upload/PDF/')) {
+        result.errors.push({
+          severity: 'error',
+          scope: `aluminium:dop:${matrix.gradeId}:${row.dopCode}`,
+          message: `Non-Hindalco DoP PDF URL detected: ${row.sourceUrl}`,
+        })
+      }
+    }
+  }
+
   const { stats, errors, warnings } = result
 
   console.log('\nGlobal Metal Hub — Central Catalogue Validation')
@@ -150,6 +183,9 @@ function main(): void {
   )
   console.log(
     `Form-Matched Mechanicals:    ${formMechanicalMatches} / ${verifiedFormPages}`,
+  )
+  console.log(
+    `Hindalco Al Sources / DoPs:  ${hindalcoSourceCount} sources / ${hindalcoDopRowCount} verified DoP rows`,
   )
 
   if (warnings.length > 0) {

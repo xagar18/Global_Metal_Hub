@@ -177,7 +177,7 @@ export function resolveRouteSeo(rawPathname: string): ResolvedPageSeo {
   // 1a. Dedicated Coming Soon Route (Always Available on Demand, Noindex)
   if (pathname === getComingSoonRoutePath()) {
     const title = `Coming Soon | ${site.brandName}`
-    const description = `${site.brandName} pre-launch overview and direct trade contact desk. Access our full industrial metals catalogue or contact our sales desk directly.`
+    const description = `${site.brandName} pre-launch portal and direct industrial metals trade desk. Launching January 1, 2027 — connect directly via sales@gmhmetal.com or +91 7506690181 for quotations.`
 
     return {
       title,
@@ -286,11 +286,18 @@ export function resolveRouteSeo(rawPathname: string): ResolvedPageSeo {
       const canonicalUrl = buildCanonicalUrl(path)
       const breadcrumbs = getCatalogueBreadcrumbs({ materialSlug: material.slug })
       const matProfile = getMaterialTechnicalProfile(material.id)
+      const isAl = material.id === 'aluminium'
+      const title = isAl
+        ? `Aluminium Products, Grades & Hindalco Technical Specs | ${site.brandName}`
+        : material.seo.title
+      const description = isAl
+        ? 'Explore Aluminium 1100, 2024, 3003, 5052, 5083, 6061, 6063, 6082 & 7075 across 57 product forms—Hindalco-referenced tempers, EN 15088 DoP mechanicals, grade comparisons & B2B supply.'
+        : material.seo.description
       const jsonLd: Record<string, unknown>[] = [
         buildBreadcrumbListSchema(breadcrumbs, site.siteUrl, path),
         buildCollectionPageSchema({
           name: `${material.name} Grades & Products`,
-          description: material.seo.description,
+          description,
           canonicalUrl,
           itemUrls: material.grades.map((grade) => ({
             name: grade.name,
@@ -303,13 +310,13 @@ export function resolveRouteSeo(rawPathname: string): ResolvedPageSeo {
       }
 
       return {
-        title: material.seo.title,
-        description: material.seo.description,
+        title,
+        description,
         canonicalUrl,
         robots: material.seo.noIndex ? 'noindex, follow' : 'index, follow',
         ogType: 'website',
-        ogTitle: material.seo.title,
-        ogDescription: material.seo.description,
+        ogTitle: title,
+        ogDescription: description,
         ogUrl: canonicalUrl,
         ogSiteName: site.brandName,
         ogImage: material.seo.ogImage ?? ogImage,
@@ -332,9 +339,30 @@ export function resolveRouteSeo(rawPathname: string): ResolvedPageSeo {
         gradeSlug: grade.slug,
       })
       const gradeTech = getGradeTechnicalData(material, grade)
-      const unsTag = gradeTech.unsNumber ? ` (${gradeTech.unsNumber})` : ''
-      const title = `${grade.name}${unsTag} Composition, Mechanical Properties & Products | ${site.brandName}`
-      const description = `${grade.name}${unsTag} ${material.name.toLowerCase()} technical catalogue: verified chemical composition, product-form mechanical & physical properties, ASTM/EN standards, equivalents, and ${grade.availableProducts.length} supplied forms.`
+      const alExt = gradeTech.aluminiumExtension
+      let title: string
+      let description: string
+
+      if (alExt) {
+        const alTag =
+          gradeTech.equivalents?.enNumber ??
+          gradeTech.equivalents?.enName ??
+          grade.commonAliases[0] ??
+          ''
+        const alTagSuffix = alTag ? ` (${alTag.split(' / ')[0]})` : ''
+        if (alExt.dopMechanicalMatrix) {
+          title = `${grade.name}${alTagSuffix} Mechanical Properties, Tempers & Forms | ${site.brandName}`
+          description = `${grade.name} technical catalogue (exclusive Hindalco reference): ${alExt.dopMechanicalMatrix.rows.length} official Hirakud-FRP EN 15088:2005 DoP mechanical datasets, documented tempers, standards, grade comparisons & ${grade.availableProducts.length} supplied forms.`
+        } else {
+          const topStd = gradeTech.standards[0]?.code.split('(')[0].trim()
+          title = `${grade.name}${alTagSuffix} Specifications, Tempers & Product Forms | ${site.brandName}`
+          description = `${grade.name} technical guide (exclusive Hindalco reference): documented tempers${topStd ? `, ${topStd}` : ''}, applications, grade comparisons, TDS verification status & ${grade.availableProducts.length} supplied product forms by ${site.brandName}.`
+        }
+      } else {
+        const unsTag = gradeTech.unsNumber ? ` (${gradeTech.unsNumber})` : ''
+        title = `${grade.name}${unsTag} Composition, Mechanical Properties & Products | ${site.brandName}`
+        description = `${grade.name}${unsTag} ${material.name.toLowerCase()} technical catalogue: verified chemical composition, product-form mechanical & physical properties, ASTM/EN standards, equivalents, and ${grade.availableProducts.length} supplied forms.`
+      }
 
       const jsonLd: Record<string, unknown>[] = [
         buildBreadcrumbListSchema(breadcrumbs, site.siteUrl, path),
@@ -385,6 +413,7 @@ export function resolveRouteSeo(rawPathname: string): ResolvedPageSeo {
       })
 
       const formTech = getProductFormTechnicalData(material, grade, productType)
+      const alExt = formTech?.aluminiumExtension
       const primaryStd = formTech
         ? getPrimaryFormStandard(formTech.formStandards)
             ?.code.split('(')[0]
@@ -392,14 +421,27 @@ export function resolveRouteSeo(rawPathname: string): ResolvedPageSeo {
         : undefined
       const unsCode = formTech?.gradeTechnical.unsNumber
 
-      const title =
-        assignment.seo?.title ??
-        `${grade.name} ${productType.name}${primaryStd ? ` (${primaryStd})` : ''} — Specs & Properties | ${site.brandName}`
+      let title: string
+      let description: string
 
-      const description =
-        assignment.seo?.description ??
-        assignment.description ??
-        `${grade.name} ${productType.name}${unsCode ? ` (${unsCode})` : ''}${primaryStd ? ` per ${primaryStd}` : ''}: chemical composition, ${productType.singularName.toLowerCase()} mechanical properties, physical data, international standards, and industrial supply by ${site.brandName}.`
+      if (alExt) {
+        title =
+          assignment.seo?.title ??
+          `${grade.name} ${productType.name}${primaryStd ? ` (${primaryStd})` : ''} — Tempers & Specs | ${site.brandName}`
+        description =
+          assignment.seo?.description ??
+          (alExt.dopMechanicalMatrix
+            ? `${grade.name} ${productType.name} (Hindalco Hirakud-FRP EN 15088:2005 reference): ${alExt.dopMechanicalMatrix.rows.length} verified temper × thickness mechanical rows, specifications, standards & independent B2B supply by ${site.brandName}.`
+            : `${grade.name} ${productType.name} (exclusive Hindalco reference): ${productType.singularName.toLowerCase()} specifications, documented tempers${primaryStd ? ` (${primaryStd})` : ''}, applications, TDS verification status & B2B supply by ${site.brandName}.`)
+      } else {
+        title =
+          assignment.seo?.title ??
+          `${grade.name} ${productType.name}${primaryStd ? ` (${primaryStd})` : ''} — Specs & Properties | ${site.brandName}`
+        description =
+          assignment.seo?.description ??
+          assignment.description ??
+          `${grade.name} ${productType.name}${unsCode ? ` (${unsCode})` : ''}${primaryStd ? ` per ${primaryStd}` : ''}: chemical composition, ${productType.singularName.toLowerCase()} mechanical properties, physical data, international standards, and industrial supply by ${site.brandName}.`
+      }
 
       const jsonLd: Record<string, unknown>[] = [
         buildBreadcrumbListSchema(breadcrumbs, site.siteUrl, path),

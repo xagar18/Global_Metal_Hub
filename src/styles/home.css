@@ -1,20 +1,19 @@
 /* ==========================================================================
-   GLOBAL METAL HUB — HOMEPAGE ARCHITECTURAL STYLES
-   Clean, authoritative, restraint-driven B2B industrial styling following
-   official brand proportions:
-   ~55% White/Light Grey | ~20% Navy | ~12% Metallic Silver | ~8% Gold | ~5% Charcoal
+   GLOBAL METAL HUB — HOMEPAGE & CORPORATE FOOTER ARCHITECTURAL STYLES
+   Official Updated Brand Balance:
+   40% White/Light Grey | 25% Gold | 20% Primary Navy | 10% Silver | 5% Charcoal
    ========================================================================== */
 
 @layer components {
   /* ------------------------------------------------------------------------
-     1. FULL-WIDTH INDUSTRIAL HERO SECTION
+     1. FULL-WIDTH INDUSTRIAL HERO SECTION (Navy Authority + Metallic Gold Trim)
      ------------------------------------------------------------------------ */
   .gmh-hero {
     position: relative;
     background-color: var(--color-bg-navy);
     color: var(--color-text-inverse);
     overflow: hidden;
-    border-bottom: 3px solid var(--color-border-accent);
+    border-bottom: 4px solid var(--brand-gold);
   }
 
   .gmh-hero__bg {
@@ -30,26 +29,32 @@
     object-position: center;
   }
 
-  /* Calibrated Navy directional overlay for effortless text legibility */
+  /* Directional Navy + Subtle Warm Metallic Gold Ambient Lighting Overlay */
   .gmh-hero__overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-      95deg,
-      rgba(0, 16, 51, 0.94) 0%,
-      rgba(0, 24, 72, 0.86) 52%,
-      rgba(0, 24, 72, 0.54) 100%
-    );
+    background:
+      radial-gradient(
+        ellipse 56% 72% at 88% 18%,
+        rgba(212, 160, 23, 0.22) 0%,
+        transparent 62%
+      ),
+      linear-gradient(
+        96deg,
+        rgba(0, 14, 46, 0.96) 0%,
+        rgba(0, 24, 72, 0.88) 54%,
+        rgba(0, 24, 72, 0.56) 100%
+      );
   }
 
   .gmh-hero__content {
     position: relative;
     z-index: 1;
-    padding-block: clamp(4rem, 8.5vw, 7rem) clamp(3rem, 6vw, 5rem);
+    padding-block: clamp(4rem, 8.5vw, 7.25rem) clamp(3rem, 6vw, 5.25rem);
   }
 
   .gmh-hero__body {
-    max-width: 45rem;
+    max-width: 46rem;
     display: flex;
     flex-direction: column;
     gap: var(--space-5);
@@ -59,19 +64,25 @@
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
+    align-self: flex-start;
+    padding: 0.35rem 0.85rem;
+    background-color: rgba(212, 160, 23, 0.14);
+    border: 1px solid rgba(229, 183, 59, 0.52);
+    border-radius: var(--radius-xs);
     font-family: var(--font-body);
     font-size: var(--text-xs);
-    font-weight: var(--weight-semibold);
+    font-weight: var(--weight-bold);
     letter-spacing: var(--tracking-eyebrow);
     text-transform: uppercase;
-    color: var(--color-text-accent-inverse);
+    color: var(--brand-gold-bright);
   }
 
   .gmh-hero__eyebrow::before {
     content: '';
-    width: 1.5rem;
-    height: 2px;
+    width: 0.5rem;
+    height: 0.5rem;
     background-color: var(--brand-gold);
+    transform: rotate(45deg);
     flex-shrink: 0;
   }
 
@@ -79,7 +90,7 @@
     font-family: var(--font-display);
     font-size: var(--text-display);
     font-weight: var(--weight-bold);
-    line-height: 1.08;
+    line-height: 1.07;
     letter-spacing: var(--tracking-tighter);
     color: var(--color-text-inverse);
   }
@@ -88,7 +99,7 @@
     font-size: var(--text-lead);
     line-height: var(--leading-relaxed);
     color: var(--color-text-inverse-secondary);
-    max-width: 40rem;
+    max-width: 41rem;
   }
 
   .gmh-hero__actions {
@@ -103,8 +114,9 @@
   .gmh-hero__metrics {
     position: relative;
     z-index: 1;
-    background-color: rgba(0, 16, 51, 0.78);
-    border-top: 1px solid var(--color-border-inverse);
+    background-color: rgba(0, 14, 44, 0.86);
+    border-top: 2px solid var(--brand-gold);
+    backdrop-filter: blur(4px);
   }
 
   .gmh-hero__metrics-grid {
@@ -124,7 +136,7 @@
     border-bottom: 1px solid var(--color-border-inverse);
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 3px;
   }
 
   .gmh-hero__metric:nth-child(2n) {
@@ -166,7 +178,7 @@
     font-family: var(--font-display);
     font-size: var(--text-2xl);
     font-weight: var(--weight-bold);
-    color: var(--color-text-inverse);
+    color: var(--brand-gold-bright);
     font-variant-numeric: tabular-nums;
     line-height: 1.1;
   }
@@ -174,7 +186,7 @@
   .gmh-hero__metric-label {
     font-size: var(--text-xs);
     font-weight: var(--weight-medium);
-    color: var(--color-text-inverse-muted);
+    color: var(--color-text-inverse-secondary);
     letter-spacing: 0.03em;
   }
 
@@ -199,9 +211,11 @@
     display: flex;
     flex-direction: column;
     border: 1px solid var(--color-border-default);
+    border-top: 3px solid var(--brand-gold);
     border-radius: var(--radius-sm);
     overflow: hidden;
     background-color: var(--color-bg-subtle);
+    box-shadow: var(--shadow-sm);
   }
 
   .gmh-intro-media__img {
@@ -220,16 +234,16 @@
     background-color: var(--color-bg-navy);
     color: var(--color-text-inverse-secondary);
     font-size: var(--text-xs);
-    border-top: 2px solid var(--color-border-accent);
+    border-top: 3px solid var(--brand-gold);
   }
 
   .gmh-intro-media__caption strong {
-    color: var(--color-text-inverse);
+    color: var(--brand-gold-bright);
     font-family: var(--font-mono);
   }
 
   /* ------------------------------------------------------------------------
-     3. MATERIAL CATEGORY VISUAL ACCENT & PRODUCT FORMS CARDS
+     3. PRODUCT FORM CARDS (Clean White Cards on Warm Gold-Soft Surface)
      ------------------------------------------------------------------------ */
   .gmh-product-type-card {
     display: flex;
@@ -238,18 +252,22 @@
     padding: var(--space-5);
     background-color: var(--color-bg-surface);
     border: 1px solid var(--color-border-default);
+    border-top: 3px solid var(--brand-gold);
     border-radius: var(--card-radius);
     text-decoration: none;
     color: inherit;
+    box-shadow: var(--shadow-xs);
     transition:
       border-color var(--duration-fast) var(--ease-standard),
-      background-color var(--duration-fast) var(--ease-standard),
-      box-shadow var(--duration-fast) var(--ease-standard);
+      box-shadow var(--duration-fast) var(--ease-standard),
+      transform var(--duration-fast) var(--ease-out);
   }
 
   .gmh-product-type-card:hover {
-    border-color: var(--color-border-navy);
-    box-shadow: var(--shadow-sm);
+    border-color: var(--brand-navy);
+    border-top-color: var(--brand-gold);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
   }
 
   .gmh-product-type-card__head {
@@ -260,16 +278,26 @@
   }
 
   .gmh-product-type-card__icon-wrap {
-    width: 2.75rem;
-    height: 2.75rem;
+    width: 2.875rem;
+    height: 2.875rem;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background-color: var(--color-bg-subtle);
-    border: 1px solid var(--color-border-subtle);
+    background-color: var(--color-bg-gold-soft);
+    border: 1px solid var(--color-border-gold-subtle);
     border-radius: var(--radius-xs);
     color: var(--color-text-heading);
     flex-shrink: 0;
+    transition:
+      background-color var(--duration-fast) var(--ease-standard),
+      border-color var(--duration-fast) var(--ease-standard),
+      color var(--duration-fast) var(--ease-standard);
+  }
+
+  .gmh-product-type-card:hover .gmh-product-type-card__icon-wrap {
+    background-color: var(--brand-navy);
+    border-color: var(--brand-gold);
+    color: var(--brand-white);
   }
 
   .gmh-product-type-card__icon {
@@ -303,6 +331,10 @@
     color: var(--color-text-heading);
   }
 
+  .gmh-product-type-card:hover .gmh-product-type-card__foot {
+    color: var(--color-text-accent);
+  }
+
   /* ------------------------------------------------------------------------
      4. INDUSTRIES WE SERVE & WHY GLOBAL METAL HUB CARDS
      ------------------------------------------------------------------------ */
@@ -314,19 +346,24 @@
     padding: var(--space-5);
     background-color: var(--color-bg-surface);
     border: 1px solid var(--color-border-default);
-    border-left: 3px solid var(--color-border-navy);
+    border-left: 4px solid var(--brand-gold);
     border-radius: var(--radius-xs);
     text-decoration: none;
     color: inherit;
+    box-shadow: var(--shadow-xs);
     transition:
       border-color var(--duration-fast) var(--ease-standard),
-      background-color var(--duration-fast) var(--ease-standard);
+      background-color var(--duration-fast) var(--ease-standard),
+      transform var(--duration-fast) var(--ease-out),
+      box-shadow var(--duration-fast) var(--ease-standard);
   }
 
   .gmh-industry-card:hover {
-    border-color: var(--color-border-navy);
-    border-left-color: var(--color-border-accent);
-    background-color: var(--color-bg-subtle);
+    border-color: var(--brand-gold);
+    border-left-color: var(--brand-navy);
+    background-color: var(--color-bg-gold-soft);
+    box-shadow: var(--shadow-sm);
+    transform: translateY(-2px);
   }
 
   .gmh-industry-card__title {
@@ -338,11 +375,11 @@
 
   .gmh-industry-card__meta {
     font-size: var(--text-xs);
-    color: var(--color-text-muted);
+    color: var(--color-text-secondary);
     line-height: var(--leading-normal);
   }
 
-  /* Value Proposition Numbered Cards */
+  /* Value Proposition Numbered Cards with Gold Architectural Index Badge */
   .gmh-pillar-card {
     display: flex;
     flex-direction: column;
@@ -350,15 +387,35 @@
     padding: var(--space-6);
     background-color: var(--color-bg-surface);
     border: 1px solid var(--color-border-default);
+    border-top: 3px solid var(--brand-gold);
     border-radius: var(--card-radius);
+    box-shadow: var(--shadow-xs);
+    transition:
+      border-color var(--duration-fast) var(--ease-standard),
+      box-shadow var(--duration-fast) var(--ease-standard);
+  }
+
+  .gmh-pillar-card:hover {
+    border-color: var(--brand-gold);
+    box-shadow: var(--shadow-sm);
   }
 
   .gmh-pillar-card__index {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+    min-width: 2.25rem;
+    height: 1.75rem;
+    padding: 0 0.5rem;
+    background-color: var(--brand-gold-tint);
+    border: 1px solid var(--brand-gold-border);
+    border-radius: var(--radius-xs);
     font-family: var(--font-mono);
     font-size: var(--text-xs);
     font-weight: var(--weight-bold);
-    letter-spacing: var(--tracking-eyebrow);
-    color: var(--color-text-accent);
+    letter-spacing: 0.08em;
+    color: var(--brand-navy);
   }
 
   .gmh-pillar-card__title {
@@ -375,17 +432,18 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. QUALITY & DOCUMENTATION PANEL
+     5. QUALITY & DOCUMENTATION PANEL (Warm Champagne-Gold Framed Executive Box)
      ------------------------------------------------------------------------ */
   .gmh-quality-panel {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-8);
-    padding: clamp(1.75rem, 4vw, 3rem);
-    background-color: var(--color-bg-subtle);
-    border: 1px solid var(--color-border-default);
-    border-top: 3px solid var(--color-border-navy);
+    padding: clamp(1.75rem, 4vw, 3.25rem);
+    background: var(--gradient-gold-soft-band);
+    border: 1px solid var(--color-border-gold-strong);
+    border-top: 4px solid var(--brand-gold);
     border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
   }
 
   @media (min-width: 1024px) {
@@ -408,14 +466,16 @@
     gap: var(--space-3);
     padding: var(--space-4);
     background-color: var(--color-bg-surface);
-    border: 1px solid var(--color-border-subtle);
+    border: 1px solid var(--color-border-default);
+    border-left: 3px solid var(--brand-gold);
     border-radius: var(--radius-xs);
+    box-shadow: var(--shadow-xs);
   }
 
   .gmh-doc-item__icon {
-    width: 1.125rem;
-    height: 1.125rem;
-    color: var(--color-text-heading);
+    width: 1.2rem;
+    height: 1.2rem;
+    color: var(--brand-gold-hover);
     flex-shrink: 0;
     margin-top: 2px;
   }
@@ -435,7 +495,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. GLOBAL SUPPLY SECTION (Navy Authority Showcase)
+     6. GLOBAL SUPPLY SECTION (Deep Navy + Gold Metallic Framing Showcase)
      ------------------------------------------------------------------------ */
   .gmh-global-grid {
     display: grid;
@@ -467,15 +527,16 @@
   .gmh-global-list__item {
     padding: var(--space-4);
     border: 1px solid var(--color-border-inverse);
+    border-top: 2px solid var(--brand-gold);
     border-radius: var(--radius-xs);
-    background-color: rgba(255, 255, 255, 0.04);
+    background-color: rgba(255, 255, 255, 0.05);
   }
 
   .gmh-global-list__title {
     font-family: var(--font-display);
     font-size: var(--text-sm);
     font-weight: var(--weight-semibold);
-    color: var(--color-text-inverse);
+    color: var(--brand-gold-bright);
     margin-bottom: var(--space-1);
   }
 
@@ -487,10 +548,12 @@
 
   .gmh-global-visual {
     position: relative;
-    border: 1px solid var(--color-border-inverse-strong);
+    border: 1px solid var(--color-border-inverse-gold);
+    border-top: 3px solid var(--brand-gold);
     border-radius: var(--radius-sm);
     overflow: hidden;
     background-color: var(--color-bg-navy-deep);
+    box-shadow: var(--shadow-lg);
   }
 
   .gmh-global-visual__img {
@@ -502,19 +565,60 @@
 
   .gmh-global-visual__caption {
     padding: var(--space-3) var(--space-5);
-    border-top: 1px solid var(--color-border-inverse);
+    border-top: 1px solid var(--color-border-inverse-gold);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-2) var(--space-3);
     font-size: var(--text-xs);
-    color: var(--color-text-inverse-muted);
+    color: var(--color-text-inverse-secondary);
+  }
+
+  .gmh-global-visual__caption .gmh-code-spec {
+    color: var(--brand-gold-bright);
+    font-weight: var(--weight-bold);
   }
 
   /* ------------------------------------------------------------------------
-     7. COMPREHENSIVE CORPORATE FOOTER GRID EXTENSION
+     7. CORPORATE FOOTER (Primary Navy Anchor + Signature 4px Gold Top Bar)
      ------------------------------------------------------------------------ */
+  .gmh-site-footer {
+    position: relative;
+    background: linear-gradient(
+      180deg,
+      var(--color-bg-navy) 0%,
+      var(--color-bg-navy-deep) 100%
+    );
+    color: var(--color-text-inverse-secondary);
+    padding-block: var(--space-12) var(--space-8);
+  }
+
+  .gmh-site-footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--gradient-gold-bar);
+  }
+
+  .gmh-site-footer__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8);
+    padding-bottom: var(--space-8);
+    border-bottom: 1px solid var(--color-border-inverse);
+  }
+
+  @media (min-width: 768px) {
+    .gmh-site-footer__grid {
+      grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr));
+      gap: var(--space-10);
+    }
+  }
+
   .gmh-site-footer__grid--full {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -541,6 +645,35 @@
     }
   }
 
+  .gmh-site-footer__heading {
+    font-family: var(--font-display);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: uppercase;
+    color: var(--brand-gold-bright);
+    padding-bottom: var(--space-2);
+    border-bottom: 1px solid rgba(229, 183, 59, 0.28);
+    margin-bottom: var(--space-4);
+  }
+
+  .gmh-site-footer__links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+  }
+
+  .gmh-site-footer__links a {
+    color: var(--color-text-inverse-secondary);
+    text-decoration: none;
+    transition: color var(--duration-fast) var(--ease-standard);
+  }
+
+  .gmh-site-footer__links a:hover {
+    color: var(--brand-gold-bright);
+  }
+
   .gmh-site-footer__brand {
     display: inline-flex;
     align-items: center;
@@ -554,9 +687,21 @@
     height: 2.5rem;
     object-fit: contain;
     background-color: var(--brand-white);
+    border: 1px solid var(--brand-gold);
     border-radius: var(--radius-xs);
     padding: 3px 5px;
     flex-shrink: 0;
+  }
+
+  .gmh-site-footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding-top: var(--space-6);
+    font-size: var(--text-xs);
+    color: var(--color-text-inverse-muted);
   }
 
   .gmh-site-footer__legal {
@@ -573,6 +718,6 @@
   }
 
   .gmh-site-footer__legal a:hover {
-    color: var(--color-text-accent-inverse);
+    color: var(--brand-gold-bright);
   }
 }

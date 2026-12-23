@@ -1,1037 +1,1098 @@
 /* ==========================================================================
-   Global Metal Hub — Precision Architectural Coming Soon
-   Balanced 50/50 split locked to single desktop viewport (zero scroll)
-   Color Balance:
-   55% White / Light Grey (#FFFFFF / #F5F7FA)
-   20% Primary Navy (#001848)
-   12% Metallic Silver (#A7A9AC)
-   8%  Gold (#D4A017)
-   5%  Charcoal (#1F2937)
+   GLOBAL METAL HUB — EXECUTIVE PRE-LAUNCH (COMING SOON) STYLES
+   Aligned 100% with the Updated Brand Theme & Token Architecture:
+     - 40% White / Light Grey (#FFFFFF / #F5F7FA) : Header, Editorial Stage, Card
+     - 25% Gold               (#D4A017 / #FBF5E6) : Primary CTAs, Right Bay, Trims, Accents
+     - 20% Primary Navy Blue  (#001848)           : Utility Bar, Monolith, Headings, Footer
+     - 10% Metallic Silver    (#A7A9AC)           : Blueprint Grid, Hairlines, Material Chips
+     -  5% Charcoal           (#1F2937)           : Body Copy & Secondary Metadata
    ========================================================================== */
 
-.gmh-shell {
-  height: 100dvh;
-  max-height: 100dvh;
-  display: flex;
-  flex-direction: column;
-  background-color: var(--gmh-white);
-  color: var(--gmh-charcoal);
-  overflow: hidden;
-}
-
-/* Precision Top Structural Rail */
-.gmh-top-rail {
-  height: 3px;
-  width: 100%;
-  background: var(--gmh-navy);
-  position: relative;
-  flex-shrink: 0;
-  overflow: hidden;
-}
-
-.gmh-top-rail::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  width: 36%;
-  background: linear-gradient(
-    90deg,
-    var(--gmh-gold) 0%,
-    var(--gmh-gold-bright) 55%,
-    transparent 100%
-  );
-}
-
-/* Top Architectural Masthead */
-.gmh-masthead {
-  height: clamp(44px, 6vh, 54px);
-  padding: 0 clamp(20px, 4vw, 56px);
-  background: var(--gmh-white);
-  border-bottom: 1px solid var(--gmh-silver-line);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-shrink: 0;
-}
-
-.gmh-masthead-left {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--gmh-charcoal-soft);
-}
-
-.gmh-masthead-mark {
-  width: 7px;
-  height: 7px;
-  background: var(--gmh-gold);
-  transform: rotate(45deg);
-  flex-shrink: 0;
-}
-
-.gmh-masthead-code {
-  font-weight: 700;
-  color: var(--gmh-navy);
-}
-
-.gmh-masthead-sep {
-  color: var(--gmh-silver);
-}
-
-.gmh-masthead-right {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.gmh-status-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--gmh-charcoal-soft);
-}
-
-.gmh-status-indicator {
-  width: 7px;
-  height: 7px;
-  border-radius: 1px;
-  background: var(--gmh-gold);
-  box-shadow: 0 0 0 0 rgba(212, 160, 23, 0.55);
-  animation: goldPulse 2.4s ease-out infinite;
-}
-
-.gmh-masthead-divider {
-  width: 1px;
-  height: 15px;
-  background: var(--gmh-silver-line);
-}
-
-.gmh-launch-chip {
-  font-weight: 700;
-  color: var(--gmh-navy);
-}
-
-.gmh-launch-chip span {
-  color: var(--gmh-gold);
-}
-
-/* ==========================================================================
-   MAIN BALANCED 50 / 50 ARCHITECTURAL STAGE
-   ========================================================================== */
-.gmh-stage {
-  flex: 1;
-  min-height: 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-/* ==========================================================================
-   LEFT ZONE — Pure White Centered Luxury Brand Showcase
-   ========================================================================== */
-.gmh-editorial {
-  background:
-    radial-gradient(
-      circle at 50% 28%,
-      rgba(245, 247, 250, 0.95) 0%,
-      rgba(255, 255, 255, 1) 62%
-    );
-  padding: clamp(24px, 4vh, 52px) clamp(24px, 4vw, 60px);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 0;
-  position: relative;
-}
-
-.gmh-brand-showcase {
-  width: 100%;
-  max-width: 500px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-/* Commanding Transparent PNG Emblem + Metallic Wordmark Lockup */
-.gmh-logo-lockup {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: clamp(10px, 1.5vh, 14px);
-  margin-bottom: clamp(14px, 2.2vh, 24px);
-  animation: revealUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.gmh-logo-wrap {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.gmh-logo-img {
-  height: clamp(94px, 14.5vh, 136px);
-  width: auto;
-  object-fit: contain;
-  /* Optical horizontal centering for transparent emblem bounds (186..1236 of 1501) */
-  transform: translateX(2.6%);
-  filter: drop-shadow(0 12px 22px rgba(0, 24, 72, 0.14));
-  user-select: none;
-}
-
-.gmh-wordmark {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 7px;
-}
-
-.gmh-wordmark-main {
-  font-family: var(--font-display);
-  font-size: clamp(1.45rem, min(2.25vw, 3vh), 2rem);
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  line-height: 1;
-}
-
-.gmh-word-navy {
-  color: var(--gmh-navy);
-}
-
-.gmh-word-gold {
-  background: linear-gradient(180deg, #e5b73b 0%, #d4a017 55%, #b3830e 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.gmh-word-silver {
-  background: linear-gradient(180deg, #6e7278 0%, #a7a9ac 48%, #5f6369 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.gmh-wordmark-sub {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--font-mono);
-  font-size: clamp(0.62rem, 0.9vh, 0.7rem);
-  font-weight: 600;
-  letter-spacing: 0.22em;
-  color: var(--gmh-navy);
-}
-
-.gmh-wordmark-rule {
-  width: 28px;
-  height: 2px;
-  background: linear-gradient(90deg, var(--gmh-gold), var(--gmh-gold-bright));
-}
-
-/* Refined Coming Soon Statement */
-.gmh-statement {
-  max-width: 455px;
-  margin-bottom: clamp(14px, 2.1vh, 22px);
-  animation: revealUp 0.55s 0.12s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.gmh-headline {
-  font-family: var(--font-display);
-  font-size: clamp(1.4rem, min(2.1vw, 3vh), 1.92rem);
-  font-weight: 700;
-  line-height: 1.16;
-  letter-spacing: -0.02em;
-  color: var(--gmh-navy);
-  margin: 0 0 10px;
-}
-
-.gmh-headline-gold {
-  color: var(--gmh-gold);
-}
-
-.gmh-description {
-  font-size: clamp(0.86rem, 1.35vh, 0.96rem);
-  line-height: 1.62;
-  color: var(--gmh-charcoal-soft);
-  margin: 0;
-}
-
-.gmh-description strong {
-  color: var(--gmh-navy);
-  font-weight: 600;
-}
-
-/* Primary Action — Access Main Website Button */
-.gmh-access-actions {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  margin-bottom: clamp(16px, 2.4vh, 24px);
-  animation: revealUp 0.55s 0.15s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.gmh-enter-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  min-width: 248px;
-  min-height: 46px;
-  padding: 12px 26px;
-  border-radius: 4px;
-  border: 1px solid var(--gmh-navy);
-  border-bottom: 3px solid var(--gmh-gold);
-  background: linear-gradient(180deg, var(--gmh-navy-soft) 0%, var(--gmh-navy) 100%);
-  color: var(--gmh-white);
-  font-family: var(--font-display);
-  font-size: 0.92rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-decoration: none;
-  box-shadow: 0 14px 28px -14px rgba(0, 24, 72, 0.48);
-  transition:
-    transform 0.18s ease,
-    box-shadow 0.2s ease,
-    background-color 0.2s ease,
-    border-color 0.2s ease;
-}
-
-.gmh-enter-btn__icon {
-  color: var(--gmh-gold-bright);
-  transition: transform 0.18s ease;
-}
-
-.gmh-enter-btn:hover {
-  background: var(--gmh-navy-deep);
-  border-color: var(--gmh-gold);
-  box-shadow: 0 18px 34px -14px rgba(0, 24, 72, 0.56);
-  transform: translateY(-1px);
-}
-
-.gmh-enter-btn:hover .gmh-enter-btn__icon {
-  transform: translateX(3px);
-}
-
-.gmh-enter-btn:focus-visible {
-  outline: 2px solid var(--gmh-gold);
-  outline-offset: 3px;
-}
-
-/* Executive Contact & GSTIN Card */
-.gmh-contact-block {
-  width: 100%;
-  animation: revealUp 0.55s 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.gmh-contact-card {
-  border: 1px solid var(--gmh-silver-line);
-  border-radius: 5px;
-  background: var(--gmh-white);
-  box-shadow: 0 18px 40px -24px rgba(0, 24, 72, 0.16);
-  overflow: hidden;
-  text-align: left;
-}
-
-.gmh-contact-top-bar {
-  height: 3px;
-  width: 100%;
-  background: linear-gradient(
-    90deg,
-    var(--gmh-navy) 0%,
-    var(--gmh-gold) 50%,
-    var(--gmh-silver) 100%
-  );
-}
-
-.gmh-contact-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.85fr);
-  border-bottom: 1px solid var(--gmh-silver-line);
-}
-
-.gmh-contact-link {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  padding: clamp(12px, 1.8vh, 16px) clamp(12px, 1.4vw, 16px);
-  text-decoration: none;
-  color: inherit;
-  border-right: 1px solid var(--gmh-silver-line);
-  min-width: 0;
-  transition: background-color 0.2s ease;
-}
-
-.gmh-contact-link:last-child {
-  border-right: none;
-}
-
-.gmh-contact-link:hover {
-  background: var(--gmh-light-grey);
-}
-
-.gmh-contact-icon {
-  width: 34px;
-  height: 34px;
-  border-radius: 4px;
-  background: var(--gmh-light-grey);
-  border: 1px solid var(--gmh-silver-line);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--gmh-navy);
-  flex-shrink: 0;
-  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
-}
-
-.gmh-contact-link:hover .gmh-contact-icon {
-  background: var(--gmh-navy);
-  border-color: var(--gmh-navy);
-  color: var(--gmh-gold-bright);
-}
-
-.gmh-contact-meta {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.gmh-contact-label {
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--gmh-silver);
-}
-
-.gmh-contact-value {
-  font-family: var(--font-display);
-  font-size: clamp(0.8rem, 1.02vw, 0.94rem);
-  font-weight: 600;
-  color: var(--gmh-navy);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.gmh-contact-value--mono {
-  font-family: var(--font-mono);
-  font-size: clamp(0.82rem, 1vw, 0.9rem);
-  letter-spacing: 0.04em;
-}
-
-.gmh-gstin-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: clamp(10px, 1.5vh, 13px) 16px;
-  background: var(--gmh-light-grey);
-}
-
-.gmh-gstin-info {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-  flex-wrap: wrap;
-}
-
-.gmh-gstin-badge {
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--gmh-white);
-  background: var(--gmh-navy);
-  padding: 3px 8px;
-  border-radius: 2px;
-}
-
-.gmh-gstin-value {
-  font-family: var(--font-mono);
-  font-size: clamp(0.82rem, 1.05vw, 0.9rem);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--gmh-navy);
-}
-
-.gmh-copy-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  border: 1px solid var(--gmh-silver-line);
-  border-radius: 3px;
-  background: var(--gmh-white);
-  color: var(--gmh-charcoal);
-  padding: 5px 10px;
-  font-family: var(--font-mono);
-  font-size: 0.64rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
-}
-
-.gmh-copy-btn:hover {
-  border-color: var(--gmh-navy);
-  color: var(--gmh-navy);
-}
-
-.gmh-copy-btn.is-copied {
-  border-color: var(--gmh-gold);
-  background: var(--gmh-navy);
-  color: var(--gmh-gold-bright);
-}
-
-/* ==========================================================================
-   RIGHT ZONE — Light Grey Architectural Bay + Primary Navy Countdown Monolith
-   ========================================================================== */
-.gmh-countdown-stage {
-  position: relative;
-  background: var(--gmh-light-grey);
-  border-left: 1px solid var(--gmh-silver-line);
-  padding: clamp(18px, 3vh, 44px) clamp(24px, 3.8vw, 52px);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 0;
-  overflow: hidden;
-}
-
-.gmh-blueprint-svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.gmh-monolith-wrap {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  max-width: 468px;
-  display: flex;
-  flex-direction: column;
-  gap: clamp(12px, 2vh, 18px);
-  animation: revealUp 0.65s 0.14s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-/* Precision Outer Registration Frame with Gold Corner Brackets */
-.gmh-monolith-frame {
-  position: relative;
-  padding: 7px;
-}
-
-.gmh-corner {
-  position: absolute;
-  width: 13px;
-  height: 13px;
-  pointer-events: none;
-  z-index: 2;
-}
-
-.gmh-corner--tl {
-  top: 0;
-  left: 0;
-  border-top: 2px solid var(--gmh-gold);
-  border-left: 2px solid var(--gmh-gold);
-}
-
-.gmh-corner--tr {
-  top: 0;
-  right: 0;
-  border-top: 2px solid var(--gmh-silver);
-  border-right: 2px solid var(--gmh-silver);
-}
-
-.gmh-corner--bl {
-  bottom: 0;
-  left: 0;
-  border-bottom: 2px solid var(--gmh-silver);
-  border-left: 2px solid var(--gmh-silver);
-}
-
-.gmh-corner--br {
-  bottom: 0;
-  right: 0;
-  border-bottom: 2px solid var(--gmh-gold);
-  border-right: 2px solid var(--gmh-gold);
-}
-
-/* Primary Navy Architectural Monolith */
-.gmh-monolith {
-  position: relative;
-  background: linear-gradient(155deg, var(--gmh-navy) 0%, var(--gmh-navy-deep) 100%);
-  border: 1px solid rgba(167, 169, 172, 0.36);
-  border-radius: 4px;
-  box-shadow:
-    0 28px 60px -22px rgba(0, 24, 72, 0.4),
-    0 8px 20px -10px rgba(0, 24, 72, 0.22);
-  overflow: hidden;
-  color: var(--gmh-white);
-}
-
-/* Brushed Gold Precision Top Edge with subtle slow metallic glint */
-.gmh-monolith-edge {
-  height: 4px;
-  width: 100%;
-  background: linear-gradient(
-    90deg,
-    var(--gmh-silver) 0%,
-    var(--gmh-gold) 25%,
-    var(--gmh-gold-bright) 50%,
-    var(--gmh-gold) 75%,
-    var(--gmh-silver) 100%
-  );
-  background-size: 200% 100%;
-  animation: metalSheen 7s ease-in-out infinite;
-}
-
-/* Diagonal brushed reflection echoing the GMH emblem slash */
-.gmh-monolith::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    132deg,
-    transparent 43%,
-    rgba(255, 255, 255, 0.03) 48.5%,
-    rgba(212, 160, 23, 0.055) 50%,
-    transparent 55%
-  );
-}
-
-.gmh-monolith-head {
-  position: relative;
-  z-index: 1;
-  padding: clamp(14px, 2.2vh, 20px) clamp(18px, 2.2vw, 24px) clamp(12px, 1.8vh, 16px);
-  border-bottom: 1px solid rgba(167, 169, 172, 0.22);
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.gmh-monolith-kicker {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 0.64rem;
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--gmh-silver);
-  margin-bottom: 4px;
-}
-
-.gmh-monolith-date {
-  font-family: var(--font-display);
-  font-size: clamp(1.15rem, min(1.85vw, 2.4vh), 1.5rem);
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  margin: 0;
-  color: var(--gmh-white);
-}
-
-.gmh-monolith-date span {
-  color: var(--gmh-gold-bright);
-}
-
-.gmh-live-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 4px 9px;
-  border: 1px solid rgba(212, 160, 23, 0.42);
-  border-radius: 2px;
-  background: rgba(212, 160, 23, 0.1);
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  color: var(--gmh-gold-bright);
-  flex-shrink: 0;
-}
-
-.gmh-live-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--gmh-gold-bright);
-  animation: liveBlink 1s steps(2, start) infinite;
-}
-
-/* 2x2 Precision Chronograph Grid */
-.gmh-chrono-grid {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.gmh-chrono-cell {
-  position: relative;
-  padding: clamp(16px, 2.6vh, 28px) clamp(18px, 2.2vw, 26px);
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: clamp(6px, 1.2vh, 10px);
-  border-right: 1px solid rgba(167, 169, 172, 0.2);
-  border-bottom: 1px solid rgba(167, 169, 172, 0.2);
-  transition: background-color 0.25s ease;
-}
-
-.gmh-chrono-cell:nth-child(2n) {
-  border-right: none;
-}
-
-.gmh-chrono-cell:nth-child(n + 3) {
-  border-bottom: none;
-}
-
-.gmh-chrono-cell:hover {
-  background: rgba(255, 255, 255, 0.035);
-}
-
-.gmh-chrono-top {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.gmh-chrono-unit {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--gmh-silver);
-}
-
-.gmh-chrono-index {
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  color: rgba(167, 169, 172, 0.45);
-}
-
-.gmh-chrono-value {
-  font-family: var(--font-mono);
-  font-size: clamp(2.25rem, min(4vw, 6vh), 3.65rem);
-  font-weight: 700;
-  line-height: 0.96;
-  letter-spacing: -0.04em;
-  font-variant-numeric: tabular-nums;
-  color: var(--gmh-white);
-}
-
-.gmh-chrono-cell--seconds .gmh-chrono-value {
-  color: var(--gmh-gold-bright);
-}
-
-/* Live 60-Second Chronograph Sweep Bar */
-.gmh-seconds-track {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 3px;
-  background: rgba(167, 169, 172, 0.16);
-}
-
-.gmh-seconds-fill {
-  height: 100%;
-  background: var(--gmh-gold);
-  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Launched State */
-.gmh-launched-state {
-  position: relative;
-  z-index: 1;
-  padding: 40px 24px;
-  text-align: center;
-}
-
-.gmh-launched-state h3 {
-  font-family: var(--font-display);
-  font-size: 1.7rem;
-  color: var(--gmh-gold-bright);
-  margin: 0 0 8px;
-}
-
-.gmh-launched-state p {
-  font-size: 0.9rem;
-  color: var(--gmh-silver);
-  margin: 0;
-}
-
-/* Monolith Progress Footer */
-.gmh-monolith-foot {
-  position: relative;
-  z-index: 1;
-  padding: clamp(12px, 1.8vh, 16px) clamp(18px, 2.2vw, 24px) clamp(14px, 2vh, 18px);
-  background: rgba(0, 10, 32, 0.48);
-  border-top: 1px solid rgba(167, 169, 172, 0.22);
-}
-
-.gmh-progress-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--gmh-silver);
-  margin-bottom: 8px;
-}
-
-.gmh-progress-pct {
-  color: var(--gmh-gold-bright);
-  font-weight: 700;
-}
-
-.gmh-progress-track {
-  width: 100%;
-  height: 4px;
-  background: rgba(167, 169, 172, 0.22);
-  border-radius: 2px;
-  overflow: hidden;
-}
-
-.gmh-progress-bar {
-  height: 100%;
-  background: linear-gradient(
-    90deg,
-    var(--gmh-silver) 0%,
-    var(--gmh-gold) 45%,
-    var(--gmh-gold-bright) 100%
-  );
-  border-radius: 2px;
-  transition: width 0.6s ease;
-}
-
-/* Technical Spec Row beneath Monolith on #F5F7FA */
-.gmh-spec-row {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  padding: clamp(10px, 1.5vh, 14px) 8px 0;
-  border-top: 1px solid var(--gmh-silver-line);
-}
-
-.gmh-spec-item {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.gmh-spec-key {
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--gmh-silver);
-}
-
-.gmh-spec-val {
-  font-family: var(--font-display);
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--gmh-navy);
-}
-
-/* ==========================================================================
-   FOOTER
-   ========================================================================== */
-.gmh-footer {
-  height: clamp(40px, 5.2vh, 48px);
-  padding: 0 clamp(20px, 4vw, 56px);
-  background: var(--gmh-white);
-  border-top: 1px solid var(--gmh-silver-line);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  font-size: 0.75rem;
-  color: var(--gmh-charcoal-soft);
-  flex-shrink: 0;
-}
-
-.gmh-footer-left {
-  color: var(--gmh-charcoal);
-}
-
-.gmh-footer-right {
-  font-family: var(--font-mono);
-  font-size: 0.67rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--gmh-silver);
-}
-
-.gmh-footer-right strong {
-  color: var(--gmh-navy);
-}
-
-/* ==========================================================================
-   KEYFRAMES
-   ========================================================================== */
-@keyframes goldPulse {
-  0% {
-    box-shadow: 0 0 0 0 rgba(212, 160, 23, 0.55);
-  }
-  70% {
-    box-shadow: 0 0 0 7px rgba(212, 160, 23, 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(212, 160, 23, 0);
-  }
-}
-
-@keyframes liveBlink {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.25;
-  }
-}
-
-@keyframes metalSheen {
-  0%,
-  100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-}
-
-@keyframes revealUp {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* ==========================================================================
-   RESPONSIVE (Allow natural scrolling on tablets, mobile, and ultra-short heights)
-   ========================================================================== */
-@media (max-width: 1024px), (max-height: 600px) {
-  .gmh-shell {
-    height: auto;
-    max-height: none;
-    min-height: 100svh;
-    overflow: visible;
+@layer components {
+  .gmh-cs-shell {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--brand-white);
+    color: var(--color-text-primary);
     overflow-x: clip;
   }
 
-  .gmh-footer {
-    height: auto;
-    min-height: 48px;
-    padding: 12px clamp(20px, 4vw, 56px);
-    flex-wrap: wrap;
-  }
-}
-
-@media (max-width: 1024px) {
-  .gmh-stage {
-    grid-template-columns: 1fr;
+  .gmh-cs-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
   }
 
-  .gmh-editorial {
-    padding: 40px 24px 36px;
-  }
-
-  .gmh-brand-showcase {
-    max-width: 560px;
-  }
-
-  .gmh-countdown-stage {
-    border-left: none;
-    border-top: 1px solid var(--gmh-silver-line);
-    padding: 36px 24px;
-  }
-
-  .gmh-monolith-wrap {
-    max-width: 560px;
-  }
-}
-
-@media (max-width: 640px) {
-  .gmh-masthead {
-    height: auto;
-    padding: 12px 18px;
-  }
-
-  .gmh-masthead-sep,
-  .gmh-masthead-sub,
-  .gmh-status-tag,
-  .gmh-masthead-divider {
-    display: none;
-  }
-
-  .gmh-logo-img {
-    height: 104px;
-  }
-
-  .gmh-enter-btn {
+  /* ------------------------------------------------------------------------
+     1. TOP GOLD RAIL & EXECUTIVE NAVY UTILITY BAR (Mirrors SiteHeader .gmh-topbar)
+     ------------------------------------------------------------------------ */
+  .gmh-cs-top-rail {
+    height: 4px;
     width: 100%;
+    background: var(--gradient-gold-bar);
+    flex-shrink: 0;
+  }
+
+  .gmh-cs-utility {
+    background-color: var(--color-bg-navy);
+    color: var(--color-text-inverse-secondary);
+    border-bottom: 2px solid var(--brand-gold);
+    font-size: var(--text-xs);
+    flex-shrink: 0;
+  }
+
+  .gmh-cs-utility__inner {
+    max-width: var(--container-wide);
+    margin-inline: auto;
+    min-height: 2.25rem;
+    padding: 0.4rem var(--container-pad-x);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1.25rem;
+  }
+
+  .gmh-cs-utility__group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem 0.9rem;
+  }
+
+  .gmh-cs-utility__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--color-text-inverse-secondary);
+    text-decoration: none;
+    transition: color var(--duration-fast) var(--ease-standard);
+  }
+
+  .gmh-cs-utility__link svg {
+    color: var(--brand-gold-bright);
+    flex-shrink: 0;
+  }
+
+  .gmh-cs-utility__link:hover {
+    color: var(--brand-gold-bright);
+  }
+
+  .gmh-cs-utility__sep {
+    width: 1px;
+    height: 0.8rem;
+    background-color: var(--color-border-inverse);
+  }
+
+  .gmh-cs-utility__gst {
+    color: var(--color-text-inverse-secondary);
+  }
+
+  .gmh-cs-utility__gst strong {
+    color: var(--brand-gold-bright);
+    font-weight: var(--weight-semibold);
+    letter-spacing: 0.05em;
+  }
+
+  .gmh-cs-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: var(--weight-semibold);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--brand-gold-bright);
+  }
+
+  .gmh-cs-status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 1px;
+    background-color: var(--brand-gold);
+    box-shadow: 0 0 0 0 rgba(212, 160, 23, 0.55);
+    animation: gmhCsGoldPulse 2.4s ease-out infinite;
+  }
+
+  /* ------------------------------------------------------------------------
+     2. CLEAN WHITE BRAND HEADER (Mirrors Main Corporate Sticky Header)
+     ------------------------------------------------------------------------ */
+  .gmh-cs-header {
+    background-color: var(--color-bg-surface);
+    border-bottom: 1px solid var(--color-border-default);
+    box-shadow: var(--shadow-xs);
+    flex-shrink: 0;
+  }
+
+  .gmh-cs-header__inner {
+    max-width: var(--container-wide);
+    margin-inline: auto;
+    min-height: 4.5rem;
+    padding: 0.65rem var(--container-pad-x);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.25rem;
+  }
+
+  .gmh-cs-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85rem;
     min-width: 0;
   }
 
-  .gmh-contact-grid {
-    grid-template-columns: 1fr;
+  .gmh-cs-brand__logo {
+    width: auto;
+    height: 2.5rem;
+    object-fit: contain;
+    flex-shrink: 0;
   }
 
-  .gmh-contact-link {
+  .gmh-cs-brand__text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .gmh-cs-brand__name {
+    font-family: var(--font-display);
+    font-size: clamp(0.95rem, 1.3vw, 1.15rem);
+    font-weight: var(--weight-bold);
+    letter-spacing: 0.08em;
+    line-height: 1.05;
+  }
+
+  .gmh-cs-word-navy {
+    color: var(--brand-navy);
+  }
+
+  .gmh-cs-word-gold {
+    background: var(--gradient-gold-vertical);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .gmh-cs-word-silver {
+    background: var(--gradient-silver-vertical);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .gmh-cs-brand__tagline {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: var(--weight-semibold);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  .gmh-cs-header__right {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+  }
+
+  .gmh-cs-launch-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.75rem;
+    background-color: var(--brand-gold-soft);
+    border: 1px solid var(--color-border-gold-subtle);
+    border-radius: var(--radius-xs);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-text-accent);
+  }
+
+  .gmh-cs-launch-badge strong {
+    color: var(--brand-navy);
+    font-weight: var(--weight-bold);
+  }
+
+  /* ------------------------------------------------------------------------
+     3. MAIN EXECUTIVE SPLIT STAGE (50 / 50 Architectural Layout)
+     ------------------------------------------------------------------------ */
+  .gmh-cs-stage {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    min-height: 0;
+  }
+
+  /* ------------------------------------------------------------------------
+     LEFT EDITORIAL CANVAS — Clean White + Subtle Warm Gold Ambient Highlight
+     ------------------------------------------------------------------------ */
+  .gmh-cs-editorial {
+    background:
+      radial-gradient(
+        ellipse 68% 58% at 14% 12%,
+        rgba(251, 245, 230, 0.75) 0%,
+        transparent 68%
+      ),
+      var(--brand-white);
+    padding: clamp(2rem, 4.5vh, 3.75rem) clamp(1.5rem, 4.5vw, 4.25rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .gmh-cs-editorial__inner {
+    width: 100%;
+    max-width: 34rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: clamp(0.95rem, 1.8vh, 1.35rem);
+    animation: gmhCsRevealUp 0.55s var(--ease-out) both;
+  }
+
+  /* Signature Gold Diamond Eyebrow (Matches HomePage .gmh-hero__eyebrow) */
+  .gmh-cs-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.35rem 0.85rem;
+    background-color: var(--brand-gold-soft);
+    border: 1px solid var(--color-border-gold-strong);
+    border-radius: var(--radius-xs);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: uppercase;
+    color: var(--color-text-accent);
+  }
+
+  .gmh-cs-eyebrow__diamond {
+    width: 7px;
+    height: 7px;
+    background-color: var(--brand-gold);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+
+  .gmh-cs-hero-lockup {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.35rem 0;
+  }
+
+  .gmh-cs-emblem {
+    height: clamp(68px, 10.5vh, 96px);
+    width: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 18px rgba(0, 24, 72, 0.14));
+    user-select: none;
+  }
+
+  .gmh-cs-headline {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, min(3.4vw, 4.6vh), 3.1rem);
+    font-weight: var(--weight-bold);
+    line-height: 1.08;
+    letter-spacing: var(--tracking-tighter);
+    color: var(--brand-navy);
+    margin: 0;
+  }
+
+  .gmh-cs-headline__dot {
+    color: var(--brand-gold);
+  }
+
+  .gmh-cs-lead {
+    font-size: clamp(0.95rem, 1.45vh, 1.05rem);
+    line-height: 1.65;
+    color: var(--color-text-secondary);
+    margin: 0;
+  }
+
+  .gmh-cs-lead strong {
+    color: var(--brand-navy);
+    font-weight: var(--weight-semibold);
+  }
+
+  /* Direct Commercial CTAs — Exact GMH Theme Button System */
+  .gmh-cs-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    padding-top: 0.25rem;
+    width: 100%;
+  }
+
+  .gmh-cs-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: 46px;
+    padding: 0.7rem 1.45rem;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-display);
+    font-size: 0.925rem;
+    font-weight: var(--weight-bold);
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color var(--duration-fast) var(--ease-standard),
+      border-color var(--duration-fast) var(--ease-standard),
+      color var(--duration-fast) var(--ease-standard),
+      box-shadow var(--duration-fast) var(--ease-standard),
+      transform var(--duration-fast) var(--ease-out);
+  }
+
+  .gmh-cs-btn--sm {
+    min-height: 36px;
+    padding: 0.45rem 1rem;
+    font-size: 0.8125rem;
+  }
+
+  .gmh-cs-btn--gold {
+    background-color: var(--btn-primary-bg);
+    border: 1.5px solid var(--btn-primary-border);
+    color: var(--btn-primary-text);
+    box-shadow: var(--shadow-gold);
+  }
+
+  .gmh-cs-btn--gold:hover {
+    background-color: var(--btn-primary-bg-hover);
+    border-color: var(--btn-primary-border-hover);
+    color: var(--brand-navy-deep);
+    transform: translateY(-1px);
+  }
+
+  .gmh-cs-btn--navy {
+    background-color: var(--btn-secondary-bg);
+    border: 1.5px solid var(--btn-secondary-border);
+    color: var(--btn-secondary-text);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .gmh-cs-btn--navy:hover {
+    background-color: var(--btn-secondary-bg-hover);
+    border-color: var(--brand-gold);
+    color: var(--brand-white);
+    transform: translateY(-1px);
+  }
+
+  .gmh-cs-btn:focus-visible {
+    outline: var(--focus-ring-width) solid var(--focus-ring-color);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  /* Core Supply Scope Chips (Metallic Silver + Light Grey) */
+  .gmh-cs-scope {
+    width: 100%;
+    padding-top: clamp(0.85rem, 1.6vh, 1.25rem);
+    border-top: 1px solid var(--color-border-default);
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .gmh-cs-scope__label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: var(--weight-bold);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-text-accent);
+  }
+
+  .gmh-cs-scope__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .gmh-cs-scope__chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.28rem 0.65rem;
+    background-color: var(--brand-light-grey);
+    border: 1px solid var(--color-border-default);
+    border-left: 2.5px solid var(--brand-gold);
+    border-radius: var(--radius-xs);
+    font-size: 0.75rem;
+    font-weight: var(--weight-semibold);
+    color: var(--brand-navy);
+  }
+
+  /* ------------------------------------------------------------------------
+     RIGHT ARCHITECTURAL BAY — Warm Champagne Gold + Navy Monolith + Credentials
+     ------------------------------------------------------------------------ */
+  .gmh-cs-countdown-bay {
+    position: relative;
+    background: var(--gradient-gold-soft-band);
+    border-left: 1px solid var(--color-border-gold-subtle);
+    padding: clamp(1.75rem, 3.8vh, 3.25rem) clamp(1.5rem, 3.8vw, 3.5rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .gmh-cs-blueprint {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .gmh-cs-bay-stack {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 30.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1rem, 2vh, 1.35rem);
+    animation: gmhCsRevealUp 0.65s 0.1s var(--ease-out) both;
+  }
+
+  /* Precision Registration Corner Brackets */
+  .gmh-cs-monolith-frame {
+    position: relative;
+    padding: 7px;
+  }
+
+  .gmh-cs-corner {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .gmh-cs-corner--tl {
+    top: 0;
+    left: 0;
+    border-top: 2.5px solid var(--brand-gold);
+    border-left: 2.5px solid var(--brand-gold);
+  }
+
+  .gmh-cs-corner--tr {
+    top: 0;
+    right: 0;
+    border-top: 2.5px solid var(--brand-gold);
+    border-right: 2.5px solid var(--brand-gold);
+  }
+
+  .gmh-cs-corner--bl {
+    bottom: 0;
+    left: 0;
+    border-bottom: 2.5px solid var(--brand-gold);
+    border-left: 2.5px solid var(--brand-gold);
+  }
+
+  .gmh-cs-corner--br {
+    bottom: 0;
+    right: 0;
+    border-bottom: 2.5px solid var(--brand-gold);
+    border-right: 2.5px solid var(--brand-gold);
+  }
+
+  /* Primary Navy Chronograph Monolith */
+  .gmh-cs-monolith {
+    position: relative;
+    background: var(--gradient-navy-hero);
+    border: 1px solid var(--color-border-inverse-gold);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    color: var(--brand-white);
+  }
+
+  .gmh-cs-monolith__edge {
+    height: 4px;
+    width: 100%;
+    background: var(--gradient-gold-bar);
+    background-size: 200% 100%;
+    animation: gmhCsSheen 7s ease-in-out infinite;
+  }
+
+  .gmh-cs-monolith::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      132deg,
+      transparent 42%,
+      rgba(255, 255, 255, 0.03) 48%,
+      rgba(212, 160, 23, 0.09) 50%,
+      transparent 56%
+    );
+  }
+
+  .gmh-cs-monolith__head {
+    position: relative;
+    z-index: 1;
+    padding: 1rem 1.35rem 0.9rem;
+    border-bottom: 1px solid rgba(229, 183, 59, 0.28);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .gmh-cs-monolith__kicker {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    font-weight: var(--weight-semibold);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-text-inverse-muted);
+    margin-bottom: 3px;
+  }
+
+  .gmh-cs-monolith__date {
+    font-family: var(--font-display);
+    font-size: clamp(1.1rem, 1.75vw, 1.4rem);
+    font-weight: var(--weight-bold);
+    letter-spacing: 0.02em;
+    margin: 0;
+    color: var(--brand-white);
+  }
+
+  .gmh-cs-monolith__date span {
+    color: var(--brand-gold-bright);
+  }
+
+  .gmh-cs-live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 9px;
+    border: 1px solid var(--color-border-inverse-gold);
+    border-radius: var(--radius-xs);
+    background-color: rgba(212, 160, 23, 0.16);
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    font-weight: var(--weight-bold);
+    letter-spacing: 0.16em;
+    color: var(--brand-gold-bright);
+    flex-shrink: 0;
+  }
+
+  .gmh-cs-live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--brand-gold-bright);
+    animation: gmhCsBlink 1s steps(2, start) infinite;
+  }
+
+  /* 2×2 Chronograph Cells */
+  .gmh-cs-chrono-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gmh-cs-chrono-cell {
+    position: relative;
+    padding: clamp(0.95rem, 2.2vh, 1.5rem) clamp(1.1rem, 2vw, 1.45rem);
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    border-right: 1px solid var(--color-border-inverse);
+    border-bottom: 1px solid var(--color-border-inverse);
+    transition: background-color var(--duration-normal) var(--ease-standard);
+  }
+
+  .gmh-cs-chrono-cell:nth-child(2n) {
     border-right: none;
-    border-bottom: 1px solid var(--gmh-silver-line);
   }
 
-  .gmh-contact-link:last-child {
+  .gmh-cs-chrono-cell:nth-child(n + 3) {
     border-bottom: none;
   }
 
-  .gmh-gstin-row {
-    flex-wrap: wrap;
+  .gmh-cs-chrono-cell:hover {
+    background-color: rgba(212, 160, 23, 0.07);
   }
 
-  .gmh-spec-row {
-    grid-template-columns: 1fr;
-    gap: 10px;
+  .gmh-cs-chrono-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
   }
 
-  .gmh-footer {
-    justify-content: center;
+  .gmh-cs-chrono-unit {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: var(--weight-semibold);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-text-inverse-muted);
+  }
+
+  .gmh-cs-chrono-idx {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    color: rgba(229, 183, 59, 0.58);
+  }
+
+  .gmh-cs-chrono-val {
+    font-family: var(--font-mono);
+    font-size: clamp(2rem, min(3.6vw, 5.2vh), 3.15rem);
+    font-weight: var(--weight-bold);
+    line-height: 0.96;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+    color: var(--brand-white);
+  }
+
+  .gmh-cs-chrono-cell--sec .gmh-cs-chrono-val {
+    color: var(--brand-gold-bright);
+  }
+
+  .gmh-cs-sec-track {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background-color: rgba(167, 169, 172, 0.18);
+  }
+
+  .gmh-cs-sec-fill {
+    height: 100%;
+    background-color: var(--brand-gold);
+    transition: width 0.35s var(--ease-out);
+  }
+
+  .gmh-cs-launched {
+    position: relative;
+    z-index: 1;
+    padding: 2.25rem 1.5rem;
     text-align: center;
+  }
+
+  .gmh-cs-launched h3 {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    color: var(--brand-gold-bright);
+    margin: 0 0 0.45rem;
+  }
+
+  .gmh-cs-launched p {
+    font-size: var(--text-sm);
+    color: var(--color-text-inverse-secondary);
+    margin: 0;
+  }
+
+  .gmh-cs-monolith__foot {
+    position: relative;
+    z-index: 1;
+    padding: 0.8rem 1.35rem 1rem;
+    background-color: rgba(0, 10, 32, 0.58);
+    border-top: 1px solid rgba(229, 183, 59, 0.26);
+  }
+
+  .gmh-cs-progress-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-text-inverse-muted);
+    margin-bottom: 0.45rem;
+  }
+
+  .gmh-cs-progress-pct {
+    color: var(--brand-gold-bright);
+    font-weight: var(--weight-bold);
+  }
+
+  .gmh-cs-progress-track {
+    width: 100%;
+    height: 4px;
+    background-color: rgba(167, 169, 172, 0.24);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .gmh-cs-progress-bar {
+    height: 100%;
+    background: var(--gradient-gold-bar);
+    border-radius: 2px;
+    transition: width 0.6s ease;
+  }
+
+  /* Verified Trade Credentials Card (Clean White + Gold Top Bar + Silver Hairlines) */
+  .gmh-cs-card {
+    background-color: var(--brand-white);
+    border: 1px solid var(--color-border-gold-subtle);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+  }
+
+  .gmh-cs-card__bar {
+    height: 3.5px;
+    width: 100%;
+    background: var(--gradient-gold-bar);
+  }
+
+  .gmh-cs-card__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    border-bottom: 1px solid var(--color-border-subtle);
+  }
+
+  .gmh-cs-card__link {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.85rem 1rem;
+    text-decoration: none;
+    color: inherit;
+    border-right: 1px solid var(--color-border-subtle);
+    min-width: 0;
+    transition: background-color var(--duration-fast) var(--ease-standard);
+  }
+
+  .gmh-cs-card__link:last-child {
+    border-right: none;
+  }
+
+  .gmh-cs-card__link:hover {
+    background-color: var(--brand-gold-soft);
+  }
+
+  .gmh-cs-card__icon {
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-sm);
+    background-color: var(--brand-gold-soft);
+    border: 1px solid var(--color-border-gold-subtle);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--brand-navy);
+    flex-shrink: 0;
+    transition:
+      background-color var(--duration-fast) var(--ease-standard),
+      border-color var(--duration-fast) var(--ease-standard),
+      color var(--duration-fast) var(--ease-standard);
+  }
+
+  .gmh-cs-card__link:hover .gmh-cs-card__icon {
+    background-color: var(--brand-navy);
+    border-color: var(--brand-gold);
+    color: var(--brand-gold-bright);
+  }
+
+  .gmh-cs-card__meta {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .gmh-cs-card__label {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    font-weight: var(--weight-bold);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-text-accent);
+  }
+
+  .gmh-cs-card__value {
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+    font-weight: var(--weight-semibold);
+    color: var(--brand-navy);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .gmh-cs-card__location {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1rem;
+    background-color: var(--brand-light-grey);
+    border-bottom: 1px solid var(--color-border-subtle);
+    font-size: 0.75rem;
+    font-weight: var(--weight-medium);
+    color: var(--color-text-secondary);
+  }
+
+  .gmh-cs-card__location svg {
+    color: var(--brand-gold-hover);
+    flex-shrink: 0;
+  }
+
+  .gmh-cs-gstin {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.7rem 1rem;
+    background-color: var(--brand-gold-soft);
+  }
+
+  .gmh-cs-gstin__info {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .gmh-cs-gstin__badge {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    font-weight: var(--weight-bold);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--brand-navy);
+    background-color: var(--brand-gold);
+    padding: 3px 8px;
+    border-radius: var(--radius-xs);
+  }
+
+  .gmh-cs-gstin__value {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: var(--weight-bold);
+    letter-spacing: 0.07em;
+    color: var(--brand-navy);
+  }
+
+  .gmh-cs-copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 5px 10px;
+    border: 1px solid var(--color-border-gold-strong);
+    border-radius: var(--radius-xs);
+    background-color: var(--brand-white);
+    color: var(--brand-navy);
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: var(--weight-semibold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition:
+      background-color var(--duration-fast) var(--ease-standard),
+      border-color var(--duration-fast) var(--ease-standard),
+      color var(--duration-fast) var(--ease-standard);
+  }
+
+  .gmh-cs-copy:hover {
+    background-color: var(--brand-navy);
+    border-color: var(--brand-navy);
+    color: var(--brand-white);
+  }
+
+  .gmh-cs-copy.is-copied {
+    background-color: var(--brand-navy);
+    border-color: var(--brand-gold);
+    color: var(--brand-gold-bright);
+  }
+
+  /* ------------------------------------------------------------------------
+     4. EXECUTIVE NAVY FOOTER (Mirrors Main SiteFooter)
+     ------------------------------------------------------------------------ */
+  .gmh-cs-footer {
+    background-color: var(--brand-navy-deep);
+    border-top: 2px solid var(--brand-gold);
+    color: var(--color-text-inverse-secondary);
+    flex-shrink: 0;
+  }
+
+  .gmh-cs-footer__inner {
+    max-width: var(--container-wide);
+    margin-inline: auto;
+    min-height: 3rem;
+    padding: 0.65rem var(--container-pad-x);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1.25rem;
+    font-size: var(--text-xs);
+  }
+
+  .gmh-cs-footer__right {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-text-inverse-muted);
+  }
+
+  .gmh-cs-footer__right strong {
+    color: var(--brand-gold-bright);
+  }
+
+  /* ------------------------------------------------------------------------
+     5. KEYFRAMES
+     ------------------------------------------------------------------------ */
+  @keyframes gmhCsGoldPulse {
+    0% {
+      box-shadow: 0 0 0 0 rgba(212, 160, 23, 0.55);
+    }
+    70% {
+      box-shadow: 0 0 0 7px rgba(212, 160, 23, 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(212, 160, 23, 0);
+    }
+  }
+
+  @keyframes gmhCsBlink {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.25;
+    }
+  }
+
+  @keyframes gmhCsSheen {
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  @keyframes gmhCsRevealUp {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     6. RESPONSIVE BREAKPOINTS (Tablet & Mobile)
+     ------------------------------------------------------------------------ */
+  @media (max-width: 1024px) {
+    .gmh-cs-stage {
+      grid-template-columns: 1fr;
+    }
+
+    .gmh-cs-editorial {
+      padding: 2.5rem 1.5rem 2.25rem;
+    }
+
+    .gmh-cs-editorial__inner {
+      max-width: 38rem;
+      align-items: center;
+      text-align: center;
+    }
+
+    .gmh-cs-actions {
+      justify-content: center;
+    }
+
+    .gmh-cs-scope {
+      align-items: center;
+    }
+
+    .gmh-cs-scope__list {
+      justify-content: center;
+    }
+
+    .gmh-cs-countdown-bay {
+      border-left: none;
+      border-top: 1px solid var(--color-border-gold-subtle);
+      padding: 2.25rem 1.5rem 2.75rem;
+    }
+
+    .gmh-cs-bay-stack {
+      max-width: 38rem;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .gmh-cs-utility__inner {
+      justify-content: center;
+    }
+
+    .gmh-cs-utility__gst,
+    .gmh-cs-utility__sep,
+    .gmh-cs-launch-badge {
+      display: none;
+    }
+
+    .gmh-cs-header__inner {
+      min-height: 4rem;
+    }
+
+    .gmh-cs-brand__logo {
+      height: 2.15rem;
+    }
+
+    .gmh-cs-brand__tagline {
+      display: none;
+    }
+
+    .gmh-cs-actions {
+      flex-direction: column;
+    }
+
+    .gmh-cs-actions .gmh-cs-btn {
+      width: 100%;
+    }
+
+    .gmh-cs-card__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .gmh-cs-card__link {
+      border-right: none;
+      border-bottom: 1px solid var(--color-border-subtle);
+    }
+
+    .gmh-cs-card__link:last-child {
+      border-bottom: none;
+    }
+
+    .gmh-cs-gstin {
+      flex-wrap: wrap;
+    }
+
+    .gmh-cs-footer__inner {
+      justify-content: center;
+      text-align: center;
+    }
   }
 }

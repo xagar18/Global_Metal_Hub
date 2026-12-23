@@ -250,14 +250,14 @@ export function SiteHeader() {
           <div className="gmh-header__right">
             <Link
               to={navConfig.primaryCta.href}
-              className="gmh-btn gmh-btn--accent gmh-btn--sm gmh-header__cta-desktop"
+              className="gmh-btn gmh-btn--primary gmh-btn--sm gmh-header__cta-desktop"
             >
               {navConfig.primaryCta.label}
             </Link>
 
             <Link
               to={navConfig.primaryCta.href}
-              className="gmh-btn gmh-btn--accent gmh-header__cta-mobile"
+              className="gmh-btn gmh-btn--primary gmh-header__cta-mobile"
             >
               {navConfig.primaryCta.label}
             </Link>

@@ -20,10 +20,15 @@ import {
 import type { ResolvedGradeProduct } from '../../types/catalog.ts'
 import { Breadcrumbs } from '../catalog/Breadcrumbs.tsx'
 import { EnquiryForm } from '../catalog/EnquiryForm.tsx'
+import { AluminiumDopMatrixTable } from '../technical/AluminiumDopMatrixTable.tsx'
+import { AluminiumGradeComparisonSection } from '../technical/AluminiumGradeComparisonSection.tsx'
+import { AluminiumPhysicalQualitativeSection } from '../technical/AluminiumPhysicalQualitativeSection.tsx'
+import { AluminiumTemperSection } from '../technical/AluminiumTemperSection.tsx'
 import { ApplicableStandardsSection } from '../technical/ApplicableStandardsSection.tsx'
 import { ApplicationsSection } from '../technical/ApplicationsSection.tsx'
 import { ChemicalCompositionTable } from '../technical/ChemicalCompositionTable.tsx'
 import { GradeEquivalentsTable } from '../technical/GradeEquivalentsTable.tsx'
+import { HindalcoSourceReferencesSection } from '../technical/HindalcoSourceReferencesSection.tsx'
 import { MechanicalPropertiesTable } from '../technical/MechanicalPropertiesTable.tsx'
 import { PhysicalPropertiesTable } from '../technical/PhysicalPropertiesTable.tsx'
 import { ProductSpecificationsTable } from '../technical/ProductSpecificationsTable.tsx'
@@ -31,6 +36,7 @@ import { RelatedGradesSection } from '../technical/RelatedGradesSection.tsx'
 import { TechnicalCharacteristicsSection } from '../technical/TechnicalCharacteristicsSection.tsx'
 import { TechnicalFaqSection } from '../technical/TechnicalFaqSection.tsx'
 import { TechnicalInformationNotice } from '../technical/TechnicalInformationNotice.tsx'
+import { TechnicalVerificationNotice } from '../technical/TechnicalVerificationNotice.tsx'
 
 export interface ProductFormPageTemplateProps {
   item: ResolvedGradeProduct
@@ -83,6 +89,8 @@ export function ProductFormPageTemplate({
   })
 
   const gradeTech = tech?.gradeTechnical ?? null
+  const alExt = tech?.aluminiumExtension ?? null
+  const isAluminiumHindalco = Boolean(alExt)
   const primaryFormStd = tech
     ? getPrimaryFormStandard(tech.formStandards)
     : undefined
@@ -96,6 +104,13 @@ export function ProductFormPageTemplate({
   const hasPhysical =
     gradeTech?.physicalProperties?.status === 'verified' &&
     gradeTech.physicalProperties.properties.length > 0
+  const showChemicalSection = hasChemical || Boolean(alExt?.chemicalNotice)
+  const showMechanicalSection =
+    hasMechanical ||
+    Boolean(alExt?.dopMechanicalMatrix) ||
+    Boolean(alExt?.mechanicalNotice)
+  const showPhysicalSection =
+    hasPhysical || Boolean(alExt?.physicalQualitative)
   const hasStandards = Boolean(tech && tech.formStandards.length > 0)
   const hasEquivalents = Boolean(gradeTech?.equivalents)
 
@@ -135,6 +150,11 @@ export function ProductFormPageTemplate({
                 className="gmh-page-hero__meta"
                 aria-label={`${pageTitle} standard designations`}
               >
+                {isAluminiumHindalco && (
+                  <span className="gmh-badge gmh-badge--navy">
+                    Hindalco Reference
+                  </span>
+                )}
                 {gradeTech?.unsNumber && (
                   <span className="gmh-badge gmh-badge--navy">
                     {gradeTech.unsNumber}
@@ -147,7 +167,10 @@ export function ProductFormPageTemplate({
                 )}
                 {gradeTech?.equivalents?.enNumber && (
                   <span className="gmh-badge gmh-badge--neutral">
-                    EN {gradeTech.equivalents.enNumber}
+                    {gradeTech.equivalents.enNumber.startsWith('EN ') ||
+                    gradeTech.equivalents.enNumber.startsWith('AA ')
+                      ? gradeTech.equivalents.enNumber
+                      : `EN ${gradeTech.equivalents.enNumber}`}
                   </span>
                 )}
                 <span className="gmh-badge gmh-badge--neutral">
@@ -158,14 +181,14 @@ export function ProductFormPageTemplate({
               <div className="gmh-page-hero__actions">
                 <a
                   href="#product-enquiry"
-                  className="gmh-btn gmh-btn--accent gmh-btn--lg"
+                  className="gmh-btn gmh-btn--primary gmh-btn--lg"
                 >
                   <span>Request a Quote</span>
                   <ArrowRight size={16} aria-hidden="true" />
                 </a>
                 <Link
                   to={buildGradeUrl(material.slug, grade.slug)}
-                  className="gmh-btn gmh-btn--secondary gmh-btn--lg"
+                  className="gmh-btn gmh-btn--inverse gmh-btn--lg"
                 >
                   <ArrowLeft size={16} aria-hidden="true" />
                   <span>Full {grade.name} Grade Overview</span>
@@ -230,20 +253,25 @@ export function ProductFormPageTemplate({
             <a href="#product-overview" className="gmh-jump-pill">
               Overview
             </a>
+            {alExt && alExt.applicableTempers.length > 0 && (
+              <a href="#aluminium-tempers" className="gmh-jump-pill">
+                Tempers ({alExt.applicableTempers.length})
+              </a>
+            )}
             <a href="#product-specifications" className="gmh-jump-pill">
               {productType.name} Specifications
             </a>
-            {hasChemical && (
+            {showChemicalSection && (
               <a href="#chemical-composition" className="gmh-jump-pill">
                 Chemical Composition
               </a>
             )}
-            {hasMechanical && (
+            {showMechanicalSection && (
               <a href="#mechanical-properties" className="gmh-jump-pill">
                 Mechanical Properties
               </a>
             )}
-            {hasPhysical && (
+            {showPhysicalSection && (
               <a href="#physical-properties" className="gmh-jump-pill">
                 Physical Properties
               </a>
@@ -256,9 +284,19 @@ export function ProductFormPageTemplate({
             <a href="#product-applications" className="gmh-jump-pill">
               Applications
             </a>
+            {alExt && alExt.comparisons.length > 0 && (
+              <a href="#grade-comparisons" className="gmh-jump-pill">
+                Grade Comparison
+              </a>
+            )}
             {tech && tech.faqs.length > 0 && (
               <a href="#technical-faqs" className="gmh-jump-pill">
                 FAQs
+              </a>
+            )}
+            {alExt && alExt.sources.length > 0 && (
+              <a href="#hindalco-sources" className="gmh-jump-pill">
+                Hindalco Sources
               </a>
             )}
             <a href="#product-enquiry" className="gmh-jump-pill">
@@ -314,8 +352,16 @@ export function ProductFormPageTemplate({
                   </div>
                 )}
                 <div className="gmh-mat-overview-row">
-                  <dt>Documentation</dt>
-                  <dd>EN 10204 3.1 MTC on Order</dd>
+                  <dt>
+                    {isAluminiumHindalco
+                      ? 'Technical Reference'
+                      : 'Documentation'}
+                  </dt>
+                  <dd>
+                    {isAluminiumHindalco
+                      ? 'Hindalco (Exclusive)'
+                      : 'EN 10204 3.1 MTC on Order'}
+                  </dd>
                 </div>
               </dl>
 
@@ -334,7 +380,7 @@ export function ProductFormPageTemplate({
                 </Link>
                 <Link
                   to={buildMaterialUrl(material.slug)}
-                  className="gmh-btn gmh-btn--ghost gmh-btn--sm gmh-btn--block"
+                  className="gmh-btn gmh-btn--outline gmh-btn--sm gmh-btn--block"
                 >
                   All {material.name} Grades
                 </Link>
@@ -343,6 +389,33 @@ export function ProductFormPageTemplate({
           </div>
         </div>
       </section>
+
+      {/* 3b. ALUMINIUM TEMPER DESIGNATIONS FOR THIS GRADE & FORM */}
+      {alExt && alExt.applicableTempers.length > 0 && (
+        <section
+          id="aluminium-tempers"
+          className="gmh-section gmh-section--bordered-bottom"
+          aria-labelledby="form-tempers-heading"
+        >
+          <div className="gmh-container gmh-container--wide gmh-stack gmh-stack--lg">
+            <div className="gmh-section-head" style={{ marginBottom: 0 }}>
+              <span className="gmh-eyebrow">Aluminium Tempers</span>
+              <h2 id="form-tempers-heading" className="gmh-section-head__title">
+                {pageTitle} — Applicable Temper Designations
+              </h2>
+              <p className="gmh-section-head__lead">
+                Hindalco-documented temper designations applicable specifically
+                to {pageTitle}.
+              </p>
+            </div>
+
+            <AluminiumTemperSection
+              subjectName={pageTitle}
+              tempers={alExt.applicableTempers}
+            />
+          </div>
+        </section>
+      )}
 
       {/* 4. PRODUCT-SPECIFIC TECHNICAL SPECIFICATIONS */}
       {tech && (
@@ -385,7 +458,7 @@ export function ProductFormPageTemplate({
       )}
 
       {/* 5. CHEMICAL COMPOSITION (REUSED FROM CENTRAL GRADE DATABASE) */}
-      {hasChemical && gradeTech?.chemicalComposition && (
+      {showChemicalSection && (
         <section
           id="chemical-composition"
           className="gmh-section gmh-section--grey gmh-section--bordered-top gmh-section--bordered-bottom"
@@ -398,22 +471,31 @@ export function ProductFormPageTemplate({
                 {pageTitle} — Chemical Composition ({grade.name})
               </h2>
               <p className="gmh-section-head__lead">
-                Verified elemental composition requirements (% by weight) for{' '}
-                {grade.name}
-                {gradeTech.unsNumber ? ` (${gradeTech.unsNumber})` : ''}.
+                {isAluminiumHindalco
+                  ? `Chemical composition verification status for ${grade.name} under Global Metal Hub’s exclusive Hindalco technical reference policy.`
+                  : `Verified elemental composition requirements (% by weight) for ${grade.name}${gradeTech?.unsNumber ? ` (${gradeTech.unsNumber})` : ''}.`}
               </p>
             </div>
 
-            <ChemicalCompositionTable
-              gradeName={grade.name}
-              composition={gradeTech.chemicalComposition}
-            />
+            {hasChemical && gradeTech?.chemicalComposition ? (
+              <ChemicalCompositionTable
+                gradeName={grade.name}
+                composition={gradeTech.chemicalComposition}
+              />
+            ) : (
+              alExt?.chemicalNotice && (
+                <TechnicalVerificationNotice
+                  notice={alExt.chemicalNotice}
+                  quoteHref={quoteHref}
+                />
+              )
+            )}
           </div>
         </section>
       )}
 
       {/* 6. MECHANICAL PROPERTIES (STRICTLY FORM-MATCHED) */}
-      {hasMechanical && tech && (
+      {showMechanicalSection && (
         <section
           id="mechanical-properties"
           className="gmh-section"
@@ -422,28 +504,44 @@ export function ProductFormPageTemplate({
           <div className="gmh-container gmh-container--wide gmh-stack gmh-stack--lg">
             <div className="gmh-section-head" style={{ marginBottom: 0 }}>
               <span className="gmh-eyebrow">
-                {productType.name} Strength &amp; Hardness
+                {productType.name} Strength &amp; Ductility
               </span>
               <h2 id="form-mech-heading" className="gmh-section-head__title">
                 {pageTitle} Mechanical Properties
               </h2>
               <p className="gmh-section-head__lead">
-                Mechanical requirements matched strictly to{' '}
-                {productType.name.toLowerCase()} specifications for {grade.name}{' '}
-                rather than copying generic plate or bar limits.
+                {isAluminiumHindalco
+                  ? `Mechanical data for ${pageTitle} matched strictly to official Hindalco documentation for this product form (flat-rolled DoP values are never copied onto extruded forms).`
+                  : `Mechanical requirements matched strictly to ${productType.name.toLowerCase()} specifications for ${grade.name} rather than copying generic plate or bar limits.`}
               </p>
             </div>
 
-            <MechanicalPropertiesTable
-              subjectName={pageTitle}
-              sets={tech.applicableMechanicalSets}
-            />
+            {hasMechanical && tech && (
+              <MechanicalPropertiesTable
+                subjectName={pageTitle}
+                sets={tech.applicableMechanicalSets}
+              />
+            )}
+
+            {alExt?.dopMechanicalMatrix && (
+              <AluminiumDopMatrixTable
+                subjectName={pageTitle}
+                matrix={alExt.dopMechanicalMatrix}
+              />
+            )}
+
+            {!hasMechanical && !alExt?.dopMechanicalMatrix && alExt?.mechanicalNotice && (
+              <TechnicalVerificationNotice
+                notice={alExt.mechanicalNotice}
+                quoteHref={quoteHref}
+              />
+            )}
           </div>
         </section>
       )}
 
       {/* 7. PHYSICAL & TECHNICAL PROPERTIES */}
-      {hasPhysical && gradeTech?.physicalProperties && (
+      {showPhysicalSection && (
         <section
           id="physical-properties"
           className="gmh-section gmh-section--grey gmh-section--bordered-top gmh-section--bordered-bottom"
@@ -456,16 +554,26 @@ export function ProductFormPageTemplate({
                 {grade.name} Physical &amp; Corrosion Properties
               </h2>
               <p className="gmh-section-head__lead">
-                Indicative engineering reference data for density, melting
-                range, thermal conductivity, electrical resistivity, elastic
-                modulus, thermal expansion, and environmental performance.
+                {isAluminiumHindalco
+                  ? `Hindalco-documented qualitative physical, corrosion, and thermal/electrical attributes for ${grade.name}, with transparent TDS verification status for numerical constants.`
+                  : 'Indicative engineering reference data for density, melting range, thermal conductivity, electrical resistivity, elastic modulus, thermal expansion, and environmental performance.'}
               </p>
             </div>
 
-            <PhysicalPropertiesTable
-              gradeName={grade.name}
-              physical={gradeTech.physicalProperties}
-            />
+            {hasPhysical && gradeTech?.physicalProperties ? (
+              <PhysicalPropertiesTable
+                gradeName={grade.name}
+                physical={gradeTech.physicalProperties}
+              />
+            ) : (
+              alExt?.physicalQualitative && (
+                <AluminiumPhysicalQualitativeSection
+                  gradeName={grade.name}
+                  profile={alExt.physicalQualitative}
+                  quoteHref={quoteHref}
+                />
+              )
+            )}
           </div>
         </section>
       )}
@@ -520,7 +628,7 @@ export function ProductFormPageTemplate({
       {gradeTech?.profile && (
         <section
           id="material-characteristics"
-          className="gmh-section gmh-section--grey gmh-section--bordered-top gmh-section--bordered-bottom"
+          className="gmh-section gmh-section--gold-soft"
           aria-labelledby="form-char-heading"
         >
           <div className="gmh-container gmh-container--wide gmh-stack gmh-stack--lg">
@@ -576,6 +684,15 @@ export function ProductFormPageTemplate({
         </div>
       </section>
 
+      {/* 10b. ALUMINIUM GRADE COMPARISON (HINDALCO REFERENCE) */}
+      {alExt && alExt.comparisons.length > 0 && (
+        <AluminiumGradeComparisonSection
+          comparisons={alExt.comparisons}
+          headingId="form-al-comparisons-heading"
+          title={`${grade.name} Grade Comparisons (Hindalco Reference)`}
+        />
+      )}
+
       {/* 11. RELATED PRODUCT FORMS & RELATED GRADES */}
       <RelatedGradesSection
         headingId="related-products-heading"
@@ -599,10 +716,19 @@ export function ProductFormPageTemplate({
         />
       )}
 
+      {/* 12b. OFFICIAL HINDALCO SOURCE REFERENCES (ALUMINIUM ONLY) */}
+      {alExt && alExt.sources.length > 0 && (
+        <HindalcoSourceReferencesSection
+          subjectName={pageTitle}
+          sources={alExt.sources}
+        />
+      )}
+
       {/* 13. TECHNICAL INFORMATION NOTICE */}
       <TechnicalInformationNotice
         subjectName={pageTitle}
         quoteHref={quoteHref}
+        isAluminiumHindalco={isAluminiumHindalco}
       />
 
       {/* 14. INLINE AUTO-PREFILLED PRODUCT ENQUIRY SECTION */}

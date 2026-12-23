@@ -1,12 +1,7 @@
-import { ArrowRight } from 'lucide-react'
+import { Check, Copy, Mail, MapPin, Phone } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router'
 import '../App.css'
 import { getSiteConfig } from '../lib/catalog/queries.ts'
-
-export interface ComingSoonPageProps {
-  onAccessMainWebsite?: () => void
-}
 
 interface CountdownState {
   days: number
@@ -16,6 +11,15 @@ interface CountdownState {
   progressPct: number
   isLaunched: boolean
 }
+
+const CORE_MATERIALS = [
+  'Stainless & Duplex Steel',
+  'Carbon & Alloy Steel',
+  'Aluminium',
+  'Copper & Brass',
+  'Nickel Alloys & Titanium',
+  'Pipes · Plates · Bars · Flanges',
+] as const
 
 function getTargetLaunchDate(): Date {
   const now = new Date()
@@ -78,7 +82,7 @@ function padTwo(value: number): string {
   return String(value).padStart(2, '0')
 }
 
-export function ComingSoonPage({ onAccessMainWebsite }: ComingSoonPageProps) {
+export function ComingSoonPage() {
   const site = getSiteConfig()
   const [{ launchDate, currentYear }] = useState(() => {
     const now = new Date()
@@ -118,352 +122,296 @@ export function ComingSoonPage({ onAccessMainWebsite }: ComingSoonPageProps) {
   }
 
   const secondsSweepPct = ((60 - countdown.seconds) / 60) * 100
+  const rfqMailto = `mailto:${site.contact.salesEmail}?subject=${encodeURIComponent(
+    'Trade Enquiry — Global Metal Hub',
+  )}`
 
   return (
-    <div className="gmh-shell">
-      <div className="gmh-top-rail" aria-hidden="true" />
+    <div className="gmh-cs-shell">
+      <div className="gmh-cs-top-rail" aria-hidden="true" />
 
-      <header className="gmh-masthead">
-        <div className="gmh-masthead-left">
-          <span className="gmh-masthead-mark" aria-hidden="true" />
-          <span className="gmh-masthead-code">GMH</span>
-          <span className="gmh-masthead-sep" aria-hidden="true">
-            /
-          </span>
-          <span className="gmh-masthead-sub">Global Trading Portal</span>
+      {/* Top Navy Utility Bar — Mirrors Main Global Metal Hub Header */}
+      <div className="gmh-cs-utility">
+        <div className="gmh-cs-utility__inner">
+          <div className="gmh-cs-utility__group">
+            <a href={rfqMailto} className="gmh-cs-utility__link">
+              <Mail size={13} aria-hidden="true" />
+              <span>{site.contact.salesEmail}</span>
+            </a>
+            <span className="gmh-cs-utility__sep" aria-hidden="true" />
+            <a href={site.contact.phoneHref} className="gmh-cs-utility__link">
+              <Phone size={13} aria-hidden="true" />
+              <span className="gmh-cs-mono">{site.contact.phoneDisplay}</span>
+            </a>
+          </div>
+
+          <div className="gmh-cs-utility__group">
+            <span className="gmh-cs-utility__gst">
+              GSTIN: <strong className="gmh-cs-mono">{site.contact.gstin}</strong>
+            </span>
+            <span className="gmh-cs-utility__sep" aria-hidden="true" />
+            <span className="gmh-cs-status-pill">
+              <span className="gmh-cs-status-dot" aria-hidden="true" />
+              Pre-Launch · 01 Jan {launchYear}
+            </span>
+          </div>
         </div>
+      </div>
 
-        <div className="gmh-masthead-right">
-          <span className="gmh-status-tag">
-            <span className="gmh-status-indicator" aria-hidden="true" />
-            Pre-Launch
-          </span>
-          <span className="gmh-masthead-divider" aria-hidden="true" />
-          <span className="gmh-launch-chip">
-            Launch <span>01 Jan {launchYear}</span>
-          </span>
+      {/* Clean White Executive Brand Header */}
+      <header className="gmh-cs-header">
+        <div className="gmh-cs-header__inner">
+          <div className="gmh-cs-brand">
+            <img
+              src={site.logoPath}
+              srcSet={
+                site.logoRetinaPath
+                  ? `${site.logoPath} 1x, ${site.logoRetinaPath} 2x`
+                  : undefined
+              }
+              alt={`${site.brandName} emblem`}
+              className="gmh-cs-brand__logo"
+              width={69}
+              height={48}
+              decoding="async"
+            />
+            <div className="gmh-cs-brand__text">
+              <span className="gmh-cs-brand__name">
+                <span className="gmh-cs-word-navy">GLOBAL</span>{' '}
+                <span className="gmh-cs-word-gold">METAL</span>{' '}
+                <span className="gmh-cs-word-silver">HUB</span>
+              </span>
+              <span className="gmh-cs-brand__tagline">
+                Industrial Metals Supplier · Stockist · Exporter
+              </span>
+            </div>
+          </div>
+
+          <div className="gmh-cs-header__right">
+            <span className="gmh-cs-launch-badge">
+              Launching <strong>Jan 1, {launchYear}</strong>
+            </span>
+            <a href={rfqMailto} className="gmh-cs-btn gmh-cs-btn--gold gmh-cs-btn--sm">
+              <Mail size={14} aria-hidden="true" />
+              <span>Trade Enquiry</span>
+            </a>
+          </div>
         </div>
       </header>
 
-      <main id="main-content" className="gmh-stage">
-        {/* LEFT ZONE — Clean Luxury Brand Showcase & Direct Contact */}
-        <section className="gmh-editorial" aria-labelledby="gmh-hero-title">
-          <div className="gmh-brand-showcase">
-            <div className="gmh-logo-lockup">
-              <div className="gmh-logo-wrap">
-                <img
-                  src={site.schemaLogoPath ?? site.logoPath}
-                  alt={`${site.brandName} Emblem`}
-                  className="gmh-logo-img"
-                  width={512}
-                  height={357}
-                  decoding="async"
-                />
-              </div>
-              <div className="gmh-wordmark">
-                <span className="gmh-wordmark-main">
-                  <span className="gmh-word-navy">GLOBAL</span>{' '}
-                  <span className="gmh-word-gold">METAL</span>{' '}
-                  <span className="gmh-word-silver">HUB</span>
-                </span>
-                <span className="gmh-wordmark-sub">
-                  <span className="gmh-wordmark-rule" aria-hidden="true" />
-                  <span>METAL TRADING &amp; SUPPLY</span>
-                  <span className="gmh-wordmark-rule" aria-hidden="true" />
-                </span>
-              </div>
+      {/* Main Split Architectural Stage */}
+      <main id="main-content" className="gmh-cs-stage">
+        {/* LEFT ZONE — Clean White / Light Grey Executive Brand Showcase */}
+        <section className="gmh-cs-editorial" aria-labelledby="gmh-hero-title">
+          <div className="gmh-cs-editorial__inner">
+            <div className="gmh-cs-eyebrow">
+              <span className="gmh-cs-eyebrow__diamond" aria-hidden="true" />
+              <span>International B2B Metals Trading Portal</span>
             </div>
 
-            <div className="gmh-statement">
-              <h1 id="gmh-hero-title" className="gmh-headline">
-                Our Website is Coming Soon
-                <span className="gmh-headline-gold">.</span>
-              </h1>
-              <p className="gmh-description">
-                Launching <strong>January 1, {launchYear}</strong>. For quotes,
-                supply requirements, and trade inquiries, connect with our sales
-                desk directly.
-              </p>
+            <div className="gmh-cs-hero-lockup">
+              <img
+                src={site.schemaLogoPath ?? site.logoPath}
+                alt={`${site.brandName} Emblem`}
+                className="gmh-cs-emblem"
+                width={512}
+                height={357}
+                fetchPriority="high"
+                decoding="async"
+              />
             </div>
 
-            <div className="gmh-access-actions">
-              <Link
-                to="/"
-                className="gmh-enter-btn"
-                onClick={onAccessMainWebsite}
+            <h1 id="gmh-hero-title" className="gmh-cs-headline">
+              Our Website is Coming Soon
+              <span className="gmh-cs-headline__dot">.</span>
+            </h1>
+
+            <p className="gmh-cs-lead">
+              Launching <strong>January 1, {launchYear}</strong>. Global Metal
+              Hub is preparing our digital industrial metals catalogue and
+              technical specifications portal. Our sales and export desk is open
+              now for direct quotations and supply requirements.
+            </p>
+
+            {/* Direct Commercial Contact CTAs (Gold Primary + Navy Secondary) */}
+            <div className="gmh-cs-actions">
+              <a href={rfqMailto} className="gmh-cs-btn gmh-cs-btn--gold">
+                <Mail size={16} aria-hidden="true" />
+                <span>Email Sales Desk</span>
+              </a>
+              <a
+                href={site.contact.phoneHref}
+                className="gmh-cs-btn gmh-cs-btn--navy"
               >
-                <span>Access Main Website</span>
-                <ArrowRight
-                  size={16}
-                  className="gmh-enter-btn__icon"
-                  aria-hidden="true"
-                />
-              </Link>
+                <Phone size={16} aria-hidden="true" />
+                <span>Call {site.contact.phoneDisplay}</span>
+              </a>
             </div>
 
+            {/* Industrial Supply Scope Strip */}
             <div
-              className="gmh-contact-block"
-              aria-label="Direct trade contact details"
+              className="gmh-cs-scope"
+              aria-label="Core industrial metal categories"
             >
-              <div className="gmh-contact-card">
-                <div className="gmh-contact-top-bar" aria-hidden="true" />
-
-                <div className="gmh-contact-grid">
-                  <a
-                    href={`mailto:${site.contact.salesEmail}`}
-                    className="gmh-contact-link"
-                  >
-                    <span className="gmh-contact-icon" aria-hidden="true">
-                      <svg
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.9"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <rect x="2" y="4" width="20" height="16" rx="2" />
-                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                      </svg>
-                    </span>
-                    <span className="gmh-contact-meta">
-                      <span className="gmh-contact-label">Sales Email</span>
-                      <span className="gmh-contact-value">
-                        {site.contact.salesEmail}
-                      </span>
-                    </span>
-                  </a>
-
-                  <a
-                    href={site.contact.phoneHref}
-                    className="gmh-contact-link"
-                  >
-                    <span className="gmh-contact-icon" aria-hidden="true">
-                      <svg
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.9"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                      </svg>
-                    </span>
-                    <span className="gmh-contact-meta">
-                      <span className="gmh-contact-label">Contact</span>
-                      <span className="gmh-contact-value gmh-contact-value--mono">
-                        {site.contact.phoneDisplay}
-                      </span>
-                    </span>
-                  </a>
-                </div>
-
-                <div className="gmh-gstin-row">
-                  <div className="gmh-gstin-info">
-                    <span className="gmh-gstin-badge">GSTIN</span>
-                    <span className="gmh-gstin-value">
-                      {site.contact.gstin}
-                    </span>
-                  </div>
-
-                  <button
-                    type="button"
-                    className={`gmh-copy-btn ${gstinCopied ? 'is-copied' : ''}`}
-                    onClick={handleCopyGstin}
-                    aria-label="Copy GSTIN number"
-                  >
-                    {gstinCopied ? (
-                      <>
-                        <svg
-                          width="12"
-                          height="12"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2.4"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          aria-hidden="true"
-                        >
-                          <polyline points="20 6 9 17 4 12" />
-                        </svg>
-                        <span>Copied</span>
-                      </>
-                    ) : (
-                      <>
-                        <svg
-                          width="12"
-                          height="12"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          aria-hidden="true"
-                        >
-                          <rect x="9" y="9" width="13" height="13" rx="2" />
-                          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                        </svg>
-                        <span>Copy</span>
-                      </>
-                    )}
-                  </button>
-                </div>
-              </div>
+              <span className="gmh-cs-scope__label">
+                Core Supply Programme
+              </span>
+              <ul className="gmh-cs-scope__list">
+                {CORE_MATERIALS.map((item) => (
+                  <li key={item} className="gmh-cs-scope__chip">
+                    {item}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </section>
 
-        {/* RIGHT ZONE — Light Grey Architectural Bay + Primary Navy Monolith */}
+        {/* RIGHT ZONE — Warm Champagne Gold Bay + Navy Launch Monolith + Verified Credentials */}
         <section
-          className="gmh-countdown-stage"
+          className="gmh-cs-countdown-bay"
           aria-label={`Launch countdown to January 1, ${launchYear}`}
         >
           <svg
-            className="gmh-blueprint-svg"
+            className="gmh-cs-blueprint"
             viewBox="0 0 640 800"
             preserveAspectRatio="xMidYMid slice"
             aria-hidden="true"
           >
             <defs>
               <pattern
-                id="gmh-grid"
-                width="48"
-                height="48"
+                id="gmh-cs-grid"
+                width="44"
+                height="44"
                 patternUnits="userSpaceOnUse"
               >
                 <path
-                  d="M 48 0 L 0 0 0 48"
+                  d="M 44 0 L 0 0 0 44"
                   fill="none"
                   stroke="#A7A9AC"
-                  strokeOpacity="0.14"
+                  strokeOpacity="0.2"
                   strokeWidth="1"
                 />
               </pattern>
             </defs>
-            <rect width="100%" height="100%" fill="url(#gmh-grid)" />
+            <rect width="100%" height="100%" fill="url(#gmh-cs-grid)" />
             <circle
-              cx="560"
-              cy="120"
-              r="210"
+              cx="565"
+              cy="110"
+              r="215"
               fill="none"
-              stroke="#A7A9AC"
-              strokeOpacity="0.24"
-              strokeWidth="1"
+              stroke="#D4A017"
+              strokeOpacity="0.2"
+              strokeWidth="1.2"
             />
             <circle
-              cx="560"
-              cy="120"
-              r="148"
+              cx="565"
+              cy="110"
+              r="145"
               fill="none"
-              stroke="#A7A9AC"
-              strokeOpacity="0.16"
+              stroke="#001848"
+              strokeOpacity="0.12"
               strokeWidth="1"
               strokeDasharray="6 6"
             />
             <line
-              x1="50"
-              y1="770"
-              x2="625"
-              y2="155"
+              x1="40"
+              y1="780"
+              x2="630"
+              y2="140"
               stroke="#D4A017"
-              strokeOpacity="0.24"
+              strokeOpacity="0.28"
               strokeWidth="1.5"
             />
           </svg>
 
-          <div className="gmh-monolith-wrap">
-            <div className="gmh-monolith-frame">
-              <span className="gmh-corner gmh-corner--tl" aria-hidden="true" />
-              <span className="gmh-corner gmh-corner--tr" aria-hidden="true" />
-              <span className="gmh-corner gmh-corner--bl" aria-hidden="true" />
-              <span className="gmh-corner gmh-corner--br" aria-hidden="true" />
+          <div className="gmh-cs-bay-stack">
+            {/* Framed Executive Navy Chronograph Monolith */}
+            <div className="gmh-cs-monolith-frame">
+              <span className="gmh-cs-corner gmh-cs-corner--tl" aria-hidden="true" />
+              <span className="gmh-cs-corner gmh-cs-corner--tr" aria-hidden="true" />
+              <span className="gmh-cs-corner gmh-cs-corner--bl" aria-hidden="true" />
+              <span className="gmh-cs-corner gmh-cs-corner--br" aria-hidden="true" />
 
-              <div className="gmh-monolith">
-                <div className="gmh-monolith-edge" aria-hidden="true" />
+              <div className="gmh-cs-monolith">
+                <div className="gmh-cs-monolith__edge" aria-hidden="true" />
 
-                <div className="gmh-monolith-head">
+                <div className="gmh-cs-monolith__head">
                   <div>
-                    <span className="gmh-monolith-kicker">
-                      Official Launch Date
+                    <span className="gmh-cs-monolith__kicker">
+                      Official Portal Launch
                     </span>
-                    <h2 className="gmh-monolith-date">
+                    <h2 className="gmh-cs-monolith__date">
                       <span>JANUARY 1</span>, {launchYear}
                     </h2>
                   </div>
 
-                  <span className="gmh-live-pill">
-                    <span className="gmh-live-dot" aria-hidden="true" />
+                  <span className="gmh-cs-live-pill">
+                    <span className="gmh-cs-live-dot" aria-hidden="true" />
                     LIVE
                   </span>
                 </div>
 
                 {countdown.isLaunched ? (
-                  <div className="gmh-launched-state">
+                  <div className="gmh-cs-launched">
                     <h3>Now Live</h3>
                     <p>Global Metal Hub has officially launched.</p>
                   </div>
                 ) : (
-                  <div className="gmh-chrono-grid">
-                    <div className="gmh-chrono-cell">
-                      <div className="gmh-chrono-top">
-                        <span className="gmh-chrono-unit">Days</span>
-                        <span className="gmh-chrono-index">01</span>
+                  <div className="gmh-cs-chrono-grid">
+                    <div className="gmh-cs-chrono-cell">
+                      <div className="gmh-cs-chrono-top">
+                        <span className="gmh-cs-chrono-unit">Days</span>
+                        <span className="gmh-cs-chrono-idx">01</span>
                       </div>
                       <span
-                        className="gmh-chrono-value"
+                        className="gmh-cs-chrono-val"
                         suppressHydrationWarning
                       >
                         {padTwo(countdown.days)}
                       </span>
                     </div>
 
-                    <div className="gmh-chrono-cell">
-                      <div className="gmh-chrono-top">
-                        <span className="gmh-chrono-unit">Hours</span>
-                        <span className="gmh-chrono-index">02</span>
+                    <div className="gmh-cs-chrono-cell">
+                      <div className="gmh-cs-chrono-top">
+                        <span className="gmh-cs-chrono-unit">Hours</span>
+                        <span className="gmh-cs-chrono-idx">02</span>
                       </div>
                       <span
-                        className="gmh-chrono-value"
+                        className="gmh-cs-chrono-val"
                         suppressHydrationWarning
                       >
                         {padTwo(countdown.hours)}
                       </span>
                     </div>
 
-                    <div className="gmh-chrono-cell">
-                      <div className="gmh-chrono-top">
-                        <span className="gmh-chrono-unit">Minutes</span>
-                        <span className="gmh-chrono-index">03</span>
+                    <div className="gmh-cs-chrono-cell">
+                      <div className="gmh-cs-chrono-top">
+                        <span className="gmh-cs-chrono-unit">Minutes</span>
+                        <span className="gmh-cs-chrono-idx">03</span>
                       </div>
                       <span
-                        className="gmh-chrono-value"
+                        className="gmh-cs-chrono-val"
                         suppressHydrationWarning
                       >
                         {padTwo(countdown.minutes)}
                       </span>
                     </div>
 
-                    <div className="gmh-chrono-cell gmh-chrono-cell--seconds">
-                      <div className="gmh-chrono-top">
-                        <span className="gmh-chrono-unit">Seconds</span>
-                        <span className="gmh-chrono-index">04</span>
+                    <div className="gmh-cs-chrono-cell gmh-cs-chrono-cell--sec">
+                      <div className="gmh-cs-chrono-top">
+                        <span className="gmh-cs-chrono-unit">Seconds</span>
+                        <span className="gmh-cs-chrono-idx">04</span>
                       </div>
                       <span
-                        className="gmh-chrono-value"
+                        className="gmh-cs-chrono-val"
                         suppressHydrationWarning
                       >
                         {padTwo(countdown.seconds)}
                       </span>
-                      <div className="gmh-seconds-track" aria-hidden="true">
+                      <div className="gmh-cs-sec-track" aria-hidden="true">
                         <div
-                          className="gmh-seconds-fill"
+                          className="gmh-cs-sec-fill"
                           style={{ width: `${secondsSweepPct}%` }}
                           suppressHydrationWarning
                         />
@@ -472,19 +420,19 @@ export function ComingSoonPage({ onAccessMainWebsite }: ComingSoonPageProps) {
                   </div>
                 )}
 
-                <div className="gmh-monolith-foot">
-                  <div className="gmh-progress-meta">
+                <div className="gmh-cs-monolith__foot">
+                  <div className="gmh-cs-progress-meta">
                     <span>Target · 01.01.{launchYear} · 00:00</span>
                     <span
-                      className="gmh-progress-pct"
+                      className="gmh-cs-progress-pct"
                       suppressHydrationWarning
                     >
                       {countdown.progressPct.toFixed(1)}%
                     </span>
                   </div>
-                  <div className="gmh-progress-track" aria-hidden="true">
+                  <div className="gmh-cs-progress-track" aria-hidden="true">
                     <div
-                      className="gmh-progress-bar"
+                      className="gmh-cs-progress-bar"
                       style={{ width: `${countdown.progressPct}%` }}
                       suppressHydrationWarning
                     />
@@ -493,31 +441,90 @@ export function ComingSoonPage({ onAccessMainWebsite }: ComingSoonPageProps) {
               </div>
             </div>
 
-            <div className="gmh-spec-row">
-              <div className="gmh-spec-item">
-                <span className="gmh-spec-key">Division</span>
-                <span className="gmh-spec-val">Metal Trading &amp; Supply</span>
+            {/* Verified Trade Desk & GSTIN Credentials Card */}
+            <div
+              className="gmh-cs-card"
+              aria-label="Verified Global Metal Hub trade desk details"
+            >
+              <div className="gmh-cs-card__bar" aria-hidden="true" />
+
+              <div className="gmh-cs-card__grid">
+                <a href={rfqMailto} className="gmh-cs-card__link">
+                  <span className="gmh-cs-card__icon" aria-hidden="true">
+                    <Mail size={15} />
+                  </span>
+                  <span className="gmh-cs-card__meta">
+                    <span className="gmh-cs-card__label">Sales Email</span>
+                    <span className="gmh-cs-card__value">
+                      {site.contact.salesEmail}
+                    </span>
+                  </span>
+                </a>
+
+                <a href={site.contact.phoneHref} className="gmh-cs-card__link">
+                  <span className="gmh-cs-card__icon" aria-hidden="true">
+                    <Phone size={15} />
+                  </span>
+                  <span className="gmh-cs-card__meta">
+                    <span className="gmh-cs-card__label">Trade Desk</span>
+                    <span className="gmh-cs-card__value gmh-cs-mono">
+                      {site.contact.phoneDisplay}
+                    </span>
+                  </span>
+                </a>
               </div>
-              <div className="gmh-spec-item">
-                <span className="gmh-spec-key">Go-Live Date</span>
-                <span className="gmh-spec-val">January 1, {launchYear}</span>
+
+              <div className="gmh-cs-card__location">
+                <MapPin size={14} aria-hidden="true" />
+                <span>
+                  {site.contact.headquartersLocation} · Registered Export &amp;
+                  Domestic Metal Supply
+                </span>
               </div>
-              <div className="gmh-spec-item">
-                <span className="gmh-spec-key">Direct Inquiries</span>
-                <span className="gmh-spec-val">Active Now</span>
+
+              <div className="gmh-cs-gstin">
+                <div className="gmh-cs-gstin__info">
+                  <span className="gmh-cs-gstin__badge">GSTIN</span>
+                  <span className="gmh-cs-gstin__value">
+                    {site.contact.gstin}
+                  </span>
+                </div>
+
+                <button
+                  type="button"
+                  className={`gmh-cs-copy${gstinCopied ? ' is-copied' : ''}`}
+                  onClick={handleCopyGstin}
+                  aria-label="Copy GSTIN number"
+                >
+                  {gstinCopied ? (
+                    <>
+                      <Check size={12} aria-hidden="true" />
+                      <span>Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy size={12} aria-hidden="true" />
+                      <span>Copy</span>
+                    </>
+                  )}
+                </button>
               </div>
             </div>
           </div>
         </section>
       </main>
 
-      <footer className="gmh-footer">
-        <span className="gmh-footer-left">
-          &copy; {currentYear} Global Metal Hub. All rights reserved.
-        </span>
-        <span className="gmh-footer-right">
-          <strong>GMH</strong> · Precision Metal Trading &amp; Supply
-        </span>
+      {/* Executive Corporate Navy Footer — Mirrors Main SiteFooter */}
+      <footer className="gmh-cs-footer">
+        <div className="gmh-cs-footer__inner">
+          <span className="gmh-cs-footer__left">
+            &copy; {currentYear} {site.brandName}. All rights reserved.
+          </span>
+          <span className="gmh-cs-footer__right">
+            <strong>{site.shortName}</strong> · Industrial Metals Supplier,
+            Stockist &amp; Exporter
+          </span>
+        </div>
       </footer>
     </div>
   )

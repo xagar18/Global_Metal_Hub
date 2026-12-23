@@ -189,7 +189,7 @@ export function HomePage() {
             <div className="gmh-hero__actions">
               <Link
                 to={PRODUCTS_ROOT_PATH}
-                className="gmh-btn gmh-btn--accent gmh-btn--lg"
+                className="gmh-btn gmh-btn--primary gmh-btn--lg"
               >
                 <span>Explore Products</span>
                 <ArrowRight size={17} aria-hidden="true" />
@@ -417,10 +417,10 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 5. PRODUCT FORMS SECTION (100% Data-Driven from Product Types Registry) */}
+      {/* 5. PRODUCT FORMS SECTION (100% Data-Driven — Warm Gold Highlight Band) */}
       <section
         id="product-forms"
-        className="gmh-section gmh-section--grey gmh-section--bordered-top gmh-section--bordered-bottom"
+        className="gmh-section gmh-section--gold-soft"
         aria-labelledby="gmh-forms-heading"
       >
         <div className="gmh-container gmh-container--wide">
@@ -658,7 +658,7 @@ export function HomePage() {
               <div className="gmh-cta__actions">
                 <Link
                   to="/request-a-quote"
-                  className="gmh-btn gmh-btn--accent gmh-btn--lg"
+                  className="gmh-btn gmh-btn--primary gmh-btn--lg"
                 >
                   <span>Submit Your Enquiry</span>
                   <ArrowRight size={16} aria-hidden="true" />

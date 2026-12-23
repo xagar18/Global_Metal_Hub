@@ -12,6 +12,7 @@ import type {
   VerificationStatus,
 } from './catalog.ts'
 import type { TechnicalFaqItem } from './corporate.ts'
+import type { ResolvedAluminiumExtension } from '../data/materials/aluminium/types.ts'
 
 export type StandardCategory =
   | 'material'
@@ -218,6 +219,7 @@ export interface ResolvedGradeTechnicalData {
   equivalents: GradeEquivalentEntry | null
   profile: GradeTechnicalProfile | null
   faqs: readonly TechnicalFaqItem[]
+  aluminiumExtension?: ResolvedAluminiumExtension
 }
 
 export interface ResolvedProductFormTechnicalData {
@@ -230,4 +232,5 @@ export interface ResolvedProductFormTechnicalData {
   surfaceFinishes: readonly string[]
   specificationParameters: readonly ProductSpecParameterRow[]
   faqs: readonly TechnicalFaqItem[]
+  aluminiumExtension?: ResolvedAluminiumExtension
 }

@@ -164,7 +164,7 @@ export function TechnicalResourcesPage() {
       {/* 3. INTERNATIONAL MATERIAL STANDARDS */}
       <section
         id="international-standards"
-        className="gmh-section gmh-section--grey gmh-section--bordered-top gmh-section--bordered-bottom"
+        className="gmh-section gmh-section--gold-soft"
         aria-labelledby="tech-standards-heading"
       >
         <div className="gmh-container gmh-container--wide">

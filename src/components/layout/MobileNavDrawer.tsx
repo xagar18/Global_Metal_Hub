@@ -228,7 +228,7 @@ export function MobileNavDrawer({
         <div className="gmh-mobile-drawer__footer">
           <Link
             to={primaryCta.href}
-            className="gmh-btn gmh-btn--accent gmh-btn--block"
+            className="gmh-btn gmh-btn--primary gmh-btn--block"
             onClick={handleClose}
           >
             {primaryCta.label}

@@ -1,343 +1,44 @@
 /* ==========================================================================
-   GLOBAL METAL HUB — CATALOGUE PAGE TEMPLATE STYLES
-   Restrained architectural styles for dynamic Material, Grade, and Product
-   Form templates, pending-verification spec panels, and semantic 404 state.
+   GLOBAL METAL HUB — CATALOGUE & CORPORATE TEMPLATE STYLES
+   Zero duplicate definitions of core components (buttons, tables, facts bar,
+   breadcrumbs, filters, and footer live in components.css and home.css).
+   Updated to 40% White/Light Grey | 25% Gold | 20% Navy | 10% Silver | 5% Charcoal.
    ========================================================================== */
 
 @layer components {
-  /* Inner Page Architectural Hero Band */
-  .gmh-page-hero {
-    background-color: var(--color-bg-subtle);
-    border-bottom: 1px solid var(--color-border-default);
-    padding-block: clamp(2.25rem, 4vw, 3.75rem);
-  }
-
-  .gmh-page-hero__inner {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-5);
-  }
-
-  .gmh-page-hero__top {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
-    max-width: 52rem;
-  }
-
-  .gmh-page-hero__meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-2);
-  }
-
-  .gmh-page-hero__actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-3);
-    padding-top: var(--space-2);
-  }
-
-  /* Summary Facts Strip (Horizontal key-value metrics bar) */
-  .gmh-facts-bar {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    border: 1px solid var(--color-border-default);
-    border-radius: var(--radius-xs);
-    background-color: var(--color-bg-surface);
-  }
-
-  @media (min-width: 768px) {
-    .gmh-facts-bar {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-  }
-
-  .gmh-facts-bar__item {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-1);
-    padding: var(--space-4) var(--space-5);
-    border-right: 1px solid var(--color-border-subtle);
-    border-bottom: 1px solid var(--color-border-subtle);
-  }
-
-  .gmh-facts-bar__item:nth-child(2n) {
-    border-right: none;
-  }
-
-  .gmh-facts-bar__item:nth-last-child(-n + 2) {
-    border-bottom: none;
-  }
-
-  @media (min-width: 768px) {
-    .gmh-facts-bar__item {
-      border-bottom: none;
-    }
-
-    .gmh-facts-bar__item:nth-child(2n) {
-      border-right: 1px solid var(--color-border-subtle);
-    }
-
-    .gmh-facts-bar__item:last-child {
-      border-right: none;
-    }
-  }
-
-  .gmh-facts-bar__label {
-    font-size: var(--text-2xs);
-    font-weight: var(--weight-semibold);
-    letter-spacing: var(--tracking-eyebrow);
-    text-transform: uppercase;
-    color: var(--color-text-muted);
-  }
-
-  .gmh-facts-bar__value {
-    font-family: var(--font-display);
-    font-size: var(--text-base);
-    font-weight: var(--weight-bold);
-    color: var(--color-text-heading);
-    font-variant-numeric: tabular-nums;
-  }
-
-  /* Technical Spec Verification Notice (Honest B2B placeholder for unverified data) */
-  .gmh-spec-notice {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--space-4);
-    padding: var(--space-5) var(--space-6);
-    background-color: var(--color-bg-subtle);
-    border: 1px solid var(--color-border-default);
-    border-left: 3px solid var(--color-border-navy);
-    border-radius: var(--radius-xs);
-  }
-
-  .gmh-spec-notice__icon {
-    width: 1.25rem;
-    height: 1.25rem;
-    color: var(--color-text-heading);
-    flex-shrink: 0;
-    margin-top: 2px;
-  }
-
-  .gmh-spec-notice__body {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-1);
-  }
-
-  .gmh-spec-notice__title {
-    font-family: var(--font-display);
-    font-size: var(--text-sm);
-    font-weight: var(--weight-semibold);
-    color: var(--color-text-heading);
-  }
-
-  .gmh-spec-notice__text {
-    font-size: var(--text-sm);
-    line-height: var(--leading-normal);
-    color: var(--color-text-secondary);
-  }
-
-  .gmh-spec-source {
-    margin-top: var(--space-3);
-    font-size: var(--text-xs);
-    color: var(--color-text-muted);
-  }
-
-  /* Industrial Applications & Industries Structured Lists */
-  .gmh-bullet-list {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-3);
-  }
-
-  @media (min-width: 640px) {
-    .gmh-bullet-list--cols-2 {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  .gmh-bullet-list__item {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--space-3);
-    padding: var(--space-3) var(--space-4);
-    background-color: var(--color-bg-surface);
-    border: 1px solid var(--color-border-subtle);
-    border-radius: var(--radius-xs);
-    font-size: var(--text-sm);
-    color: var(--color-text-primary);
-  }
-
-  .gmh-bullet-list__icon {
-    width: 1rem;
-    height: 1rem;
-    color: var(--brand-gold-ink);
-    flex-shrink: 0;
-    margin-top: 3px;
-  }
-
-  .gmh-tag-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-  }
-
-  /* Product Form Card Header Strip (clean industrial visual without fake photos) */
-  .gmh-product-card__band {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-3);
-    padding: var(--space-3) var(--space-5);
-    background-color: var(--color-bg-subtle);
-    border-bottom: 1px solid var(--color-border-subtle);
-  }
-
-  .gmh-product-card__cat {
-    font-family: var(--font-mono);
-    font-size: var(--text-2xs);
-    font-weight: var(--weight-semibold);
-    letter-spacing: var(--tracking-wider);
-    text-transform: uppercase;
-    color: var(--color-text-muted);
-  }
-
-  /* Material Group Filter Strip on /products */
-  .gmh-filter-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-2);
-    margin-bottom: var(--space-8);
-  }
-
-  .gmh-filter-btn {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.375rem;
-    padding: 0 var(--space-4);
-    border: 1px solid var(--color-border-default);
-    border-radius: var(--radius-xs);
-    background-color: var(--color-bg-surface);
-    font-size: var(--text-xs);
-    font-weight: var(--weight-semibold);
-    color: var(--color-text-secondary);
-    transition:
-      background-color var(--duration-fast) var(--ease-standard),
-      border-color var(--duration-fast) var(--ease-standard),
-      color var(--duration-fast) var(--ease-standard);
-  }
-
-  .gmh-filter-btn:hover {
-    border-color: var(--color-border-navy);
-    color: var(--color-text-heading);
-  }
-
-  .gmh-filter-btn.is-active,
-  .gmh-filter-btn[aria-pressed='true'] {
-    background-color: var(--color-bg-navy);
-    border-color: var(--color-bg-navy);
-    color: var(--color-text-inverse);
-  }
-
-  /* Minimal Catalogue Shell Footer */
-  .gmh-site-footer {
-    background-color: var(--color-bg-navy);
-    color: var(--color-text-inverse-secondary);
-    border-top: 3px solid var(--color-border-accent);
-    padding-block: var(--space-12) var(--space-8);
-  }
-
-  .gmh-site-footer__grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-8);
-    padding-bottom: var(--space-8);
-    border-bottom: 1px solid var(--color-border-inverse);
-  }
-
-  @media (min-width: 768px) {
-    .gmh-site-footer__grid {
-      grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr));
-      gap: var(--space-10);
-    }
-  }
-
-  .gmh-site-footer__heading {
-    font-family: var(--font-display);
-    font-size: var(--text-xs);
-    font-weight: var(--weight-semibold);
-    letter-spacing: var(--tracking-eyebrow);
-    text-transform: uppercase;
-    color: var(--color-text-inverse-muted);
-    margin-bottom: var(--space-4);
-  }
-
-  .gmh-site-footer__links {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-    font-size: var(--text-sm);
-  }
-
-  .gmh-site-footer__links a {
-    color: var(--color-text-inverse-secondary);
-    text-decoration: none;
-    transition: color var(--duration-fast) var(--ease-standard);
-  }
-
-  .gmh-site-footer__links a:hover {
-    color: var(--color-text-accent-inverse);
-  }
-
-  .gmh-site-footer__bottom {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-3);
-    padding-top: var(--space-6);
-    font-size: var(--text-xs);
-    color: var(--color-text-inverse-muted);
-  }
-
-  /* Semantic 404 Not Found Panel */
-  .gmh-not-found {
-    padding-block: clamp(3.5rem, 8vw, 6.5rem);
-  }
-
-  .gmh-not-found__box {
-    max-width: 40rem;
-    padding: var(--space-8);
-    background-color: var(--color-bg-subtle);
-    border: 1px solid var(--color-border-default);
-    border-top: 3px solid var(--color-border-navy);
-    border-radius: var(--radius-sm);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
-  }
-
-  .gmh-not-found__code {
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    font-weight: var(--weight-bold);
-    letter-spacing: var(--tracking-eyebrow);
-    text-transform: uppercase;
-    color: var(--color-text-accent);
-  }
-
   /* ------------------------------------------------------------------------
-     MATERIAL CATEGORY PAGE TEMPLATE EXTENSIONS
+     1. MATERIAL, GRADE, PRODUCT & CORPORATE HERO (Executive Navy + Gold Banner)
      ------------------------------------------------------------------------ */
   .gmh-mat-hero {
-    background-color: var(--color-bg-page);
-    border-bottom: 1px solid var(--color-border-default);
-    padding-block: clamp(2.25rem, 4.5vw, 4rem) clamp(2rem, 3.5vw, 3rem);
+    position: relative;
+    background: var(--gradient-navy-hero);
+    color: var(--color-text-inverse);
+    border-bottom: 3px solid var(--brand-gold);
+    padding-block: clamp(2.5rem, 4.75vw, 4.25rem) clamp(2rem, 3.75vw, 3.25rem);
+    overflow: hidden;
+  }
+
+  .gmh-mat-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(
+        ellipse 46% 80% at 92% 14%,
+        rgba(212, 160, 23, 0.2) 0%,
+        transparent 62%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.03) 0%,
+        transparent 100%
+      );
+    pointer-events: none;
+  }
+
+  .gmh-mat-hero > * {
+    position: relative;
+    z-index: 1;
   }
 
   .gmh-mat-hero__grid {
@@ -355,10 +56,12 @@
   }
 
   .gmh-mat-hero__visual {
-    border: 1px solid var(--color-border-default);
+    border: 1px solid var(--color-border-inverse-gold);
+    border-top: 3px solid var(--brand-gold);
     border-radius: var(--radius-sm);
     overflow: hidden;
-    background-color: var(--color-bg-navy);
+    background-color: var(--color-bg-navy-deep);
+    box-shadow: var(--shadow-lg);
   }
 
   .gmh-mat-hero__img {
@@ -375,22 +78,89 @@
     justify-content: space-between;
     gap: var(--space-2) var(--space-3);
     padding: var(--space-3) var(--space-4);
-    background-color: var(--color-bg-navy-deep);
-    border-top: 1px solid var(--color-border-inverse);
+    background-color: rgba(0, 12, 38, 0.92);
+    border-top: 1px solid var(--color-border-inverse-gold);
     font-size: var(--text-xs);
-    color: var(--color-text-inverse-muted);
+    color: var(--color-text-inverse-secondary);
   }
 
-  /* Overview Characteristics Side Box */
+  .gmh-mat-hero__caption .gmh-code-spec {
+    color: var(--brand-gold-bright);
+    font-weight: var(--weight-bold);
+  }
+
+  /* ------------------------------------------------------------------------
+     2. TECHNICAL SPEC VERIFICATION & SOURCE NOTES
+     ------------------------------------------------------------------------ */
+  .gmh-spec-source {
+    margin-top: var(--space-3);
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+  }
+
+  /* 2-Column Structured Bullet List Extension */
+  @media (min-width: 640px) {
+    .gmh-bullet-list--cols-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-3);
+    }
+  }
+
+  .gmh-bullet-list--cols-2 .gmh-bullet-list__item {
+    padding: var(--space-3) var(--space-4);
+    background-color: var(--color-bg-surface);
+    border: 1px solid var(--color-border-default);
+    border-left: 3px solid var(--brand-gold);
+    border-radius: var(--radius-xs);
+  }
+
+  /* Product Form Card Header Strip */
+  .gmh-product-card__band {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-5);
+    background-color: var(--color-bg-gold-soft);
+    border-bottom: 1px solid var(--color-border-gold-subtle);
+  }
+
+  .gmh-product-card__band .gmh-product-type-card__icon-wrap {
+    background-color: var(--color-bg-surface);
+    border-color: var(--color-border-gold-subtle);
+  }
+
+  .gmh-product-card:hover
+    .gmh-product-card__band
+    .gmh-product-type-card__icon-wrap {
+    background-color: var(--brand-navy);
+    border-color: var(--brand-gold);
+    color: var(--brand-white);
+  }
+
+  .gmh-product-card__cat {
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-wider);
+    text-transform: uppercase;
+    color: var(--color-text-accent);
+  }
+
+  /* ------------------------------------------------------------------------
+     3. OVERVIEW SIDEBAR CARD & MATERIAL PRODUCT RANGE CARDS
+     ------------------------------------------------------------------------ */
   .gmh-mat-overview-card {
     background-color: var(--color-bg-surface);
     border: 1px solid var(--color-border-default);
-    border-top: 3px solid var(--color-border-navy);
+    border-top: 3.5px solid var(--brand-gold);
     border-radius: var(--radius-sm);
     padding: var(--space-6);
     display: flex;
     flex-direction: column;
     gap: var(--space-4);
+    box-shadow: var(--shadow-xs);
   }
 
   .gmh-mat-overview-list {
@@ -427,7 +197,7 @@
     overflow-wrap: anywhere;
   }
 
-  /* Product Range Card with Direct Grade × Form Links */
+  /* Product Range Card with Direct Grade × Form Chips */
   .gmh-mat-range-card {
     display: flex;
     flex-direction: column;
@@ -435,7 +205,9 @@
     padding: var(--space-5);
     background-color: var(--color-bg-surface);
     border: 1px solid var(--color-border-default);
+    border-top: 3px solid var(--brand-gold);
     border-radius: var(--card-radius);
+    box-shadow: var(--shadow-xs);
   }
 
   .gmh-mat-range-card__head {
@@ -462,22 +234,22 @@
 
   .gmh-mat-range-card__grades-label {
     font-size: var(--text-2xs);
-    font-weight: var(--weight-semibold);
+    font-weight: var(--weight-bold);
     letter-spacing: var(--tracking-wider);
     text-transform: uppercase;
-    color: var(--color-text-muted);
+    color: var(--color-text-accent);
   }
 
   .gmh-mat-grade-chip {
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    padding: 0.25rem 0.55rem;
-    background-color: var(--color-bg-subtle);
-    border: 1px solid var(--color-border-default);
+    padding: 0.25rem 0.6rem;
+    background-color: var(--color-bg-gold-soft);
+    border: 1px solid var(--color-border-gold-subtle);
     border-radius: var(--radius-xs);
     font-size: var(--text-xs);
-    font-weight: var(--weight-medium);
+    font-weight: var(--weight-semibold);
     color: var(--color-text-heading);
     text-decoration: none;
     transition:
@@ -488,11 +260,11 @@
 
   .gmh-mat-grade-chip:hover {
     background-color: var(--color-bg-navy);
-    border-color: var(--color-bg-navy);
+    border-color: var(--brand-gold);
     color: var(--color-text-inverse);
   }
 
-  /* Technical Reference Panel (Zero Empty Tables) */
+  /* Technical Reference Panel */
   .gmh-mat-tech-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -512,8 +284,9 @@
     padding: var(--space-5);
     background-color: var(--color-bg-surface);
     border: 1px solid var(--color-border-default);
-    border-left: 3px solid var(--color-border-navy);
+    border-left: 4px solid var(--brand-gold);
     border-radius: var(--radius-xs);
+    box-shadow: var(--shadow-xs);
   }
 
   .gmh-mat-tech-card__head {
@@ -526,7 +299,7 @@
   .gmh-mat-tech-card__icon {
     width: 1.125rem;
     height: 1.125rem;
-    color: var(--color-text-heading);
+    color: var(--brand-gold-hover);
     flex-shrink: 0;
   }
 
@@ -537,13 +310,14 @@
     justify-content: space-between;
     gap: var(--space-4);
     padding: var(--space-5) var(--space-6);
-    background-color: var(--color-bg-surface);
-    border: 1px solid var(--color-border-default);
+    background-color: var(--color-bg-gold-soft);
+    border: 1px solid var(--color-border-gold-subtle);
+    border-left: 4px solid var(--brand-gold);
     border-radius: var(--radius-xs);
   }
 
   /* ------------------------------------------------------------------------
-     GRADE PAGE & PRODUCT FORM CARD EXTENSIONS
+     4. GRADE PAGE & PRODUCT FORM CARD EXTENSIONS
      ------------------------------------------------------------------------ */
   .gmh-product-card__title-link {
     color: var(--color-text-heading);
@@ -552,21 +326,10 @@
   }
 
   .gmh-product-card__title-link:hover {
-    color: var(--brand-navy-soft);
+    color: var(--color-text-accent);
     text-decoration: underline;
-    text-decoration-color: var(--color-border-accent);
+    text-decoration-color: var(--brand-gold);
     text-underline-offset: 0.2em;
-  }
-
-  .gmh-product-card__actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-3);
-    margin-top: var(--space-5);
-    padding-top: var(--space-4);
-    border-top: 1px solid var(--color-border-subtle);
   }
 
   .gmh-grade-pending-panel {
@@ -576,7 +339,7 @@
     padding: var(--space-6);
     background-color: var(--color-bg-surface);
     border: 1px solid var(--color-border-default);
-    border-left: 3px solid var(--color-border-navy);
+    border-left: 4px solid var(--brand-gold);
     border-radius: var(--radius-xs);
   }
 
@@ -629,13 +392,13 @@
   }
 
   /* ------------------------------------------------------------------------
-     PRODUCT FORM DETAIL PAGE & AUTO-PREFILLED ENQUIRY EXTENSIONS
+     5. PRODUCT FORM DETAIL PAGE & AUTO-PREFILLED ENQUIRY EXTENSIONS
      ------------------------------------------------------------------------ */
   .gmh-prefill-box {
     padding: var(--space-4) var(--space-5);
-    background-color: var(--color-bg-subtle);
-    border: 1px solid var(--color-border-default);
-    border-left: 3px solid var(--color-border-accent);
+    background-color: var(--color-bg-gold-soft);
+    border: 1px solid var(--color-border-gold-subtle);
+    border-left: 4px solid var(--brand-gold);
     border-radius: var(--radius-xs);
     display: flex;
     flex-direction: column;
@@ -671,10 +434,10 @@
 
   .gmh-prefill-item dt {
     font-size: var(--text-2xs);
-    font-weight: var(--weight-semibold);
+    font-weight: var(--weight-bold);
     letter-spacing: var(--tracking-wider);
     text-transform: uppercase;
-    color: var(--color-text-muted);
+    color: var(--color-text-accent);
   }
 
   .gmh-prefill-item dd {
@@ -711,7 +474,8 @@
   .gmh-spec-param-card {
     padding: var(--space-4);
     background-color: var(--color-bg-surface);
-    border: 1px solid var(--color-border-subtle);
+    border: 1px solid var(--color-border-default);
+    border-top: 2px solid var(--brand-gold);
     border-radius: var(--radius-xs);
     display: flex;
     flex-direction: column;
@@ -733,7 +497,7 @@
     padding: var(--space-6);
     background-color: var(--color-bg-surface);
     border: 1px solid var(--color-border-default);
-    border-top: 3px solid var(--color-border-navy);
+    border-top: 3px solid var(--brand-gold);
     border-radius: var(--radius-xs);
     display: flex;
     flex-direction: column;
@@ -761,7 +525,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     CORPORATE & INFORMATIONAL PAGE EXTENSIONS
+     6. CORPORATE & INFORMATIONAL PAGE EXTENSIONS
      ------------------------------------------------------------------------ */
   .gmh-industry-sector {
     display: flex;
@@ -770,8 +534,9 @@
     padding: var(--space-6);
     background-color: var(--color-bg-surface);
     border: 1px solid var(--color-border-default);
-    border-top: 3px solid var(--color-border-navy);
+    border-top: 3.5px solid var(--brand-gold);
     border-radius: var(--card-radius);
+    box-shadow: var(--shadow-xs);
   }
 
   .gmh-industry-sector__head {
@@ -792,10 +557,10 @@
 
   .gmh-industry-sector__label {
     font-size: var(--text-2xs);
-    font-weight: var(--weight-semibold);
+    font-weight: var(--weight-bold);
     letter-spacing: var(--tracking-eyebrow);
     text-transform: uppercase;
-    color: var(--color-text-muted);
+    color: var(--color-text-accent);
     margin-bottom: var(--space-2);
     display: block;
   }
@@ -807,8 +572,9 @@
     padding: var(--space-6);
     background-color: var(--color-bg-surface);
     border: 1px solid var(--color-border-default);
-    border-left: 3px solid var(--color-border-navy);
+    border-left: 4px solid var(--brand-gold);
     border-radius: var(--radius-xs);
+    box-shadow: var(--shadow-xs);
   }
 
   .gmh-treatment-card__meta {
@@ -828,7 +594,9 @@
     padding: var(--space-6);
     background-color: var(--color-bg-surface);
     border: 1px solid var(--color-border-default);
+    border-top: 3px solid var(--brand-gold);
     border-radius: var(--card-radius);
+    box-shadow: var(--shadow-xs);
   }
 
   .gmh-compare-grades {
@@ -849,18 +617,21 @@
     gap: var(--space-2);
     padding: var(--space-4);
     background-color: var(--color-bg-subtle);
-    border: 1px solid var(--color-border-subtle);
+    border: 1px solid var(--color-border-default);
+    border-left: 3px solid var(--brand-gold);
     border-radius: var(--radius-xs);
     text-decoration: none;
     color: inherit;
     transition:
       border-color var(--duration-fast) var(--ease-standard),
-      background-color var(--duration-fast) var(--ease-standard);
+      background-color var(--duration-fast) var(--ease-standard),
+      transform var(--duration-fast) var(--ease-out);
   }
 
   .gmh-compare-grade-tile:hover {
-    border-color: var(--color-border-navy);
-    background-color: var(--color-bg-surface);
+    border-color: var(--brand-gold);
+    background-color: var(--color-bg-gold-soft);
+    transform: translateY(-1px);
   }
 
   /* Accessible Native Details/Summary FAQ Accordion */
@@ -875,10 +646,13 @@
     border: 1px solid var(--color-border-default);
     border-radius: var(--radius-xs);
     overflow: hidden;
+    transition: border-color var(--duration-fast) var(--ease-standard);
   }
 
   .gmh-faq-item[open] {
-    border-color: var(--color-border-navy);
+    border-color: var(--brand-gold);
+    border-left: 4px solid var(--brand-gold);
+    box-shadow: var(--shadow-xs);
   }
 
   .gmh-faq-item__summary {
@@ -894,6 +668,7 @@
     cursor: pointer;
     list-style: none;
     user-select: none;
+    transition: background-color var(--duration-fast) var(--ease-standard);
   }
 
   .gmh-faq-item__summary::-webkit-details-marker {
@@ -901,13 +676,17 @@
   }
 
   .gmh-faq-item__summary:hover {
-    background-color: var(--color-bg-subtle);
+    background-color: var(--color-bg-gold-soft);
+  }
+
+  .gmh-faq-item[open] .gmh-faq-item__summary {
+    background-color: var(--color-bg-gold-soft);
   }
 
   .gmh-faq-item__icon {
     width: 1.125rem;
     height: 1.125rem;
-    color: var(--color-text-muted);
+    color: var(--brand-gold-hover);
     flex-shrink: 0;
     transition: transform var(--duration-fast) var(--ease-standard);
   }
@@ -918,9 +697,8 @@
   }
 
   .gmh-faq-item__body {
-    padding: 0 var(--space-5) var(--space-5);
-    border-top: 1px solid var(--color-border-subtle);
-    padding-top: var(--space-4);
+    padding: var(--space-4) var(--space-5) var(--space-5);
+    border-top: 1px solid var(--color-border-gold-subtle);
   }
 
   .gmh-map-frame {
@@ -932,7 +710,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     MEDIUM ENQUIRY FORM, OPTIONAL TECHNICAL SPECS DRAWER & STATUS ALERTS
+     7. MEDIUM ENQUIRY FORM & OPTIONAL TECHNICAL SPECS DRAWER
      ------------------------------------------------------------------------ */
   .gmh-form--medium {
     gap: var(--space-4);
@@ -947,9 +725,9 @@
   }
 
   .gmh-optional-specs {
-    border: 1px solid var(--color-border-default);
+    border: 1px solid var(--color-border-gold-subtle);
     border-radius: var(--radius-xs);
-    background-color: var(--color-bg-subtle);
+    background-color: var(--color-bg-gold-soft);
   }
 
   .gmh-optional-specs__toggle {
@@ -971,7 +749,7 @@
   }
 
   .gmh-optional-specs__toggle:hover {
-    background-color: var(--color-bg-muted);
+    background-color: var(--brand-gold-tint);
   }
 
   .gmh-optional-specs__label {
@@ -983,12 +761,13 @@
 
   .gmh-optional-specs__chevron {
     flex-shrink: 0;
-    color: var(--color-text-muted);
+    color: var(--brand-gold-hover);
     transition: transform var(--duration-fast) var(--ease-standard);
   }
 
   .gmh-optional-specs__chevron.is-open {
     transform: rotate(180deg);
+    color: var(--color-text-heading);
   }
 
   .gmh-optional-specs__panel {
@@ -996,7 +775,7 @@
     flex-direction: column;
     gap: var(--space-4);
     padding: var(--space-4);
-    border-top: 1px solid var(--color-border-subtle);
+    border-top: 1px solid var(--color-border-gold-subtle);
     background-color: var(--color-bg-surface);
   }
 
@@ -1026,8 +805,9 @@
     letter-spacing: var(--tracking-wider);
     text-transform: uppercase;
     color: var(--color-text-heading);
+    padding-left: var(--space-3);
+    border-left: 3px solid var(--brand-gold);
     margin-bottom: var(--space-3);
-    padding: 0;
   }
 
   .gmh-file-drop {
@@ -1037,8 +817,13 @@
     gap: var(--space-3);
     padding: var(--space-4);
     background-color: var(--color-bg-subtle);
-    border: 1px dashed var(--color-border-strong);
+    border: 1.5px dashed var(--color-border-strong);
     border-radius: var(--radius-xs);
+    transition: border-color var(--duration-fast) var(--ease-standard);
+  }
+
+  .gmh-file-drop:hover {
+    border-color: var(--brand-gold);
   }
 
   .gmh-file-drop input[type='file']:focus-visible + label {
@@ -1053,40 +838,6 @@
     gap: var(--space-3);
   }
 
-  .gmh-form-alert {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--space-3);
-    padding: var(--space-4) var(--space-5);
-    border-radius: var(--radius-xs);
-    border: 1px solid var(--color-border-default);
-    font-size: var(--text-sm);
-  }
-
-  .gmh-form-alert svg {
-    flex-shrink: 0;
-    margin-top: 2px;
-  }
-
-  .gmh-form-alert--error {
-    background-color: var(--color-status-error-bg);
-    border-color: var(--color-status-error-border);
-    color: var(--color-status-error);
-  }
-
-  .gmh-form-alert--success {
-    background-color: var(--color-status-success-bg);
-    border-color: var(--color-status-success-border);
-    color: var(--color-status-success);
-  }
-
-  .gmh-form-alert--demo {
-    background-color: var(--color-bg-subtle);
-    border-color: var(--color-border-navy);
-    border-left: 3px solid var(--color-border-accent);
-    color: var(--color-text-primary);
-  }
-
   .gmh-spin {
     animation: gmhSpin 0.8s linear infinite;
   }
@@ -1098,9 +849,9 @@
   }
 
   /* ------------------------------------------------------------------------
-     TECHNICAL CATALOGUE EXPANSION COMPONENTS
+     8. TECHNICAL CATALOGUE EXPANSION COMPONENTS
      Structured industrial data blocks, callouts, standards matrices, and
-     responsive technical specifications aligned to GMH palette tokens.
+     responsive technical specifications with crisp Navy + Gold + Silver hierarchy.
      ------------------------------------------------------------------------ */
   .gmh-tech-block {
     display: flex;
@@ -1114,9 +865,9 @@
     align-items: center;
     gap: var(--space-2) var(--space-3);
     padding: var(--space-3) var(--space-4);
-    background-color: var(--color-bg-surface);
-    border: 1px solid var(--color-border-default);
-    border-left: 3px solid var(--color-border-navy);
+    background-color: var(--color-bg-gold-soft);
+    border: 1px solid var(--color-border-gold-subtle);
+    border-left: 4px solid var(--brand-gold);
     border-radius: var(--radius-xs);
   }
 
@@ -1127,12 +878,20 @@
     padding: var(--space-5);
     background-color: var(--color-bg-surface);
     border: 1px solid var(--color-border-default);
-    border-top: 3px solid var(--color-border-navy);
+    border-top: 3.5px solid var(--brand-navy);
     border-radius: var(--radius-xs);
+    box-shadow: var(--shadow-xs);
   }
 
   .gmh-tech-callout--caution {
-    border-top-color: var(--color-border-accent);
+    border-top-color: var(--brand-gold);
+    background-color: var(--color-bg-gold-soft);
+    border-color: var(--color-border-gold-subtle);
+  }
+
+  .gmh-section--gold-soft .gmh-tech-callout--caution {
+    background-color: var(--color-bg-surface);
+    border-color: var(--color-border-gold-strong);
   }
 
   .gmh-tech-callout__head {
@@ -1144,7 +903,7 @@
 
   .gmh-tech-callout__head svg {
     flex-shrink: 0;
-    color: var(--color-text-heading);
+    color: var(--brand-gold-hover);
   }
 
   .gmh-tech-callout--caution .gmh-tech-callout__head svg {
@@ -1158,8 +917,9 @@
     padding: var(--space-5);
     background-color: var(--color-bg-surface);
     border: 1px solid var(--color-border-default);
-    border-left: 3px solid var(--color-border-navy);
+    border-left: 4px solid var(--brand-gold);
     border-radius: var(--radius-xs);
+    box-shadow: var(--shadow-xs);
   }
 
   .gmh-compact-list {
@@ -1180,7 +940,7 @@
   .gmh-compact-list li svg {
     flex-shrink: 0;
     margin-top: 4px;
-    color: var(--brand-gold-ink);
+    color: var(--brand-gold-hover);
   }
 
   .gmh-standards-group {
@@ -1190,7 +950,9 @@
     padding: var(--space-5);
     background-color: var(--color-bg-surface);
     border: 1px solid var(--color-border-default);
+    border-top: 3px solid var(--brand-gold);
     border-radius: var(--radius-xs);
+    box-shadow: var(--shadow-xs);
   }
 
   .gmh-standards-group__head {
@@ -1205,16 +967,16 @@
     align-items: flex-start;
     gap: var(--space-4);
     padding: var(--space-5) var(--space-6);
-    background-color: var(--color-bg-surface);
-    border: 1px solid var(--color-border-default);
-    border-left: 3px solid var(--color-border-accent);
+    background-color: var(--color-bg-gold-soft);
+    border: 1px solid var(--color-border-gold-subtle);
+    border-left: 4px solid var(--brand-gold);
     border-radius: var(--radius-xs);
   }
 
   .gmh-tech-notice__icon {
     width: 1.25rem;
     height: 1.25rem;
-    color: var(--color-text-heading);
+    color: var(--brand-gold-ink);
     flex-shrink: 0;
     margin-top: 2px;
   }
@@ -1226,6 +988,7 @@
     line-height: var(--leading-normal);
   }
 
+  /* Section Jump Pills (Crisp Frosted Gold/Steel inside Navy Heroes & Light fallback) */
   .gmh-jump-links {
     display: flex;
     flex-wrap: wrap;
@@ -1235,7 +998,7 @@
   .gmh-jump-pill {
     display: inline-flex;
     align-items: center;
-    padding: 0.35rem 0.7rem;
+    padding: 0.4rem 0.8rem;
     background-color: var(--color-bg-surface);
     border: 1px solid var(--color-border-default);
     border-radius: var(--radius-xs);
@@ -1246,12 +1009,27 @@
     transition:
       background-color var(--duration-fast) var(--ease-standard),
       border-color var(--duration-fast) var(--ease-standard),
-      color var(--duration-fast) var(--ease-standard);
+      color var(--duration-fast) var(--ease-standard),
+      transform var(--duration-fast) var(--ease-out);
   }
 
   .gmh-jump-pill:hover {
-    background-color: var(--color-bg-navy);
-    border-color: var(--color-bg-navy);
+    background-color: var(--brand-gold);
+    border-color: var(--brand-gold);
+    color: var(--brand-navy);
+    transform: translateY(-1px);
+  }
+
+  /* High-Contrast Jump Pills inside Navy Page Heroes */
+  :is(.gmh-mat-hero, .gmh-page-hero) .gmh-jump-pill {
+    background-color: rgba(255, 255, 255, 0.07);
+    border-color: rgba(229, 183, 59, 0.42);
     color: var(--color-text-inverse);
+  }
+
+  :is(.gmh-mat-hero, .gmh-page-hero) .gmh-jump-pill:hover {
+    background-color: var(--brand-gold);
+    border-color: var(--brand-gold);
+    color: var(--brand-navy);
   }
 }

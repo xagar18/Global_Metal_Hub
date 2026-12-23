@@ -243,6 +243,136 @@ function testProductHierarchyAndBuildIsolation(): void {
     monelK500PipeHtml.includes('BS 3074 NA18'),
     'Monel K500 Pipes must reference BS 3074 NA18 (not Monel 400 ASTM B165)',
   )
+
+  // Verify ALL 67 Aluminium pages adhere STRICTLY to the Exclusive Hindalco Reference Policy
+  const aluminiumMaterial = materials.find((m) => m.id === 'aluminium')
+  assert.ok(aluminiumMaterial, 'Aluminium material category missing')
+  const FORBIDDEN_ALUMINIUM_TOKENS = [
+    'Aluminum Association Teal Sheets',
+    'ASM Handbook',
+    'ASTM B209',
+    'ASTM B210',
+    'ASTM B211',
+    'ASTM B221',
+    'ASTM B241',
+    'ASTM B247',
+    'ASTM B308',
+    'ASTM B361',
+    'ASTM B557',
+    'ASTM B928',
+    'ANSI H35.2',
+    'UNS A9',
+  ]
+
+  const alPagePaths: string[] = [
+    path.join(DIST_DIR, 'products', 'aluminium', 'index.html'),
+  ]
+  for (const grade of aluminiumMaterial.grades) {
+    alPagePaths.push(
+      path.join(DIST_DIR, 'products', 'aluminium', grade.slug, 'index.html'),
+    )
+    for (const assignment of grade.availableProducts) {
+      const pt = productTypeById.get(assignment.productTypeId)!
+      alPagePaths.push(
+        path.join(
+          DIST_DIR,
+          'products',
+          'aluminium',
+          grade.slug,
+          pt.slug,
+          'index.html',
+        ),
+      )
+    }
+  }
+  assert.equal(alPagePaths.length, 67, 'Expected exactly 67 Aluminium pages (1 + 9 + 57)')
+
+  for (const alPath of alPagePaths) {
+    const html = fs.readFileSync(alPath, 'utf8')
+    const rel = path.relative(DIST_DIR, alPath)
+    assert.ok(
+      html.includes('id="hindalco-sources"') &&
+        html.includes('https://www.hindalco.com/'),
+      `Aluminium page ${rel} missing official Hindalco source references section`,
+    )
+    assert.ok(
+      html.includes('not Hindalco') ||
+        html.includes('<strong>not</strong> Hindalco'),
+      `Aluminium page ${rel} missing commercial independence disclosure`,
+    )
+    for (const token of FORBIDDEN_ALUMINIUM_TOKENS) {
+      assert.equal(
+        html.includes(token),
+        false,
+        `Aluminium page ${rel} leaked forbidden non-Hindalco token: "${token}"`,
+      )
+    }
+  }
+
+  // Spot-check Aluminium form-specific separation & exact Hindalco Hirakud DoP / DNV / IRS / Dedal / HAAL data
+  const al3003Sheet = fs.readFileSync(
+    path.join(DIST_DIR, 'products', 'aluminium', '3003', 'sheets', 'index.html'),
+    'utf8',
+  )
+  assert.ok(
+    al3003Sheet.includes('145 – 185 MPa') &&
+      al3003Sheet.includes('2T at 90°') &&
+      al3003Sheet.includes('AA3003-H14-(1.5 to 3.0)'),
+    'Aluminium 3003 Sheets must include verified Hindalco Hirakud-FRP DoP mechanical matrix',
+  )
+
+  const al3003Tube = fs.readFileSync(
+    path.join(DIST_DIR, 'products', 'aluminium', '3003', 'tubes', 'index.html'),
+    'utf8',
+  )
+  assert.ok(
+    al3003Tube.includes('EN 755-2') &&
+      al3003Tube.includes('1922-CPR-1901') &&
+      !al3003Tube.includes('AA3003-H14-(1.5 to 3.0)'),
+    'Aluminium 3003 Tubes must cite Renukoot EN 755-2 CPR and NEVER copy flat-rolled DoP sheet values',
+  )
+
+  const al5052Sheet = fs.readFileSync(
+    path.join(DIST_DIR, 'products', 'aluminium', '5052', 'sheets', 'index.html'),
+    'utf8',
+  )
+  assert.ok(
+    al5052Sheet.includes('210 – 260 MPa') &&
+      al5052Sheet.includes('AA5052-H32-(3.0 to 4.80)') &&
+      al5052Sheet.includes('0.15 – 0.20'),
+    'Aluminium 5052 Sheets must include all verified Hindalco Hirakud-FRP DoP tempers & thicknesses',
+  )
+
+  const al5083Plate = fs.readFileSync(
+    path.join(DIST_DIR, 'products', 'aluminium', '5083', 'plates', 'index.html'),
+    'utf8',
+  )
+  assert.ok(
+    al5083Plate.includes('275 – 350 MPa') &&
+      al5083Plate.includes('AMMM00002Z2') &&
+      al5083Plate.includes('2023WAQC025') &&
+      al5083Plate.includes('H321'),
+    'Aluminium 5083 Plates must show Hirakud DoPs plus DNV AMMM00002Z2 & IRS 2023WAQC025 marine approvals',
+  )
+
+  const al5083Pipe = fs.readFileSync(
+    path.join(DIST_DIR, 'products', 'aluminium', '5083', 'pipes', 'index.html'),
+    'utf8',
+  )
+  assert.ok(
+    !al5083Pipe.includes('AA5083-O-(1.50 to 3.0)'),
+    'Aluminium 5083 Pipes must NEVER inherit flat-rolled sheet/plate DoP rows',
+  )
+
+  const al6061Plate = fs.readFileSync(
+    path.join(DIST_DIR, 'products', 'aluminium', '6061', 'plates', 'index.html'),
+    'utf8',
+  )
+  assert.ok(
+    al6061Plate.includes('hindalcoalmex.com') &&
+      al6061Plate.includes('Verification Required from Hindalco TDS / MTC'),
+    'Aluminium 6061 Plates must cite HAAL slab/billet documentation and honest Hindalco TDS verification notice',
+  )
 }
 
 function testFrontendEnquiryValidation(): void {
@@ -401,8 +531,9 @@ async function testLiveStaticHttpServing(): Promise<void> {
         if (comingSoonEnabled) {
           assert.ok(
             homeHtml.includes('Our Website is Coming Soon') &&
-              homeHtml.includes('Access Main Website'),
-            'Root route "/" must serve the Coming Soon page with main site button when Coming Soon is enabled',
+              !homeHtml.includes('Access Main Website') &&
+              homeHtml.includes('sales@gmhmetal.com'),
+            'Root route "/" must serve the redesigned Coming Soon page without an Access Main Website button when Coming Soon is enabled',
           )
         } else {
           assert.ok(
@@ -415,9 +546,10 @@ async function testLiveStaticHttpServing(): Promise<void> {
         const csHtml = await resp.text()
         assert.ok(
           csHtml.includes('Our Website is Coming Soon') &&
-            csHtml.includes('Access Main Website') &&
-            csHtml.includes('href="/"'),
-          'Coming Soon route must remain available with main website access button',
+            !csHtml.includes('Access Main Website') &&
+            csHtml.includes('sales@gmhmetal.com') &&
+            csHtml.includes('27CBYPC3668K1ZW'),
+          'Coming Soon route must display the redesigned pre-launch portal without an Access Main Website button',
         )
       }
     }

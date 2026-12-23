@@ -68,11 +68,7 @@ export function CorporatePageHero({
                   {primaryCta && (
                     <Link
                       to={primaryCta.to}
-                      className={`gmh-btn ${
-                        primaryCta.variant === 'accent'
-                          ? 'gmh-btn--accent'
-                          : 'gmh-btn--primary'
-                      } gmh-btn--lg`}
+                      className="gmh-btn gmh-btn--primary gmh-btn--lg"
                     >
                       <span>{primaryCta.label}</span>
                       <ArrowRight size={16} aria-hidden="true" />
@@ -81,7 +77,7 @@ export function CorporatePageHero({
                   {secondaryCta && (
                     <Link
                       to={secondaryCta.to}
-                      className="gmh-btn gmh-btn--secondary gmh-btn--lg"
+                      className="gmh-btn gmh-btn--inverse gmh-btn--lg"
                     >
                       {secondaryCta.label}
                     </Link>

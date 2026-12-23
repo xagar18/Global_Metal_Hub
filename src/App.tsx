@@ -1,4 +1,4 @@
-import { useMemo, useState, useSyncExternalStore } from 'react'
+import { useMemo, useSyncExternalStore } from 'react'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router'
 import { SiteLayout } from './components/layout/SiteLayout.tsx'
 import { resolveRouteSeo } from './lib/seo/metadata.ts'
@@ -57,26 +57,13 @@ export function AppRoutes() {
   const location = useLocation()
   const comingSoonEnabled = isComingSoonEnabled()
   const comingSoonRoutePath = getComingSoonRoutePath()
-  const [dismissedInMemory, setDismissedInMemory] = useState(false)
   const dismissedInSession = useSyncExternalStore(
     subscribeComingSoonBypass,
     getComingSoonBypassSnapshot,
     getComingSoonBypassServerSnapshot,
   )
 
-  const handleAccessMainWebsite = () => {
-    setDismissedInMemory(true)
-    try {
-      window.sessionStorage.setItem(COMING_SOON_BYPASS_STORAGE_KEY, 'true')
-      window.dispatchEvent(new Event(COMING_SOON_CHANGE_EVENT))
-      window.scrollTo({ top: 0, behavior: 'instant' })
-    } catch {
-      // Ignore storage errors in restricted browser environments
-    }
-  }
-
-  const showComingSoonAtRoot =
-    comingSoonEnabled && !dismissedInMemory && !dismissedInSession
+  const showComingSoonAtRoot = comingSoonEnabled && !dismissedInSession
 
   const seo = useMemo(
     () => resolveRouteSeo(location.pathname),
@@ -91,7 +78,7 @@ export function AppRoutes() {
         path="/"
         element={
           showComingSoonAtRoot ? (
-            <ComingSoonPage onAccessMainWebsite={handleAccessMainWebsite} />
+            <ComingSoonPage />
           ) : (
             <SiteLayout>
               <HomePage />
@@ -101,12 +88,7 @@ export function AppRoutes() {
       />
 
       {/* Dedicated Coming Soon Route (Always Available on Demand) */}
-      <Route
-        path={comingSoonRoutePath}
-        element={
-          <ComingSoonPage onAccessMainWebsite={handleAccessMainWebsite} />
-        }
-      />
+      <Route path={comingSoonRoutePath} element={<ComingSoonPage />} />
 
       {/* Corporate, Informational & Quotation Routes */}
       <Route

@@ -27,6 +27,11 @@ export default defineConfig(({ isSsrBuild }) => ({
                   priority: 20,
                 },
                 {
+                  name: 'aluminium-technical',
+                  test: /src[\\/]data[\\/]materials[\\/]aluminium[\\/]/,
+                  priority: 16,
+                },
+                {
                   name: 'catalog-data',
                   test: /src[\\/]data[\\/](materials|product-types|navigation|site-config)[\\/]/,
                   priority: 15,

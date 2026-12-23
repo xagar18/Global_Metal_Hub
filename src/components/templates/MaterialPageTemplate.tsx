@@ -17,6 +17,7 @@ import {
   PRODUCTS_ROOT_PATH,
 } from '../../lib/catalog/queries.ts'
 import {
+  getMaterialAluminiumExtension,
   getMaterialTechnicalCoverage,
   getMaterialTechnicalProfile,
 } from '../../lib/technical/index.ts'
@@ -26,8 +27,11 @@ import { EnquiryCTA } from '../catalog/EnquiryCTA.tsx'
 import { GradeCard } from '../catalog/GradeCard.tsx'
 import { MaterialCard } from '../catalog/MaterialCard.tsx'
 import { ProductFormIcon } from '../catalog/ProductFormIcon.tsx'
+import { AluminiumGradeComparisonSection } from '../technical/AluminiumGradeComparisonSection.tsx'
+import { AluminiumTemperSection } from '../technical/AluminiumTemperSection.tsx'
 import { ApplicableStandardsSection } from '../technical/ApplicableStandardsSection.tsx'
 import { ApplicationsSection } from '../technical/ApplicationsSection.tsx'
+import { HindalcoSourceReferencesSection } from '../technical/HindalcoSourceReferencesSection.tsx'
 import { TechnicalFaqSection } from '../technical/TechnicalFaqSection.tsx'
 import { TechnicalInformationNotice } from '../technical/TechnicalInformationNotice.tsx'
 
@@ -53,6 +57,8 @@ export function MaterialPageTemplate({ material }: MaterialPageTemplateProps) {
   const productRange = getMaterialProductRange(material)
   const techProfile = getMaterialTechnicalProfile(material.id)
   const techCoverage = getMaterialTechnicalCoverage(material)
+  const alExt = getMaterialAluminiumExtension(material.id)
+  const isAluminiumHindalco = Boolean(alExt)
   const relatedMaterials = getRelatedMaterials(material.id, 4)
 
   const applicationsSet = new Set<string>()
@@ -87,19 +93,19 @@ export function MaterialPageTemplate({ material }: MaterialPageTemplateProps) {
               </h1>
               <p className="gmh-text-lead">{material.shortDescription}</p>
               <div className="gmh-page-hero__actions">
-                <a
-                  href="#available-grades"
-                  className="gmh-btn gmh-btn--primary gmh-btn--lg"
-                >
-                  <span>Explore Grades ({material.grades.length})</span>
-                  <ArrowRight size={16} aria-hidden="true" />
-                </a>
                 <Link
                   to={materialQuoteHref}
-                  className="gmh-btn gmh-btn--accent gmh-btn--lg"
+                  className="gmh-btn gmh-btn--primary gmh-btn--lg"
                 >
-                  Request a Quote
+                  <span>Request a Quote</span>
+                  <ArrowRight size={16} aria-hidden="true" />
                 </Link>
+                <a
+                  href="#available-grades"
+                  className="gmh-btn gmh-btn--inverse gmh-btn--lg"
+                >
+                  <span>Explore Grades ({material.grades.length})</span>
+                </a>
               </div>
             </div>
 
@@ -139,9 +145,13 @@ export function MaterialPageTemplate({ material }: MaterialPageTemplateProps) {
               <span className="gmh-facts-bar__value">{productRange.length}</span>
             </div>
             <div className="gmh-facts-bar__item">
-              <span className="gmh-facts-bar__label">Verified Grade Specs</span>
+              <span className="gmh-facts-bar__label">
+                {isAluminiumHindalco ? 'Exclusive Reference' : 'Verified Grade Specs'}
+              </span>
               <span className="gmh-facts-bar__value">
-                {techCoverage.verifiedChemicalCount} / {techCoverage.totalGrades}
+                {isAluminiumHindalco
+                  ? 'Hindalco (57 DoPs)'
+                  : `${techCoverage.verifiedChemicalCount} / ${techCoverage.totalGrades}`}
               </span>
             </div>
           </div>
@@ -156,6 +166,11 @@ export function MaterialPageTemplate({ material }: MaterialPageTemplateProps) {
             <a href="#available-grades" className="gmh-jump-pill">
               Grades ({material.grades.length})
             </a>
+            {alExt && alExt.applicableTempers.length > 0 && (
+              <a href="#aluminium-tempers" className="gmh-jump-pill">
+                Tempers ({alExt.applicableTempers.length})
+              </a>
+            )}
             <a href="#product-range" className="gmh-jump-pill">
               Product Forms ({productRange.length})
             </a>
@@ -167,9 +182,19 @@ export function MaterialPageTemplate({ material }: MaterialPageTemplateProps) {
             <a href="#applications" className="gmh-jump-pill">
               Applications
             </a>
+            {alExt && alExt.comparisons.length > 0 && (
+              <a href="#grade-comparisons" className="gmh-jump-pill">
+                Grade Comparisons
+              </a>
+            )}
             {techProfile && techProfile.faqs.length > 0 && (
               <a href="#technical-faqs" className="gmh-jump-pill">
                 Technical FAQs
+              </a>
+            )}
+            {alExt && alExt.sources.length > 0 && (
+              <a href="#hindalco-sources" className="gmh-jump-pill">
+                Hindalco Sources
               </a>
             )}
           </nav>
@@ -192,16 +217,29 @@ export function MaterialPageTemplate({ material }: MaterialPageTemplateProps) {
               <div className="gmh-prose">
                 <p>{techProfile?.technicalOverview ?? material.fullDescription}</p>
                 <p>{material.fullDescription}</p>
-                <p>
-                  Global Metal Hub operates as an industrial supplier, stockist,
-                  and exporter across {material.grades.length} catalogued{' '}
-                  {material.name.toLowerCase()}{' '}
-                  {material.grades.length === 1 ? 'grade' : 'grades'} and{' '}
-                  {totalGradeFormOfferings} grade-specific product-form pages,
-                  each backed by verified chemical composition, form-specific
-                  mechanical properties, physical data, and applicable
-                  international standards.
-                </p>
+                {isAluminiumHindalco ? (
+                  <p>
+                    Global Metal Hub operates independently as an industrial
+                    supplier, stockist, and exporter across{' '}
+                    {material.grades.length} catalogued aluminium grades and{' '}
+                    {totalGradeFormOfferings} grade-specific product-form pages.
+                    All Aluminium technical datasets on Global Metal Hub cite
+                    official Hindalco Industries Limited (hindalco.com) and
+                    Hindalco-Almex Aerospace Limited (hindalcoalmex.com)
+                    documentation exclusively.
+                  </p>
+                ) : (
+                  <p>
+                    Global Metal Hub operates as an industrial supplier, stockist,
+                    and exporter across {material.grades.length} catalogued{' '}
+                    {material.name.toLowerCase()}{' '}
+                    {material.grades.length === 1 ? 'grade' : 'grades'} and{' '}
+                    {totalGradeFormOfferings} grade-specific product-form pages,
+                    each backed by verified chemical composition, form-specific
+                    mechanical properties, physical data, and applicable
+                    international standards.
+                  </p>
+                )}
               </div>
             </div>
 
@@ -232,8 +270,16 @@ export function MaterialPageTemplate({ material }: MaterialPageTemplateProps) {
                   <dd>Supplier, Stockist &amp; Exporter</dd>
                 </div>
                 <div className="gmh-mat-overview-row">
-                  <dt>Documentation</dt>
-                  <dd>EN 10204 3.1 MTC on Request</dd>
+                  <dt>
+                    {isAluminiumHindalco
+                      ? 'Technical Reference'
+                      : 'Documentation'}
+                  </dt>
+                  <dd>
+                    {isAluminiumHindalco
+                      ? 'Hindalco (Exclusive)'
+                      : 'EN 10204 3.1 MTC on Request'}
+                  </dd>
                 </div>
               </dl>
               <Link
@@ -329,10 +375,9 @@ export function MaterialPageTemplate({ material }: MaterialPageTemplateProps) {
                 Explore {material.name} Grades
               </h2>
               <p className="gmh-section-head__lead">
-                Open any {material.name.toLowerCase()} grade below to view its
-                verified chemical composition, product-form mechanical
-                properties, physical properties, international standards, and
-                equivalents.
+                {isAluminiumHindalco
+                  ? 'Open any aluminium grade below to view Hindalco-verified mechanical data (where published), temper designations, applicable standards, product forms, grade comparisons, and official Hindalco source references.'
+                  : `Open any ${material.name.toLowerCase()} grade below to view its verified chemical composition, product-form mechanical properties, physical properties, international standards, and equivalents.`}
               </p>
             </div>
             <span className="gmh-badge gmh-badge--navy">
@@ -353,10 +398,38 @@ export function MaterialPageTemplate({ material }: MaterialPageTemplateProps) {
         </div>
       </section>
 
+      {/* 4b. ALUMINIUM TEMPER DESIGNATIONS (EXCLUSIVE HINDALCO REFERENCE) */}
+      {alExt && alExt.applicableTempers.length > 0 && (
+        <section
+          id="aluminium-tempers"
+          className="gmh-section gmh-section--grey gmh-section--bordered-top gmh-section--bordered-bottom"
+          aria-labelledby="mat-tempers-heading"
+        >
+          <div className="gmh-container gmh-container--wide gmh-stack gmh-stack--lg">
+            <div className="gmh-section-head" style={{ marginBottom: 0 }}>
+              <span className="gmh-eyebrow">Aluminium Temper System</span>
+              <h2 id="mat-tempers-heading" className="gmh-section-head__title">
+                Hindalco-Documented Aluminium Temper Designations
+              </h2>
+              <p className="gmh-section-head__lead">
+                Temper designations verified across official Hindalco Hirakud-FRP
+                Declarations of Performance, DNV &amp; IRS marine approvals, BIS
+                IS 733:1983 licence, and Hindalco industry documentation.
+              </p>
+            </div>
+
+            <AluminiumTemperSection
+              subjectName={material.name}
+              tempers={alExt.applicableTempers}
+            />
+          </div>
+        </section>
+      )}
+
       {/* 5. PRODUCT RANGE BY FORM */}
       <section
         id="product-range"
-        className="gmh-section gmh-section--grey gmh-section--bordered-top gmh-section--bordered-bottom"
+        className="gmh-section gmh-section--gold-soft"
         aria-labelledby="product-range-heading"
       >
         <div className="gmh-container gmh-container--wide">
@@ -522,6 +595,15 @@ export function MaterialPageTemplate({ material }: MaterialPageTemplateProps) {
         </div>
       </section>
 
+      {/* 7b. ALUMINIUM GRADE COMPARISONS (HINDALCO REFERENCE) */}
+      {alExt && alExt.comparisons.length > 0 && (
+        <AluminiumGradeComparisonSection
+          comparisons={alExt.comparisons}
+          headingId="mat-al-comparisons-heading"
+          title="Aluminium Grade Comparison Tables (Hindalco Reference)"
+        />
+      )}
+
       {/* 8. TECHNICAL FAQS */}
       {techProfile && techProfile.faqs.length > 0 && (
         <TechnicalFaqSection
@@ -575,10 +657,19 @@ export function MaterialPageTemplate({ material }: MaterialPageTemplateProps) {
         </section>
       )}
 
+      {/* 9b. OFFICIAL HINDALCO SOURCE REFERENCES (ALUMINIUM ONLY) */}
+      {alExt && alExt.sources.length > 0 && (
+        <HindalcoSourceReferencesSection
+          subjectName={material.name}
+          sources={alExt.sources}
+        />
+      )}
+
       {/* 10. TECHNICAL INFORMATION NOTICE */}
       <TechnicalInformationNotice
         subjectName={material.name}
         quoteHref={materialQuoteHref}
+        isAluminiumHindalco={isAluminiumHindalco}
       />
 
       {/* 11. ENQUIRY CTA */}

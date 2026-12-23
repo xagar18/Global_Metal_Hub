@@ -310,71 +310,7 @@ export const MATERIAL_CATEGORY_PROFILES: Readonly<
     ],
   },
 
-  aluminium: {
-    materialId: 'aluminium',
-    technicalOverview:
-      'Wrought aluminium alloys deliver approximately one-third the density of steel (~2.66–2.81 g/cm³), high thermal and electrical conductivity, natural oxide corrosion protection, and versatile forming/machining/extrusion behaviour across 1xxx, 2xxx, 3xxx, 5xxx, 6xxx, and 7xxx alloy series.',
-    metallurgicalFamilies: [
-      {
-        name: 'Non-Heat-Treatable Commercially Pure & Al-Mn / Al-Mg Series (1xxx, 3xxx, 5xxx)',
-        grades: ['Aluminium 1100', 'Aluminium 3003', 'Aluminium 5052', 'Aluminium 5083'],
-        summary:
-          'Strengthened by strain hardening (-H tempers); excel in chemical handling, deep drawing, cryogenic tanks, and marine hulls (5052/5083) with high weldability.',
-      },
-      {
-        name: 'Heat-Treatable Al-Mg-Si Structural Series (6xxx)',
-        grades: ['Aluminium 6061', 'Aluminium 6063', 'Aluminium 6082'],
-        summary:
-          'Precipitation-hardenable (-T5/-T6/-T651 tempers) balancing structural strength, extrudability, anodizing appearance (6063), weldability, and corrosion resistance.',
-      },
-      {
-        name: 'High-Strength Aerospace Al-Cu & Al-Zn Series (2xxx & 7xxx)',
-        grades: ['Aluminium 2024', 'Aluminium 7075'],
-        summary:
-          'Peak strength-to-weight alloys (up to 540+ MPa tensile in 7075-T6) engineered for machined structural components, tooling, and aerospace hardware.',
-      },
-    ],
-    keyCharacteristics: [
-      'Low density (2.66–2.81 g/cm³) enabling substantial weight reduction versus ferrous alloys',
-      'Retains full impact toughness down to cryogenic LNG temperatures without brittle transition',
-      'Wide temper control (-O annealed, -H strain hardened, -T solution heat-treated & aged) tailored per product form',
-      'High thermal conductivity (117–222 W/m·K across grades) and non-sparking, non-magnetic properties',
-    ],
-    selectionConsiderations: [
-      'Always specify BOTH alloy grade and temper (e.g., 6061-T651, 5083-H116, 5052-H32, 7075-T651) because mechanical properties depend critically on temper.',
-      '2024 and 7075 have poor fusion weldability and lower marine corrosion resistance than 5052/5083/6061—use mechanical fastening and anodizing/priming where appropriate.',
-      'Avoid sustained exposure of high-Mg 5083 (> 3.5% Mg) above ~65 °C to prevent sensitization.',
-    ],
-    governingStandards: [
-      { code: 'ASTM B209 / ASTM B928 / EN 485-2', organization: 'ASTM / CEN', category: 'product', title: 'Wrought Aluminum Sheet, Plate & Marine-Grade 5xxx Plate Specifications' },
-      { code: 'ASTM B221 / B211 / B241 / B210 / EN 755-2', organization: 'ASTM / CEN', category: 'product', title: 'Extruded & Cold-Finished Bars, Seamless Pipe/Tube, and Structural Profiles' },
-      { code: 'ASTM B361 / ASTM B247 / ASTM B308', organization: 'ASTM', category: 'product', title: 'Wrought Welding Fittings, Forged Flanges, and Standard Structural Shapes' },
-      { code: 'EN 573-3 / ANSI H35.2 / ASTM B557 / ASTM G66–G67', organization: 'CEN / ANSI / ASTM', category: 'testing', title: 'Chemical Composition, Mill Tolerances, Tensile Testing & Marine Exfoliation Testing' },
-    ],
-    typicalSurfaceFinishes: [
-      'Standard Mill Finish (sheet, plate, extrusions)',
-      'PVC Protective Film for clean sheet/plate fabrication',
-      'Clear, Architectural, or Hard Anodizing & Brushed Finish (coordinated on enquiry)',
-    ],
-    inspectionAndDocumentation: [
-      'EN 10204 3.1 Mill Test Certificate certifying alloy chemistry, temper, tensile/yield/elongation, and lot traceability',
-      'ASTM G66 (ASSET) and ASTM G67 (NAMLT) marine corrosion test certificates for 5083-H116/H321 where ordered',
-    ],
-    faqs: [
-      {
-        id: 'mat-al-1',
-        question: 'How do Aluminium 6061, 6082, and 6063 compare?',
-        answer:
-          '6061-T6 and 6082-T6 are medium-to-high strength structural alloys (6082 is the primary European EN AW-6082 counterpart with higher Mn for fine grain control), whereas 6063-T5/T6 is lower in strength but extrudes easily into intricate thin-walled profiles with a superior decorative anodizing finish.',
-      },
-      {
-        id: 'mat-al-2',
-        question: 'Why must I specify the temper (such as T6, H32, or H116) when requesting an aluminium quote?',
-        answer:
-          'Aluminium mechanical properties change dramatically by temper—for example, 6061-O has a maximum tensile strength around 125 MPa while 6061-T6 requires at least 290 MPa in ASTM B209 plate. Specifying alloy, temper, and governing standard (ASTM vs EN) ensures exact supply alignment.',
-      },
-    ],
-  },
+  /* Aluminium material profile lives exclusively in src/data/materials/aluminium/grades.ts (Hindalco Reference) */
 
   brass: {
     materialId: 'brass',

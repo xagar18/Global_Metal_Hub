@@ -121,7 +121,7 @@ export function AboutPage() {
 
       {/* Data-Driven Portfolio Overview */}
       <section
-        className="gmh-section gmh-section--grey gmh-section--bordered-top gmh-section--bordered-bottom"
+        className="gmh-section gmh-section--gold-soft"
         aria-labelledby="about-portfolio-heading"
       >
         <div className="gmh-container gmh-container--wide">

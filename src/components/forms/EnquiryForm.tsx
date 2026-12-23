@@ -910,7 +910,7 @@ export function EnquiryForm({
                   />
                   <label
                     htmlFor={`${idPrefix}-file`}
-                    className="gmh-btn gmh-btn--secondary gmh-btn--sm"
+                    className="gmh-btn gmh-btn--outline gmh-btn--sm"
                   >
                     <Paperclip size={14} aria-hidden="true" />
                     <span>
@@ -955,7 +955,7 @@ export function EnquiryForm({
             <div className="gmh-cluster">
               <button
                 type="submit"
-                className="gmh-btn gmh-btn--accent gmh-btn--lg"
+                className="gmh-btn gmh-btn--primary gmh-btn--lg"
                 disabled={isSubmitting}
                 aria-busy={isSubmitting}
               >

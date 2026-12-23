@@ -109,7 +109,7 @@ export function QualityPage() {
 
       {/* International Material Standards */}
       <section
-        className="gmh-section gmh-section--grey gmh-section--bordered-top gmh-section--bordered-bottom"
+        className="gmh-section gmh-section--gold-soft"
         aria-labelledby="quality-standards-heading"
       >
         <div className="gmh-container gmh-container--wide gmh-stack gmh-stack--lg">

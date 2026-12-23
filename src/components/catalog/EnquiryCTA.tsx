@@ -65,7 +65,7 @@ export function EnquiryCTA({
             <div className="gmh-cta__actions">
               <Link
                 to={primaryCtaTo}
-                className={`gmh-btn ${isNavy ? 'gmh-btn--accent' : 'gmh-btn--primary'} gmh-btn--lg`}
+                className="gmh-btn gmh-btn--primary gmh-btn--lg"
               >
                 <span>{primaryCtaLabel}</span>
                 <ArrowRight size={16} aria-hidden="true" />
@@ -79,7 +79,7 @@ export function EnquiryCTA({
               </a>
               <a
                 href={site.contact.phoneHref}
-                className={`gmh-btn ${isNavy ? 'gmh-btn--inverse' : 'gmh-btn--ghost'} gmh-btn--lg`}
+                className={`gmh-btn ${isNavy ? 'gmh-btn--ghost' : 'gmh-btn--outline'} gmh-btn--lg`}
               >
                 <Phone size={16} aria-hidden="true" />
                 <span>{site.contact.phoneDisplay}</span>

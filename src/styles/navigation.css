@@ -1,20 +1,21 @@
 /* ==========================================================================
    GLOBAL METAL HUB — CORPORATE HEADER, MULTI-COLUMN MEGA-MENU & MOBILE NAV
-   - 3-zone sticky desktop header (Logo | 7 Primary Links | Request a Quote)
-   - Wide 5-column data-driven Products mega-menu (material & grade discovery)
-   - Dedicated mobile slide-in drawer with Back-navigation Products drill-down
-   - Pure CSS transitions with full prefers-reduced-motion & keyboard support
+   Updated Brand Composition:
+     - Navy (#001848) top utility bar with bold Gold (#D4A017) trim
+     - Clean White sticky header with Gold active/hover indicators & Gold CTA
+     - 5-column Mega-Menu with Gold structural headers & Navy+Gold footer bar
+     - Mobile slide-in drawer with Gold accents & accessible touch targets
    ========================================================================== */
 
 @layer navigation {
   /* ------------------------------------------------------------------------
-     1. TOP CORPORATE UTILITY BAR (Desktop Only)
+     1. TOP CORPORATE UTILITY BAR (Desktop Only — Navy + Gold Structural Trim)
      ------------------------------------------------------------------------ */
   .gmh-topbar {
     display: none;
     background-color: var(--color-bg-navy);
     color: var(--color-text-inverse-secondary);
-    border-bottom: 1px solid var(--color-border-inverse);
+    border-bottom: 2px solid var(--brand-gold);
     font-size: var(--text-xs);
   }
 
@@ -38,6 +39,11 @@
     gap: var(--space-4);
   }
 
+  .gmh-topbar__group strong {
+    color: var(--brand-gold-bright);
+    font-weight: var(--weight-semibold);
+  }
+
   .gmh-topbar__item {
     display: inline-flex;
     align-items: center;
@@ -47,8 +53,13 @@
     transition: color var(--duration-fast) var(--ease-standard);
   }
 
+  .gmh-topbar__item svg {
+    color: var(--brand-gold-bright);
+    flex-shrink: 0;
+  }
+
   .gmh-topbar__item:hover {
-    color: var(--color-text-inverse);
+    color: var(--brand-gold-bright);
   }
 
   .gmh-topbar__sep {
@@ -73,7 +84,7 @@
   }
 
   .gmh-header.is-scrolled {
-    border-bottom-color: var(--color-border-strong);
+    border-bottom-color: var(--brand-gold);
     box-shadow: var(--shadow-header);
   }
 
@@ -92,7 +103,6 @@
       gap: var(--space-5);
     }
 
-    /* Subtle 6px refinement on scroll — avoids jarring layout shift */
     .gmh-header.is-scrolled .gmh-header__inner {
       height: 4.375rem;
     }
@@ -161,15 +171,14 @@
     display: none;
     font-family: var(--font-body);
     font-size: 0.625rem;
-    font-weight: var(--weight-semibold);
+    font-weight: var(--weight-bold);
     letter-spacing: 0.15em;
     line-height: var(--leading-none);
-    color: var(--color-text-muted);
+    color: var(--color-text-accent);
     text-transform: uppercase;
     white-space: nowrap;
   }
 
-  /* Compact brand wordmark on narrow desktop (1024–1199px) so all 7 links breathe cleanly */
   @media (min-width: 1024px) and (max-width: 1199px) {
     .gmh-brand__name-full {
       display: none;
@@ -193,7 +202,6 @@
     }
   }
 
-  /* Ultra-compact mobile (< 420px): keep emblem + concise wordmark beside CTA + menu */
   @media (max-width: 419px) {
     .gmh-brand {
       gap: var(--space-2);
@@ -216,7 +224,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. CENTER PRIMARY DESKTOP NAVIGATION (7 Clean Links)
+     3. CENTER PRIMARY DESKTOP NAVIGATION (Navy Typography + Gold Active State)
      ------------------------------------------------------------------------ */
   .gmh-nav {
     display: none;
@@ -256,14 +264,16 @@
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    padding: 0 0.55rem;
+    padding: 0 0.6rem;
     font-family: var(--font-body);
     font-size: 0.8125rem;
-    font-weight: var(--weight-medium);
-    color: var(--color-text-primary);
+    font-weight: var(--weight-semibold);
+    color: var(--color-text-heading);
     text-decoration: none;
     white-space: nowrap;
-    transition: color var(--duration-fast) var(--ease-standard);
+    transition:
+      color var(--duration-fast) var(--ease-standard),
+      background-color var(--duration-fast) var(--ease-standard);
   }
 
   @media (min-width: 1280px) {
@@ -277,11 +287,11 @@
   .gmh-nav-link::after {
     content: '';
     position: absolute;
-    left: 0.55rem;
-    right: 0.55rem;
+    left: 0.5rem;
+    right: 0.5rem;
     bottom: 0;
-    height: 2px;
-    background-color: var(--color-border-accent);
+    height: 3px;
+    background: var(--gradient-gold-bar);
     transform: scaleX(0);
     transform-origin: left center;
     transition: transform var(--duration-fast) var(--ease-out);
@@ -289,16 +299,21 @@
 
   @media (min-width: 1280px) {
     .gmh-nav-link::after {
-      left: 0.85rem;
-      right: 0.85rem;
+      left: 0.75rem;
+      right: 0.75rem;
     }
   }
 
-  .gmh-nav-link:hover,
+  .gmh-nav-link:hover {
+    color: var(--color-text-accent);
+    background-color: var(--color-bg-gold-soft);
+  }
+
   .gmh-nav-link[aria-expanded='true'],
   .gmh-nav-link[aria-current='page'],
   .gmh-nav-link.is-active {
     color: var(--color-text-heading);
+    background-color: var(--color-bg-gold-soft);
   }
 
   .gmh-nav-link:hover::after,
@@ -311,16 +326,16 @@
   .gmh-nav-link__chevron {
     width: 0.875rem;
     height: 0.875rem;
-    color: var(--color-text-muted);
+    color: var(--brand-gold-hover);
     transition: transform var(--duration-fast) var(--ease-standard);
   }
 
   .gmh-nav-link[aria-expanded='true'] .gmh-nav-link__chevron {
     transform: rotate(180deg);
-    color: var(--color-text-heading);
+    color: var(--brand-gold-active);
   }
 
-  /* Right Action Cluster (Desktop & Mobile CTA + Hamburger) */
+  /* Right Action Cluster */
   .gmh-header__right {
     display: flex;
     align-items: center;
@@ -335,7 +350,7 @@
   .gmh-header__cta-mobile {
     display: inline-flex;
     min-height: 2.5rem;
-    padding: 0 0.6875rem;
+    padding: 0 0.75rem;
     font-size: var(--text-xs);
     white-space: nowrap;
   }
@@ -352,8 +367,6 @@
 
   /* ------------------------------------------------------------------------
      4. WIDE MULTI-COLUMN PRODUCTS MEGA-MENU (Desktop Only)
-     Focused strictly on Material Category & Grade discovery.
-     Includes hover bridge pseudo-element to prevent diagonal flicker.
      ------------------------------------------------------------------------ */
   .gmh-megamenu {
     display: none;
@@ -368,8 +381,8 @@
       right: 0;
       z-index: var(--z-dropdown);
       background-color: var(--color-bg-surface);
-      border-top: 2px solid var(--color-border-navy);
-      border-bottom: 1px solid var(--color-border-strong);
+      border-top: 3px solid var(--brand-gold);
+      border-bottom: 2px solid var(--brand-navy);
       box-shadow: var(--shadow-dropdown);
       opacity: 0;
       visibility: hidden;
@@ -381,7 +394,6 @@
         visibility var(--duration-fast);
     }
 
-    /* Invisible hover bridge between header bottom and mega-menu */
     .gmh-megamenu::before {
       content: '';
       position: absolute;
@@ -412,6 +424,7 @@
     padding-block: var(--space-6);
     gap: var(--space-6) 0;
     max-height: min(36rem, calc(100svh - var(--header-height-desktop) - 5.5rem));
+    overflow-x: hidden;
     overflow-y: auto;
   }
 
@@ -428,14 +441,15 @@
     gap: var(--space-5);
     padding-inline: var(--space-5);
     border-right: 1px solid var(--color-border-subtle);
+    min-width: 0;
   }
 
   .gmh-megamenu__col:first-child {
-    padding-left: 0;
+    padding-left: var(--space-2);
   }
 
   .gmh-megamenu__col:last-child {
-    padding-right: 0;
+    padding-right: var(--space-2);
     border-right: none;
   }
 
@@ -447,7 +461,7 @@
     text-transform: uppercase;
     color: var(--color-text-heading);
     padding-bottom: var(--space-2);
-    border-bottom: 2px solid var(--color-border-accent);
+    border-bottom: 2px solid var(--brand-gold);
   }
 
   .gmh-megamenu__material {
@@ -475,9 +489,9 @@
   }
 
   .gmh-megamenu__material-link:hover {
-    color: var(--brand-navy-soft);
+    color: var(--color-text-accent);
     text-decoration: underline;
-    text-decoration-color: var(--color-border-accent);
+    text-decoration-color: var(--brand-gold);
     text-underline-offset: 0.2em;
   }
 
@@ -505,9 +519,9 @@
   }
 
   .gmh-megamenu__grade-link:hover {
-    background-color: var(--color-bg-subtle);
+    background-color: var(--color-bg-gold-soft);
     color: var(--color-text-heading);
-    font-weight: var(--weight-medium);
+    font-weight: var(--weight-semibold);
   }
 
   .gmh-megamenu__view-all {
@@ -516,7 +530,7 @@
     gap: var(--space-1);
     margin-top: var(--space-1);
     font-size: var(--text-xs);
-    font-weight: var(--weight-semibold);
+    font-weight: var(--weight-bold);
     color: var(--color-text-accent);
     text-decoration: none;
     transition: color var(--duration-instant) var(--ease-standard);
@@ -525,10 +539,10 @@
   .gmh-megamenu__view-all:hover {
     color: var(--color-text-heading);
     text-decoration: underline;
+    text-decoration-color: var(--brand-gold);
     text-underline-offset: 0.2em;
   }
 
-  /* Compact "Other Materials" Column (Non-Ferrous, Nickel & Superalloys, Titanium) */
   .gmh-megamenu__compact-list {
     display: flex;
     flex-direction: column;
@@ -546,7 +560,7 @@
   }
 
   .gmh-megamenu__compact-item:hover {
-    background-color: var(--color-bg-subtle);
+    background-color: var(--color-bg-gold-soft);
   }
 
   .gmh-megamenu__compact-grades {
@@ -562,23 +576,29 @@
   }
 
   .gmh-megamenu__compact-grade:hover {
-    color: var(--color-text-heading);
+    color: var(--color-text-accent);
     text-decoration: underline;
-    text-decoration-color: var(--color-border-accent);
+    text-decoration-color: var(--brand-gold);
   }
 
   .gmh-megamenu__count {
     font-family: var(--font-mono);
     font-size: var(--text-2xs);
-    color: var(--color-text-muted);
+    font-weight: var(--weight-semibold);
+    color: var(--brand-navy);
+    background-color: var(--brand-gold-soft);
+    border: 1px solid var(--color-border-gold-subtle);
+    border-radius: var(--radius-xs);
+    padding: 0.08rem 0.38rem;
     white-space: nowrap;
   }
 
-  /* Mega-Menu Bottom Utility Bar */
+  /* Mega-Menu Bottom Utility Bar (Executive Navy + Gold Anchor) */
   .gmh-megamenu__bar {
-    background-color: var(--color-bg-subtle);
-    border-top: 1px solid var(--color-border-default);
+    background-color: var(--color-bg-navy);
+    border-top: 2px solid var(--brand-gold);
     padding-block: var(--space-3);
+    color: var(--color-text-inverse-secondary);
   }
 
   .gmh-megamenu__bar-inner {
@@ -590,17 +610,29 @@
 
   .gmh-megamenu__bar-meta {
     font-size: var(--text-xs);
-    color: var(--color-text-secondary);
+    color: var(--color-text-inverse-secondary);
   }
 
   .gmh-megamenu__bar-meta strong {
-    color: var(--color-text-heading);
+    color: var(--brand-gold-bright);
   }
 
   .gmh-megamenu__bar-actions {
     display: flex;
     align-items: center;
-    gap: var(--space-4);
+    gap: var(--space-5);
+  }
+
+  .gmh-megamenu__bar .gmh-link--arrow {
+    color: var(--color-text-inverse);
+  }
+
+  .gmh-megamenu__bar .gmh-link--arrow svg {
+    color: var(--brand-gold-bright);
+  }
+
+  .gmh-megamenu__bar .gmh-link--arrow:hover {
+    color: var(--brand-gold-bright);
   }
 
   /* ------------------------------------------------------------------------
@@ -612,7 +644,7 @@
     justify-content: center;
     width: 2.75rem;
     height: 2.75rem;
-    border: 1px solid var(--color-border-default);
+    border: 1.5px solid var(--color-border-default);
     border-radius: var(--radius-xs);
     color: var(--color-text-heading);
     background-color: var(--color-bg-surface);
@@ -622,8 +654,8 @@
   }
 
   .gmh-mobile-toggle:hover {
-    background-color: var(--color-bg-subtle);
-    border-color: var(--color-border-navy);
+    background-color: var(--color-bg-gold-soft);
+    border-color: var(--brand-gold);
   }
 
   @media (min-width: 1024px) {
@@ -659,7 +691,7 @@
     z-index: var(--z-drawer);
     width: min(25rem, 100vw);
     background-color: var(--color-bg-surface);
-    border-left: 1px solid var(--color-border-default);
+    border-left: 3px solid var(--brand-gold);
     box-shadow: var(--shadow-drawer);
     display: flex;
     flex-direction: column;
@@ -685,7 +717,9 @@
   .gmh-mobile-drawer__head {
     height: var(--header-height-mobile);
     padding: 0 var(--space-5);
-    border-bottom: 1px solid var(--color-border-default);
+    background-color: var(--color-bg-navy);
+    color: var(--color-text-inverse);
+    border-bottom: 2px solid var(--brand-gold);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -693,13 +727,24 @@
     flex-shrink: 0;
   }
 
+  .gmh-mobile-drawer__head .gmh-mobile-toggle {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(229, 183, 59, 0.55);
+    color: var(--brand-white);
+  }
+
+  .gmh-mobile-drawer__head .gmh-mobile-toggle:hover {
+    background-color: rgba(212, 160, 23, 0.22);
+    border-color: var(--brand-gold-bright);
+  }
+
   .gmh-mobile-drawer__title {
     font-family: var(--font-display);
     font-size: var(--text-sm);
     font-weight: var(--weight-bold);
-    letter-spacing: 0.08em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--color-text-heading);
+    color: var(--brand-gold-bright);
   }
 
   .gmh-mobile-drawer__back {
@@ -711,7 +756,11 @@
     font-family: var(--font-display);
     font-size: var(--text-sm);
     font-weight: var(--weight-semibold);
-    color: var(--color-text-heading);
+    color: var(--brand-white);
+  }
+
+  .gmh-mobile-drawer__back svg {
+    color: var(--brand-gold-bright);
   }
 
   .gmh-mobile-drawer__body {
@@ -757,14 +806,14 @@
     align-items: center;
     gap: var(--space-2);
     font-size: var(--text-xs);
-    font-weight: var(--weight-medium);
-    color: var(--color-text-muted);
+    font-weight: var(--weight-semibold);
+    color: var(--color-text-accent);
   }
 
   .gmh-mobile-accordion__chevron {
     width: 1.0625rem;
     height: 1.0625rem;
-    color: var(--color-text-muted);
+    color: var(--brand-gold-hover);
     flex-shrink: 0;
     transition: transform var(--duration-fast) var(--ease-standard);
   }
@@ -778,7 +827,7 @@
   .gmh-mobile-accordion__panel {
     display: none;
     padding: var(--space-1) 0 var(--space-3) var(--space-4);
-    border-left: 2px solid var(--color-border-accent);
+    border-left: 2.5px solid var(--brand-gold);
     margin-bottom: var(--space-2);
   }
 
@@ -803,14 +852,15 @@
   }
 
   .gmh-mobile-accordion__sublink:hover {
-    background-color: var(--color-bg-subtle);
+    background-color: var(--color-bg-gold-soft);
     color: var(--color-text-heading);
   }
 
   .gmh-mobile-accordion__sublink--all {
-    font-weight: var(--weight-semibold);
+    font-weight: var(--weight-bold);
     color: var(--color-text-heading);
-    background-color: var(--color-bg-subtle);
+    background-color: var(--color-bg-gold-soft);
+    border: 1px solid var(--color-border-gold-subtle);
     margin-bottom: var(--space-1);
   }
 
@@ -820,13 +870,13 @@
     font-weight: var(--weight-bold);
     letter-spacing: var(--tracking-eyebrow);
     text-transform: uppercase;
-    color: var(--color-text-muted);
+    color: var(--color-text-accent);
   }
 
   .gmh-mobile-drawer__footer {
     padding: var(--space-4) var(--space-5);
-    border-top: 1px solid var(--color-border-default);
-    background-color: var(--color-bg-subtle);
+    border-top: 2px solid var(--brand-gold);
+    background-color: var(--color-bg-gold-soft);
     display: flex;
     flex-direction: column;
     gap: var(--space-3);

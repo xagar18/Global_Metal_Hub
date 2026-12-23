@@ -55,13 +55,6 @@ const STD_ASTM_E8: CategorizedStandardReference = {
   title: 'Tension Testing of Metallic Materials',
 }
 
-const STD_ASTM_B557: CategorizedStandardReference = {
-  code: 'ASTM B557',
-  organization: 'ASTM',
-  category: 'testing',
-  title: 'Tension Testing Wrought and Cast Aluminum- and Magnesium-Alloy Products',
-}
-
 const STD_ASME_B36_19M: CategorizedStandardReference = {
   code: 'ASME B36.19M',
   organization: 'ASME',
@@ -1043,133 +1036,9 @@ export const MATERIAL_STANDARDS: Readonly<Record<string, GradeStandardsSpec>> = 
   },
 
   /* ========================================================================
-     6. ALUMINIUM (9 Grades)
+     6. ALUMINIUM (9 Grades) — Maintained Exclusively in:
+        src/data/materials/aluminium/technical-standards.ts (Hindalco Reference)
      ======================================================================== */
-  'al-1100': {
-    gradeId: 'al-1100',
-    unsNumber: 'UNS A91100',
-    standards: [
-      { code: 'ASTM B209/B209M (Alloy 1100)', organization: 'ASTM', category: 'product', title: 'Aluminum and Aluminum-Alloy Sheet and Plate', appliesToForms: ['sheet', 'plate', 'coil', 'circle'] },
-      { code: 'ASTM B211/B211M (Alloy 1100)', organization: 'ASTM', category: 'product', title: 'Aluminum and Aluminum-Alloy Rolled or Cold-Finished Bar, Rod, and Wire', appliesToForms: ['round-bar', 'wire'] },
-      { code: 'EN 573-3 & EN 485-2 (EN AW-1100)', organization: 'CEN (EN)', category: 'material', title: 'Chemical Composition (EN 573-3) and Mechanical Properties of Sheet/Plate (EN 485-2)' },
-      { code: 'ANSI H35.2 / EN 485-4', organization: 'ANSI / CEN', category: 'dimensional', title: 'Dimensional Tolerances for Aluminum Mill Products', appliesToForms: ['sheet', 'plate', 'coil', 'circle', 'round-bar'] },
-      STD_ASTM_B557,
-      STD_EN_10204,
-    ],
-  },
-
-  'al-2024': {
-    gradeId: 'al-2024',
-    unsNumber: 'UNS A92024',
-    standards: [
-      { code: 'ASTM B209/B209M (Alloy 2024)', organization: 'ASTM', category: 'product', title: 'Aluminum-Alloy Sheet and Plate (Bare & Alclad)', appliesToForms: ['plate', 'sheet'] },
-      { code: 'ASTM B211/B211M & ASTM B221 (Alloy 2024)', organization: 'ASTM', category: 'product', title: 'Rolled/Cold-Finished (B211) and Extruded (B221) Aluminum-Alloy Bars', appliesToForms: ['round-bar', 'flat-bar'] },
-      { code: 'ASTM B210/B210M (Alloy 2024)', organization: 'ASTM', category: 'product', title: 'Aluminum-Alloy Drawn Seamless Tubes', appliesToForms: ['tube'] },
-      { code: 'AMS 4037 / AMS-QQ-A-250/4 (Aerospace Reference)', organization: 'SAE AMS', category: 'material', title: 'Aerospace Sheet & Plate Specification (confirmed per order)', appliesToForms: ['plate', 'sheet'] },
-      { code: 'EN 573-3 & EN 485-2 (EN AW-2024)', organization: 'CEN (EN)', category: 'material', title: 'European Wrought Aluminium Alloy Composition & Mechanical Delivery Standard' },
-      { code: 'ANSI H35.2', organization: 'ANSI', category: 'dimensional', title: 'Dimensional Tolerances for Aluminum Mill Products' },
-      STD_ASTM_B557,
-      STD_EN_10204,
-    ],
-  },
-
-  'al-3003': {
-    gradeId: 'al-3003',
-    unsNumber: 'UNS A93003',
-    standards: [
-      { code: 'ASTM B209/B209M (Alloy 3003)', organization: 'ASTM', category: 'product', title: 'Aluminum and Aluminum-Alloy Sheet and Plate', appliesToForms: ['sheet', 'plate', 'coil', 'circle'] },
-      { code: 'ASTM B210/B210M & ASTM B234 (Alloy 3003)', organization: 'ASTM', category: 'product', title: 'Drawn Seamless Aluminum-Alloy Tubes for General & Heat-Exchanger Service', appliesToForms: ['tube'] },
-      { code: 'EN 573-3 & EN 485-2 (EN AW-3003)', organization: 'CEN (EN)', category: 'material', title: 'European Wrought Aluminium Composition & Sheet/Plate Requirements' },
-      { code: 'ANSI H35.2 / EN 485-4', organization: 'ANSI / CEN', category: 'dimensional', title: 'Dimensional Tolerances for Aluminum Mill Products' },
-      STD_ASTM_B557,
-      STD_EN_10204,
-    ],
-  },
-
-  'al-5052': {
-    gradeId: 'al-5052',
-    unsNumber: 'UNS A95052',
-    standards: [
-      { code: 'ASTM B209/B209M (Alloy 5052)', organization: 'ASTM', category: 'product', title: 'Aluminum and Aluminum-Alloy Sheet and Plate', appliesToForms: ['sheet', 'plate', 'coil', 'circle'] },
-      { code: 'EN 573-3 & EN 485-2 (EN AW-5052)', organization: 'CEN (EN)', category: 'material', title: 'European Wrought Aluminium Composition & Sheet/Plate Requirements' },
-      { code: 'ANSI H35.2 / EN 485-4', organization: 'ANSI / CEN', category: 'dimensional', title: 'Dimensional Tolerances for Aluminum Sheet, Plate, and Strip' },
-      STD_ASTM_B557,
-      STD_EN_10204,
-    ],
-  },
-
-  'al-5083': {
-    gradeId: 'al-5083',
-    unsNumber: 'UNS A95083',
-    standards: [
-      { code: 'ASTM B928/B928M & ASTM B209 (Alloy 5083)', organization: 'ASTM', category: 'product', title: 'High Magnesium Aluminum-Alloy Sheet and Plate for Marine Service (H116 / H321)', appliesToForms: ['plate', 'sheet'] },
-      { code: 'ASTM B221/B221M (Alloy 5083)', organization: 'ASTM', category: 'product', title: 'Aluminum-Alloy Extruded Bars, Rods, Profiles, and Structural Sections', appliesToForms: ['round-bar', 'flat-bar', 'structural-sections'] },
-      { code: 'ASTM B241/B241M (Alloy 5083)', organization: 'ASTM', category: 'product', title: 'Aluminum and Aluminum-Alloy Seamless Pipe and Seamless Extruded Tube', appliesToForms: ['pipe'] },
-      { code: 'EN 573-3 & EN 485-2 (EN AW-5083)', organization: 'CEN (EN)', category: 'material', title: 'European Marine-Grade Aluminium Plate & Sheet Standard' },
-      { code: 'ANSI H35.2 / ASME B36.10M (Pipe)', organization: 'ANSI / ASME', category: 'dimensional', title: 'Dimensional Tolerances for Aluminum Mill Products & Pipe Schedules' },
-      { code: 'ASTM G66 / G67 (Marine Corrosion)', organization: 'ASTM', category: 'testing', title: 'Exfoliation (ASSET) and Intergranular (NAMLT) Corrosion Susceptibility Tests for 5xxx Marine Tempers', appliesToForms: ['plate', 'sheet'] },
-      STD_ASTM_B557,
-      STD_EN_10204,
-    ],
-  },
-
-  'al-6061': {
-    gradeId: 'al-6061',
-    unsNumber: 'UNS A96061',
-    standards: [
-      { code: 'ASTM B209/B209M (Alloy 6061)', organization: 'ASTM', category: 'product', title: 'Aluminum and Aluminum-Alloy Sheet and Plate', appliesToForms: ['plate', 'sheet'] },
-      { code: 'ASTM B241/B241M (Alloy 6061)', organization: 'ASTM / ASME SB-241', category: 'product', title: 'Aluminum-Alloy Seamless Pipe and Seamless Extruded Tube', appliesToForms: ['pipe', 'tube'] },
-      { code: 'ASTM B210/B210M (Alloy 6061)', organization: 'ASTM', category: 'product', title: 'Aluminum-Alloy Drawn Seamless Tubes', appliesToForms: ['tube'] },
-      { code: 'ASTM B211/B211M & ASTM B221 (Alloy 6061)', organization: 'ASTM', category: 'product', title: 'Rolled/Cold-Finished (B211) and Extruded (B221) Bars, Rods, and Structural Profiles', appliesToForms: ['round-bar', 'flat-bar', 'square-bar', 'hex-bar', 'structural-sections'] },
-      { code: 'ASTM B308/B308M (Alloy 6061-T6)', organization: 'ASTM', category: 'product', title: 'Aluminum-Alloy 6061-T6 Standard Structural Profiles', appliesToForms: ['structural-sections'] },
-      { code: 'ASTM B361 (WP6061)', organization: 'ASTM / ASME SB-361', category: 'product', title: 'Factory-Made Wrought Aluminum and Aluminum-Alloy Welding Fittings', appliesToForms: ['fittings'] },
-      { code: 'ASTM B247/B247M (Alloy 6061)', organization: 'ASTM / ASME SB-247', category: 'product', title: 'Aluminum and Aluminum-Alloy Die Forgings, Hand Forgings, and Rolled Ring Forgings (Flanges)', appliesToForms: ['flanges'] },
-      { code: 'EN 573-3 / EN 485-2 / EN 755-2 (EN AW-6061)', organization: 'CEN (EN)', category: 'material', title: 'European Wrought Aluminium Alloy 6061 Standards' },
-      { code: 'ANSI H35.2 / ASME B36.10M / ASME B16.5', organization: 'ANSI / ASME', category: 'dimensional', title: 'Aluminum Mill Product Tolerances, Pipe Schedules, and Flange Dimensions' },
-      STD_ASTM_B557,
-      STD_EN_10204,
-    ],
-  },
-
-  'al-6063': {
-    gradeId: 'al-6063',
-    unsNumber: 'UNS A96063',
-    standards: [
-      { code: 'ASTM B221/B221M (Alloy 6063)', organization: 'ASTM', category: 'product', title: 'Aluminum-Alloy Extruded Bars, Rods, Profiles, and Tubes', appliesToForms: ['round-bar', 'flat-bar', 'square-bar', 'tube', 'structural-sections'] },
-      { code: 'ASTM B241/B241M (Alloy 6063)', organization: 'ASTM', category: 'product', title: 'Aluminum-Alloy Seamless Pipe and Seamless Extruded Tube', appliesToForms: ['pipe', 'tube'] },
-      { code: 'EN 573-3 & EN 755-2 (EN AW-6063)', organization: 'CEN (EN)', category: 'material', title: 'European Extruded Aluminium Alloy 6063 Composition & Mechanical Standards' },
-      { code: 'ANSI H35.2 / EN 755-9', organization: 'ANSI / CEN', category: 'dimensional', title: 'Dimensional Tolerances for Extruded Aluminum Profiles, Bars, and Tubes' },
-      STD_ASTM_B557,
-      STD_EN_10204,
-    ],
-  },
-
-  'al-6082': {
-    gradeId: 'al-6082',
-    unsNumber: 'UNS A96082',
-    standards: [
-      { code: 'EN 573-3 (EN AW-6082 / AlSi1MgMn)', organization: 'CEN (EN)', category: 'material', title: 'European Chemical Composition Standard for EN AW-6082' },
-      { code: 'EN 485-2 (EN AW-6082)', organization: 'CEN (EN)', category: 'product', title: 'Aluminium and Aluminium Alloys — Sheet, Strip and Plate Mechanical Properties', appliesToForms: ['plate', 'sheet'] },
-      { code: 'EN 755-2 (EN AW-6082)', organization: 'CEN (EN)', category: 'product', title: 'Aluminium and Aluminium Alloys — Extruded Rod/Bar, Tube and Profiles', appliesToForms: ['round-bar', 'flat-bar', 'square-bar', 'pipe', 'tube', 'structural-sections'] },
-      { code: 'EN 485-4 / EN 755-9', organization: 'CEN (EN)', category: 'dimensional', title: 'Dimensional Tolerances for Rolled Sheet/Plate (EN 485-4) and Extrusions (EN 755-9)' },
-      { code: 'ISO 6892-1 / ASTM B557', organization: 'ISO / ASTM', category: 'testing', title: 'Metallic Materials — Tensile Testing at Ambient Temperature' },
-      STD_EN_10204,
-    ],
-  },
-
-  'al-7075': {
-    gradeId: 'al-7075',
-    unsNumber: 'UNS A97075',
-    standards: [
-      { code: 'ASTM B209/B209M (Alloy 7075)', organization: 'ASTM', category: 'product', title: 'Aluminum-Alloy Sheet and Plate', appliesToForms: ['plate', 'sheet'] },
-      { code: 'ASTM B211/B211M & ASTM B221 (Alloy 7075)', organization: 'ASTM', category: 'product', title: 'Rolled/Cold-Finished (B211) and Extruded (B221) Aluminum-Alloy Bars and Rods', appliesToForms: ['round-bar', 'flat-bar', 'square-bar', 'hex-bar'] },
-      { code: 'EN 573-3 / EN 485-2 / EN 755-2 (EN AW-7075)', organization: 'CEN (EN)', category: 'material', title: 'European High-Strength Wrought Aluminium Alloy 7075 Standards' },
-      { code: 'AMS 4045 / AMS 4123 (Aerospace Reference)', organization: 'SAE AMS', category: 'material', title: 'Aerospace Plate & Bar Reference Specifications (confirmed per order)' },
-      { code: 'ANSI H35.2', organization: 'ANSI', category: 'dimensional', title: 'Dimensional Tolerances for Aluminum Mill Products' },
-      STD_ASTM_B557,
-      STD_EN_10204,
-    ],
-  },
 
   /* ========================================================================
      7. BRASS (3 Grades)

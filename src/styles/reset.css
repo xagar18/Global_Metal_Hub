@@ -137,14 +137,17 @@
   }
 
   /* High-contrast focus ring on Navy dark surfaces */
-  :where(
-    .gmh-surface-navy,
-    .gmh-section--navy,
-    .gmh-cta--navy,
-    .gmh-topbar,
-    .gmh-hero,
-    .gmh-site-footer
-  )
+  :is(
+      .gmh-surface-navy,
+      .gmh-section--navy,
+      .gmh-cta--navy,
+      .gmh-topbar,
+      .gmh-hero,
+      .gmh-mat-hero,
+      .gmh-page-hero,
+      .gmh-megamenu__bar,
+      .gmh-site-footer
+    )
     :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
     outline-color: var(--focus-ring-color-inverse);
   }

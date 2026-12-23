@@ -169,7 +169,7 @@ export function ProductsMegaMenu({
 
             <Link
               to={data.rfqHref}
-              className="gmh-btn gmh-btn--accent gmh-btn--sm"
+              className="gmh-btn gmh-btn--primary gmh-btn--sm"
               tabIndex={isOpen ? 0 : -1}
               onClick={onClose}
             >

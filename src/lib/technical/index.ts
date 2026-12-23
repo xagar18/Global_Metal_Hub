@@ -1,19 +1,45 @@
 /**
  * Global Metal Hub — Centralised Technical Specification Resolver
  *
- * Single query layer combining `src/data/technical/*` modules for Material
- * Category pages, Grade pages, Product Form pages, SEO metadata, JSON-LD,
- * and catalogue validation scripts. Zero duplicated technical records.
+ * Single query layer combining `src/data/technical/*` (non-Aluminium materials)
+ * and `src/data/materials/aluminium/*` (exclusive Hindalco reference for ALL
+ * Aluminium pages) across Material Category pages, Grade pages, Product Form
+ * pages, SEO metadata, JSON-LD, and catalogue validation scripts.
  */
 
-import { CHEMICAL_COMPOSITIONS } from '../../data/technical/chemical-compositions.ts'
-import { GRADE_EQUIVALENTS } from '../../data/technical/grade-equivalents.ts'
+import {
+  ALUMINIUM_CHEMICAL_COMPOSITIONS,
+  ALUMINIUM_GRADE_EQUIVALENTS,
+  ALUMINIUM_GRADE_PROFILES,
+  ALUMINIUM_MATERIAL_PROFILE,
+  ALUMINIUM_MECHANICAL_PROPERTIES,
+  ALUMINIUM_PHYSICAL_PROPERTIES,
+  ALUMINIUM_TECHNICAL_STANDARDS,
+  buildAluminiumGradeFaqs,
+  buildAluminiumProductFormFaqs,
+  getAluminiumChemicalComposition,
+  getAluminiumGradeEquivalent,
+  getAluminiumGradeExtension,
+  getAluminiumGradeProfile,
+  getAluminiumMaterialExtension,
+  getAluminiumMaterialProfile,
+  getAluminiumMechanicalProperties,
+  getAluminiumPhysicalProperties,
+  getAluminiumProductFormExtension,
+  getAluminiumProductFormSpec,
+  getAluminiumStandardsSpec,
+  isAluminiumGradeId,
+  isAluminiumMaterialId,
+} from '../../data/materials/aluminium/index.ts'
+import type { ResolvedAluminiumExtension } from '../../data/materials/aluminium/types.ts'
+import { CHEMICAL_COMPOSITIONS as BASE_CHEMICAL_COMPOSITIONS } from '../../data/technical/chemical-compositions.ts'
+import { GRADE_EQUIVALENTS as BASE_GRADE_EQUIVALENTS } from '../../data/technical/grade-equivalents.ts'
 import { FERROUS_GRADE_PROFILES } from '../../data/technical/grade-profiles-ferrous.ts'
 import { NONFERROUS_GRADE_PROFILES } from '../../data/technical/grade-profiles-nonferrous.ts'
-import { MATERIAL_CATEGORY_PROFILES } from '../../data/technical/material-category-profiles.ts'
-import { MATERIAL_STANDARDS } from '../../data/technical/material-standards.ts'
-import { MECHANICAL_PROPERTIES } from '../../data/technical/mechanical-properties.ts'
-import { PHYSICAL_PROPERTIES } from '../../data/technical/physical-properties.ts'
+import { MATERIAL_CATEGORY_PROFILES as BASE_MATERIAL_CATEGORY_PROFILES } from '../../data/technical/material-category-profiles.ts'
+import { MATERIAL_STANDARDS as BASE_MATERIAL_STANDARDS } from '../../data/technical/material-standards.ts'
+import { MECHANICAL_PROPERTIES as BASE_MECHANICAL_PROPERTIES } from '../../data/technical/mechanical-properties.ts'
+import { PHYSICAL_PROPERTIES as BASE_PHYSICAL_PROPERTIES } from '../../data/technical/physical-properties.ts'
 import { PRODUCT_FORM_SPECS } from '../../data/technical/product-specifications.ts'
 import {
   buildGradeTechnicalFaqs,
@@ -26,6 +52,11 @@ import type {
 } from '../../types/catalog.ts'
 import type {
   CategorizedStandardReference,
+  GradeChemicalComposition,
+  GradeEquivalentEntry,
+  GradeMechanicalProperties,
+  GradePhysicalProperties,
+  GradeStandardsSpec,
   GradeTechnicalProfile,
   MaterialCategoryTechnicalProfile,
   MaterialSpecGroupKey,
@@ -35,11 +66,50 @@ import type {
   ResolvedProductFormTechnicalData,
 } from '../../types/technical.ts'
 
+export const CHEMICAL_COMPOSITIONS: Readonly<
+  Record<string, GradeChemicalComposition>
+> = {
+  ...BASE_CHEMICAL_COMPOSITIONS,
+  ...ALUMINIUM_CHEMICAL_COMPOSITIONS,
+}
+
+export const MECHANICAL_PROPERTIES: Readonly<
+  Record<string, GradeMechanicalProperties>
+> = {
+  ...BASE_MECHANICAL_PROPERTIES,
+  ...ALUMINIUM_MECHANICAL_PROPERTIES,
+}
+
+export const PHYSICAL_PROPERTIES: Readonly<
+  Record<string, GradePhysicalProperties>
+> = {
+  ...BASE_PHYSICAL_PROPERTIES,
+  ...ALUMINIUM_PHYSICAL_PROPERTIES,
+}
+
+export const MATERIAL_STANDARDS: Readonly<Record<string, GradeStandardsSpec>> = {
+  ...BASE_MATERIAL_STANDARDS,
+  ...ALUMINIUM_TECHNICAL_STANDARDS,
+}
+
+export const GRADE_EQUIVALENTS: Readonly<Record<string, GradeEquivalentEntry>> = {
+  ...BASE_GRADE_EQUIVALENTS,
+  ...ALUMINIUM_GRADE_EQUIVALENTS,
+}
+
 export const ALL_GRADE_PROFILES: Readonly<
   Record<string, GradeTechnicalProfile>
 > = {
   ...FERROUS_GRADE_PROFILES,
   ...NONFERROUS_GRADE_PROFILES,
+  ...ALUMINIUM_GRADE_PROFILES,
+}
+
+export const MATERIAL_CATEGORY_PROFILES: Readonly<
+  Record<string, MaterialCategoryTechnicalProfile>
+> = {
+  ...BASE_MATERIAL_CATEGORY_PROFILES,
+  aluminium: ALUMINIUM_MATERIAL_PROFILE,
 }
 
 export function resolveMaterialSpecGroupKey(
@@ -78,7 +148,17 @@ export function resolveMaterialSpecGroupKey(
 export function getMaterialTechnicalProfile(
   materialId: string,
 ): MaterialCategoryTechnicalProfile | null {
+  if (isAluminiumMaterialId(materialId)) {
+    return getAluminiumMaterialProfile()
+  }
   return MATERIAL_CATEGORY_PROFILES[materialId] ?? null
+}
+
+export function getMaterialAluminiumExtension(
+  materialId: string,
+): ResolvedAluminiumExtension | null {
+  if (!isAluminiumMaterialId(materialId)) return null
+  return getAluminiumMaterialExtension()
 }
 
 export function getProductFormTechnicalSpec(
@@ -88,6 +168,9 @@ export function getProductFormTechnicalSpec(
 }
 
 export function getGradeUnsNumber(gradeId: string): string | undefined {
+  if (isAluminiumGradeId(gradeId)) {
+    return undefined
+  }
   return (
     CHEMICAL_COMPOSITIONS[gradeId]?.unsNumber ??
     MATERIAL_STANDARDS[gradeId]?.unsNumber ??
@@ -113,7 +196,9 @@ export function getGradePrimaryStandards(
   productTypeId?: string,
   limit = 2,
 ): readonly CategorizedStandardReference[] {
-  const spec = MATERIAL_STANDARDS[gradeId]
+  const spec = isAluminiumGradeId(gradeId)
+    ? getAluminiumStandardsSpec(gradeId)
+    : MATERIAL_STANDARDS[gradeId]
   if (!spec) return []
 
   const filtered = productTypeId
@@ -139,6 +224,31 @@ export function getGradeTechnicalData(
   material: MaterialCategory,
   grade: MaterialGrade,
 ): ResolvedGradeTechnicalData {
+  if (isAluminiumMaterialId(material.id) || isAluminiumGradeId(grade.id)) {
+    const chem = getAluminiumChemicalComposition(grade.id)
+    const mech = getAluminiumMechanicalProperties(grade.id)
+    const phys = getAluminiumPhysicalProperties(grade.id)
+    const stdSpec = getAluminiumStandardsSpec(grade.id)
+    const equivalents = getAluminiumGradeEquivalent(grade.id)
+    const profile = getAluminiumGradeProfile(grade.id)
+    const standards = stdSpec?.standards ?? []
+    const aluminiumExtension = getAluminiumGradeExtension(grade.id)
+    const faqs = buildAluminiumGradeFaqs({ grade, standards, mech })
+
+    return {
+      gradeId: grade.id,
+      unsNumber: undefined,
+      chemicalComposition: chem,
+      mechanicalProperties: mech,
+      physicalProperties: phys,
+      standards,
+      equivalents,
+      profile,
+      faqs,
+      aluminiumExtension,
+    }
+  }
+
   const chem = CHEMICAL_COMPOSITIONS[grade.id] ?? null
   const mech = MECHANICAL_PROPERTIES[grade.id] ?? null
   const phys = PHYSICAL_PROPERTIES[grade.id] ?? null
@@ -176,22 +286,28 @@ export function getProductFormTechnicalData(
   grade: MaterialGrade,
   productType: ProductType,
 ): ResolvedProductFormTechnicalData | null {
-  const formSpec = PRODUCT_FORM_SPECS[productType.id]
+  const isAl = isAluminiumMaterialId(material.id) || isAluminiumGradeId(grade.id)
+  const formSpec = isAl
+    ? getAluminiumProductFormSpec(productType.id)
+    : PRODUCT_FORM_SPECS[productType.id]
   if (!formSpec) return null
 
   const gradeTechnical = getGradeTechnicalData(material, grade)
   const groupKey = resolveMaterialSpecGroupKey(material)
 
-  // Match strictly applicable mechanical property sets for THIS product form
+  // Match strictly applicable mechanical property sets for THIS product form.
+  // For Aluminium, NEVER fall back to flat-rolled sets on extruded forms!
   const allSets = gradeTechnical.mechanicalProperties?.sets ?? []
   const matchedSets: MechanicalPropertySet[] = allSets.filter(
     (set) =>
       !set.appliesToForms || set.appliesToForms.includes(productType.id),
   )
   const isFormSpecificMechanicalMatch = matchedSets.length > 0
-  const applicableMechanicalSets = isFormSpecificMechanicalMatch
+  const applicableMechanicalSets = isAl
     ? matchedSets
-    : allSets
+    : isFormSpecificMechanicalMatch
+      ? matchedSets
+      : allSets
 
   // Merge strictly applicable grade standards with form-specific dimensional standards (deduplicated by code)
   const seenCodes = new Set<string>()
@@ -207,16 +323,17 @@ export function getProductFormTechnicalData(
     }
   }
 
-  const groupDimStandards = formSpec.dimensionalStandardsByGroup[groupKey] ?? []
-  for (const std of groupDimStandards) {
-    if (!seenCodes.has(std.code)) {
-      seenCodes.add(std.code)
-      formStandards.push(std)
+  if (!isAl) {
+    const groupDimStandards = formSpec.dimensionalStandardsByGroup[groupKey] ?? []
+    for (const std of groupDimStandards) {
+      if (!seenCodes.has(std.code)) {
+        seenCodes.add(std.code)
+        formStandards.push(std)
+      }
     }
   }
 
-  const supplyConditions =
-    formSpec.supplyConditionsByGroup[groupKey] ?? []
+  const supplyConditions = formSpec.supplyConditionsByGroup[groupKey] ?? []
   const surfaceFinishes =
     formSpec.surfaceFinishesByGroup?.[groupKey] ??
     gradeTechnical.profile?.surfaceFinishes ??
@@ -225,6 +342,33 @@ export function getProductFormTechnicalData(
   const specificationParameters =
     formSpec.groupParameterOverrides?.[groupKey] ??
     formSpec.specificationParameters
+
+  if (isAl) {
+    const aluminiumExtension = getAluminiumProductFormExtension(
+      grade.id,
+      productType.id,
+    )
+    const faqs = buildAluminiumProductFormFaqs({
+      material,
+      grade,
+      productType,
+      formStandards,
+      applicableMechanicalSets,
+    })
+
+    return {
+      gradeTechnical,
+      formSpec,
+      applicableMechanicalSets,
+      isFormSpecificMechanicalMatch,
+      formStandards,
+      supplyConditions,
+      surfaceFinishes,
+      specificationParameters,
+      faqs,
+      aluminiumExtension,
+    }
+  }
 
   const faqs = buildProductFormTechnicalFaqs({
     material,
@@ -298,12 +442,4 @@ export function getMaterialTechnicalCoverage(material: MaterialCategory): {
   }
 }
 
-export {
-  CHEMICAL_COMPOSITIONS,
-  MECHANICAL_PROPERTIES,
-  PHYSICAL_PROPERTIES,
-  MATERIAL_STANDARDS,
-  GRADE_EQUIVALENTS,
-  PRODUCT_FORM_SPECS,
-  MATERIAL_CATEGORY_PROFILES,
-}
+export { PRODUCT_FORM_SPECS }

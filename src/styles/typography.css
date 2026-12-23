@@ -1,7 +1,6 @@
 /* ==========================================================================
-   GLOBAL METAL HUB — TYPOGRAPHY SYSTEM
-   Pairing: Space Grotesk (industrial display headings) + Inter (B2B UI/body)
-   Monospace system stack for UNS/ASTM designations and technical codes.
+   GLOBAL METAL HUB — TYPOGRAPHY HIERARCHY & SEMANTIC TEXT STYLES
+   Display Headings: Space Grotesk | Body & Tables: Inter | Specs: Monospace
    ========================================================================== */
 
 @layer typography {
@@ -11,160 +10,141 @@
   h4,
   h5,
   h6,
-  .gmh-display,
   .gmh-h1,
   .gmh-h2,
   .gmh-h3,
-  .gmh-h4,
-  .gmh-h5,
-  .gmh-h6 {
+  .gmh-h4 {
     font-family: var(--font-display);
     color: var(--color-text-heading);
     font-weight: var(--weight-bold);
     letter-spacing: var(--tracking-tight);
     line-height: var(--leading-tight);
-    text-wrap: balance;
-  }
-
-  .gmh-display {
-    font-size: var(--text-display);
-    letter-spacing: var(--tracking-tighter);
-    line-height: 1.08;
   }
 
   h1,
   .gmh-h1 {
-    font-size: var(--text-h1);
-    letter-spacing: var(--tracking-tighter);
-    line-height: 1.12;
+    font-size: var(--text-4xl);
+    line-height: 1.1;
   }
 
   h2,
   .gmh-h2 {
-    font-size: var(--text-h2);
+    font-size: var(--text-3xl);
     line-height: 1.18;
   }
 
   h3,
   .gmh-h3 {
-    font-size: var(--text-h3);
+    font-size: var(--text-2xl);
     font-weight: var(--weight-semibold);
-    line-height: var(--leading-snug);
+    line-height: 1.26;
+    letter-spacing: var(--tracking-snug);
   }
 
   h4,
   .gmh-h4 {
-    font-size: var(--text-h4);
+    font-size: var(--text-lg);
     font-weight: var(--weight-semibold);
     line-height: var(--leading-snug);
+    letter-spacing: var(--tracking-normal);
   }
 
   h5,
   .gmh-h5 {
-    font-family: var(--font-body);
-    font-size: var(--text-h5);
+    font-size: var(--text-base);
     font-weight: var(--weight-semibold);
-    letter-spacing: var(--tracking-normal);
     line-height: var(--leading-snug);
   }
 
-  h6,
-  .gmh-h6 {
-    font-family: var(--font-body);
-    font-size: var(--text-h6);
-    font-weight: var(--weight-semibold);
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
-    line-height: var(--leading-snug);
-  }
-
-  /* Body & Editorial Text Roles */
-  .gmh-text-lead {
-    font-family: var(--font-body);
-    font-size: var(--text-lead);
-    font-weight: var(--weight-regular);
-    line-height: var(--leading-relaxed);
-    color: var(--color-text-secondary);
-  }
-
+  p,
   .gmh-text-body {
     font-family: var(--font-body);
     font-size: var(--text-base);
-    font-weight: var(--weight-regular);
     line-height: var(--leading-normal);
     color: var(--color-text-primary);
   }
 
-  .gmh-text-sm {
+  .gmh-text-lead {
     font-family: var(--font-body);
+    font-size: clamp(1.03125rem, 0.98rem + 0.25vw, 1.1875rem);
+    line-height: var(--leading-relaxed);
+    color: var(--color-text-secondary);
+  }
+
+  .gmh-text-sm {
     font-size: var(--text-sm);
     line-height: var(--leading-normal);
     color: var(--color-text-secondary);
   }
 
   .gmh-text-xs {
-    font-family: var(--font-body);
     font-size: var(--text-xs);
     line-height: var(--leading-normal);
     color: var(--color-text-muted);
   }
 
-  /* Precision Section Eyebrow (Gold structural bar + uppercase label) */
+  /* Technical Eyebrow / Section Kicker with Signature Gold Accent Rule */
   .gmh-eyebrow {
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
     font-family: var(--font-body);
     font-size: var(--text-xs);
-    font-weight: var(--weight-semibold);
+    font-weight: var(--weight-bold);
     letter-spacing: var(--tracking-eyebrow);
     text-transform: uppercase;
-    line-height: var(--leading-none);
-    color: var(--color-text-heading);
+    color: var(--color-text-accent);
   }
 
   .gmh-eyebrow::before {
     content: '';
     display: inline-block;
-    width: 1.25rem;
-    height: 2px;
-    background-color: var(--color-border-accent);
+    width: 1.75rem;
+    height: 2.5px;
+    border-radius: var(--radius-pill);
+    background: var(--gradient-gold-bar);
     flex-shrink: 0;
   }
 
-  /* Technical Monospace Designation (UNS, ASTM, DIN, dimensions, GSTIN) */
+  /* Gold text emphasis utility */
+  .gmh-text-gold {
+    color: var(--color-text-accent);
+  }
+
+  /* Monospace specification codes (ASTM, UNS, EN, DIN, GSTIN, Schedules) */
   .gmh-code-spec {
     font-family: var(--font-mono);
     font-size: 0.875em;
-    font-weight: var(--weight-medium);
-    letter-spacing: 0.03em;
     font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
   }
 
   .gmh-tabular {
     font-variant-numeric: tabular-nums;
   }
 
-  /* Long-form Technical Copy & Grade Overview Container */
+  /* Prose wrapper for readable technical descriptions */
   .gmh-prose {
-    max-width: var(--container-prose);
-    font-size: var(--text-base);
-    line-height: var(--leading-relaxed);
-    color: var(--color-text-primary);
+    max-width: 70ch;
   }
 
   .gmh-prose > * + * {
     margin-top: var(--space-4);
   }
 
-  .gmh-prose :where(h2, h3, h4) {
+  .gmh-prose :is(h2, h3, h4) {
     margin-top: var(--space-8);
     margin-bottom: var(--space-3);
   }
 
-  .gmh-prose :where(ul, ol) {
+  .gmh-prose > :is(h2, h3, h4):first-child {
+    margin-top: 0;
+  }
+
+  .gmh-prose ul,
+  .gmh-prose ol {
     padding-left: var(--space-5);
-    margin: var(--space-4) 0;
+    color: var(--color-text-primary);
   }
 
   .gmh-prose li + li {
@@ -176,26 +156,94 @@
     font-weight: var(--weight-semibold);
   }
 
-  /* Inverse Typography Context on Primary Navy Surfaces */
-  :where(.gmh-surface-navy, .gmh-section--navy, .gmh-cta--navy) {
+  /* Navy Dark Surface Typography Overrides (Use :is() for proper (0,2,0) specificity) */
+  :is(
+      .gmh-surface-navy,
+      .gmh-section--navy,
+      .gmh-cta--navy,
+      .gmh-mat-hero,
+      .gmh-page-hero
+    ) {
     color: var(--color-text-inverse);
   }
 
-  :where(.gmh-surface-navy, .gmh-section--navy, .gmh-cta--navy)
-    :where(h1, h2, h3, h4, h5, h6, .gmh-display, .gmh-h1, .gmh-h2, .gmh-h3, .gmh-h4) {
+  :is(
+      .gmh-surface-navy,
+      .gmh-section--navy,
+      .gmh-cta--navy,
+      .gmh-mat-hero,
+      .gmh-page-hero
+    )
+    :is(
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6,
+      .gmh-h1,
+      .gmh-h2,
+      .gmh-h3,
+      .gmh-h4,
+      .gmh-h5,
+      .gmh-section-head__title
+    ) {
     color: var(--color-text-inverse);
   }
 
-  :where(.gmh-surface-navy, .gmh-section--navy, .gmh-cta--navy) .gmh-text-lead,
-  :where(.gmh-surface-navy, .gmh-section--navy, .gmh-cta--navy) .gmh-text-sm {
+  :is(
+      .gmh-surface-navy,
+      .gmh-section--navy,
+      .gmh-cta--navy,
+      .gmh-mat-hero,
+      .gmh-page-hero
+    )
+    :is(p, .gmh-text-body, .gmh-text-lead, .gmh-section-head__lead) {
     color: var(--color-text-inverse-secondary);
   }
 
-  :where(.gmh-surface-navy, .gmh-section--navy, .gmh-cta--navy) .gmh-text-xs {
+  :is(
+      .gmh-surface-navy,
+      .gmh-section--navy,
+      .gmh-cta--navy,
+      .gmh-mat-hero,
+      .gmh-page-hero
+    )
+    :is(.gmh-text-sm, .gmh-text-xs) {
     color: var(--color-text-inverse-muted);
   }
 
-  :where(.gmh-surface-navy, .gmh-section--navy, .gmh-cta--navy) .gmh-eyebrow {
-    color: var(--color-text-accent-inverse);
+  :is(
+      .gmh-surface-navy,
+      .gmh-section--navy,
+      .gmh-cta--navy,
+      .gmh-mat-hero,
+      .gmh-page-hero
+    )
+    .gmh-prose
+    strong {
+    color: var(--color-text-inverse);
+  }
+
+  :is(
+      .gmh-surface-navy,
+      .gmh-section--navy,
+      .gmh-cta--navy,
+      .gmh-mat-hero,
+      .gmh-page-hero
+    )
+    .gmh-eyebrow {
+    color: var(--color-text-inverse-accent);
+  }
+
+  :is(
+      .gmh-surface-navy,
+      .gmh-section--navy,
+      .gmh-cta--navy,
+      .gmh-mat-hero,
+      .gmh-page-hero
+    )
+    .gmh-text-gold {
+    color: var(--color-text-inverse-accent);
   }
 }

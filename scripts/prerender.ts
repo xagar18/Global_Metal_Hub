@@ -31,6 +31,7 @@ const SSR_DIR = path.join(ROOT_DIR, 'dist-ssr')
 
 const HEAD_BLOCK_REGEX = /<!--gmh-head-start-->[\s\S]*?<!--gmh-head-end-->/
 const SSR_HTML_MARKER = '<!--gmh-ssr-html-->'
+const REACT_PRELOAD_LINK_REGEX = /^((?:<link\s[^>]*rel="preload"[^>]*\/>)+)/
 
 function injectIntoTemplate(
   template: string,
@@ -44,9 +45,20 @@ function injectIntoTemplate(
     throw new Error('Missing <!--gmh-ssr-html--> marker in dist/index.html')
   }
 
+  // React 19 renderToString emits leading <link rel="preload" .../> hints inside the
+  // rendered fragment. Move them into <head> so #root markup matches client hydration
+  // cleanly without React error #418.
+  let hoistedPreloads = ''
+  let cleanAppHtml = appHtml
+  const preloadMatch = appHtml.match(REACT_PRELOAD_LINK_REGEX)
+  if (preloadMatch) {
+    hoistedPreloads = `\n    ${preloadMatch[1]}`
+    cleanAppHtml = appHtml.slice(preloadMatch[1].length)
+  }
+
   return template
-    .replace(HEAD_BLOCK_REGEX, headTagsHtml)
-    .replace(SSR_HTML_MARKER, appHtml)
+    .replace(HEAD_BLOCK_REGEX, `${headTagsHtml}${hoistedPreloads}`)
+    .replace(SSR_HTML_MARKER, cleanAppHtml)
 }
 
 function getOutputFilePath(routePath: string): string {
