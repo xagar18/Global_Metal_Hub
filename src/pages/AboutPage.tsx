@@ -4,6 +4,8 @@ import { EnquiryCTA } from '../components/catalog/EnquiryCTA.tsx'
 import { MaterialCard } from '../components/catalog/MaterialCard.tsx'
 import { CorporatePageHero } from '../components/corporate/CorporatePageHero.tsx'
 import { FeatureCardGrid } from '../components/corporate/FeatureCardGrid.tsx'
+import { AeoQuickAnswer } from '../components/technical/AeoQuickAnswer.tsx'
+import { TechnicalFaqSection } from '../components/technical/TechnicalFaqSection.tsx'
 import { getNavigationConfig } from '../lib/catalog/navigation.ts'
 import {
   getAllMaterials,
@@ -12,6 +14,7 @@ import {
   PRODUCTS_ROOT_PATH,
 } from '../lib/catalog/queries.ts'
 import { companyAboutData } from '../lib/corporate/index.ts'
+import { CORPORATE_AEO_FAQS, getCorporateAeoBrief } from '../lib/seo/aeo.ts'
 
 export function AboutPage() {
   const navConfig = getNavigationConfig()
@@ -19,6 +22,8 @@ export function AboutPage() {
   const productTypes = getAllProductTypes()
   const industries = getIndustrySummary().slice(0, 8)
   const totalGrades = materials.reduce((sum, m) => sum + m.grades.length, 0)
+  const aeoBrief = getCorporateAeoBrief('/about')
+  const pageFaqs = CORPORATE_AEO_FAQS['/about'] ?? []
 
   return (
     <article>
@@ -55,6 +60,8 @@ export function AboutPage() {
           { label: 'Product Form Types', value: String(productTypes.length) },
         ]}
       />
+
+      {aeoBrief && <AeoQuickAnswer brief={aeoBrief} />}
 
       {/* Company Role & Introduction */}
       <section
@@ -198,6 +205,12 @@ export function AboutPage() {
           </div>
         </div>
       </section>
+
+      <TechnicalFaqSection
+        headingId="about-faqs-heading"
+        subjectName="Global Metal Hub"
+        faqs={pageFaqs}
+      />
 
       <EnquiryCTA
         subjectContext="Global Metal Hub Supply Enquiry"

@@ -13,6 +13,7 @@ import { Link } from 'react-router'
 import { GradeCard } from '../components/catalog/GradeCard.tsx'
 import { MaterialCard } from '../components/catalog/MaterialCard.tsx'
 import { ProductTypeCard } from '../components/catalog/ProductTypeCard.tsx'
+import { TechnicalFaqSection } from '../components/technical/TechnicalFaqSection.tsx'
 import { getNavigationConfig } from '../lib/catalog/navigation.ts'
 import {
   getAllMaterials,
@@ -23,6 +24,7 @@ import {
   getSiteConfig,
   PRODUCTS_ROOT_PATH,
 } from '../lib/catalog/queries.ts'
+import { HOME_AEO_FAQS } from '../lib/seo/aeo.ts'
 import { MATERIAL_CATEGORIES } from '../types/catalog.ts'
 import type { MaterialCategoryGroup } from '../types/catalog.ts'
 
@@ -626,6 +628,13 @@ export function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* 9b. FREQUENTLY ASKED PROCUREMENT & SUPPLY QUESTIONS (AEO) */}
+      <TechnicalFaqSection
+        headingId="home-faqs-heading"
+        subjectName="Global Metal Hub Industrial Metals Supply"
+        faqs={HOME_AEO_FAQS}
+      />
 
       {/* 10. ENQUIRY CTA SECTION */}
       <section

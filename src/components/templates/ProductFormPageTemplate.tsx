@@ -12,6 +12,7 @@ import {
   getRelatedProductOfferings,
   getSiteConfig,
 } from '../../lib/catalog/queries.ts'
+import { buildProductFormAeoBrief } from '../../lib/seo/aeo.ts'
 import { buildCanonicalUrl } from '../../lib/seo/metadata.ts'
 import {
   getPrimaryFormStandard,
@@ -20,6 +21,7 @@ import {
 import type { ResolvedGradeProduct } from '../../types/catalog.ts'
 import { Breadcrumbs } from '../catalog/Breadcrumbs.tsx'
 import { EnquiryForm } from '../catalog/EnquiryForm.tsx'
+import { AeoQuickAnswer } from '../technical/AeoQuickAnswer.tsx'
 import { AluminiumDopMatrixTable } from '../technical/AluminiumDopMatrixTable.tsx'
 import { AluminiumGradeComparisonSection } from '../technical/AluminiumGradeComparisonSection.tsx'
 import { AluminiumPhysicalQualitativeSection } from '../technical/AluminiumPhysicalQualitativeSection.tsx'
@@ -113,6 +115,17 @@ export function ProductFormPageTemplate({
     hasPhysical || Boolean(alExt?.physicalQualitative)
   const hasStandards = Boolean(tech && tech.formStandards.length > 0)
   const hasEquivalents = Boolean(gradeTech?.equivalents)
+
+  const aeoBrief = buildProductFormAeoBrief({
+    material,
+    grade,
+    productType,
+    formTech: tech,
+    supplyConditions:
+      assignment.supplyConditions.length > 0
+        ? assignment.supplyConditions
+        : (tech?.supplyConditions ?? []),
+  })
 
   return (
     <article>
@@ -305,6 +318,9 @@ export function ProductFormPageTemplate({
           </nav>
         </div>
       </header>
+
+      {/* 2b. AEO DIRECT-ANSWER SUMMARY */}
+      <AeoQuickAnswer brief={aeoBrief} />
 
       {/* 3. PRODUCT OVERVIEW */}
       <section

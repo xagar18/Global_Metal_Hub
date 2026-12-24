@@ -373,6 +373,18 @@ function testProductHierarchyAndBuildIsolation(): void {
       al6061Plate.includes('Verification Required from Hindalco TDS / MTC'),
     'Aluminium 6061 Plates must cite HAAL slab/billet documentation and honest Hindalco TDS verification notice',
   )
+
+  // Verify the Aluminium section inside dist/llms-full.txt also strictly obeys the Hindalco-only policy
+  const llmsFull = fs.readFileSync(path.join(DIST_DIR, 'llms-full.txt'), 'utf8')
+  const alSectionMatch = llmsFull.match(/## Aluminium [\s\S]*?(?=\n## [A-Z]|$)/)
+  assert.ok(alSectionMatch, 'dist/llms-full.txt missing Aluminium section')
+  for (const token of FORBIDDEN_ALUMINIUM_TOKENS) {
+    assert.equal(
+      alSectionMatch[0].includes(token),
+      false,
+      `dist/llms-full.txt Aluminium section leaked forbidden non-Hindalco token: "${token}"`,
+    )
+  }
 }
 
 function testFrontendEnquiryValidation(): void {
@@ -508,6 +520,8 @@ async function testLiveStaticHttpServing(): Promise<void> {
       '/products/inconel/625/pipes',
       '/sitemap.xml',
       '/robots.txt',
+      '/llms.txt',
+      '/llms-full.txt',
       '/brand/gmh-logo-96.png',
       '/brand/gmh-favicon-64.png',
       '/brand/gmh-og-card.png',
@@ -532,8 +546,12 @@ async function testLiveStaticHttpServing(): Promise<void> {
           assert.ok(
             homeHtml.includes('Our Website is Coming Soon') &&
               !homeHtml.includes('Access Main Website') &&
-              homeHtml.includes('sales@gmhmetal.com'),
-            'Root route "/" must serve the redesigned Coming Soon page without an Access Main Website button when Coming Soon is enabled',
+              homeHtml.includes('sales@gmhmetal.com') &&
+              homeHtml.includes('id="supply-programme"') &&
+              homeHtml.includes('id="trade-enquiry"') &&
+              homeHtml.includes('Chaurasia Bhavan') &&
+              homeHtml.includes('00:00 IST'),
+            'Root route "/" must serve the upgraded Coming Soon page with Supply Programme, Quick RFQ, verified Mumbai address, IST target, and zero Access Main Website button',
           )
         } else {
           assert.ok(
@@ -548,8 +566,11 @@ async function testLiveStaticHttpServing(): Promise<void> {
           csHtml.includes('Our Website is Coming Soon') &&
             !csHtml.includes('Access Main Website') &&
             csHtml.includes('sales@gmhmetal.com') &&
-            csHtml.includes('27CBYPC3668K1ZW'),
-          'Coming Soon route must display the redesigned pre-launch portal without an Access Main Website button',
+            csHtml.includes('27CBYPC3668K1ZW') &&
+            csHtml.includes('id="supply-programme"') &&
+            csHtml.includes('id="trade-enquiry"') &&
+            csHtml.includes('Chaurasia Bhavan'),
+          'Coming Soon route must display the upgraded pre-launch portal with Supply Programme, Quick RFQ, verified Mumbai address, and zero Access Main Website button',
         )
       }
     }
@@ -588,7 +609,7 @@ async function main(): Promise<void> {
   console.log('--------------------------------------------------')
   console.log('Product Hierarchy (14 -> 50 -> 342):     PASSED (408 unassigned combos strictly absent)')
   console.log('Enquiry Validation & Attachment Guards:  PASSED (7 required checks + zero-qty rejection)')
-  console.log('Live Static HTTP Probes (23 OK + 4 404): PASSED (clean URLs, /coming-soon, sitemap, robots, true 404)')
+  console.log('Live Static HTTP Probes (25 OK + 4 404): PASSED (clean URLs, /coming-soon, sitemap, robots, llms.txt, true 404)')
   console.log('QA Verification PASSED with 0 failures.\n')
 }
 

@@ -8,11 +8,13 @@ import {
   getMaterialVisualPath,
   getRelatedGrades,
 } from '../../lib/catalog/queries.ts'
+import { buildGradeAeoBrief } from '../../lib/seo/aeo.ts'
 import { getGradeTechnicalData } from '../../lib/technical/index.ts'
 import type { MaterialCategory, MaterialGrade } from '../../types/catalog.ts'
 import { Breadcrumbs } from '../catalog/Breadcrumbs.tsx'
 import { EnquiryCTA } from '../catalog/EnquiryCTA.tsx'
 import { ProductFormCard } from '../catalog/ProductFormCard.tsx'
+import { AeoQuickAnswer } from '../technical/AeoQuickAnswer.tsx'
 import { AluminiumDopMatrixTable } from '../technical/AluminiumDopMatrixTable.tsx'
 import { AluminiumGradeComparisonSection } from '../technical/AluminiumGradeComparisonSection.tsx'
 import { AluminiumPhysicalQualitativeSection } from '../technical/AluminiumPhysicalQualitativeSection.tsx'
@@ -75,6 +77,13 @@ export function GradePageTemplate({ material, grade }: GradePageTemplateProps) {
   const primaryStd = tech.standards.find(
     (s) => s.category === 'material' || s.category === 'product',
   )
+
+  const aeoBrief = buildGradeAeoBrief({
+    material,
+    grade,
+    gradeTech: tech,
+    productFormNames: assignedProducts.map((p) => p.productType.name),
+  })
 
   return (
     <article>
@@ -286,6 +295,9 @@ export function GradePageTemplate({ material, grade }: GradePageTemplateProps) {
           </nav>
         </div>
       </header>
+
+      {/* 2b. AEO DIRECT-ANSWER SUMMARY */}
+      <AeoQuickAnswer brief={aeoBrief} />
 
       {/* 3. MATERIAL OVERVIEW */}
       <section

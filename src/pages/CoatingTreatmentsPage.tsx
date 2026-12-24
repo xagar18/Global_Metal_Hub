@@ -2,10 +2,15 @@ import { ArrowRight, Info } from 'lucide-react'
 import { Link } from 'react-router'
 import { EnquiryCTA } from '../components/catalog/EnquiryCTA.tsx'
 import { CorporatePageHero } from '../components/corporate/CorporatePageHero.tsx'
+import { AeoQuickAnswer } from '../components/technical/AeoQuickAnswer.tsx'
+import { TechnicalFaqSection } from '../components/technical/TechnicalFaqSection.tsx'
 import { PRODUCTS_ROOT_PATH } from '../lib/catalog/queries.ts'
 import { coatingsPageData } from '../lib/corporate/index.ts'
+import { CORPORATE_AEO_FAQS, getCorporateAeoBrief } from '../lib/seo/aeo.ts'
 
 export function CoatingTreatmentsPage() {
+  const aeoBrief = getCorporateAeoBrief('/coating-and-surface-treatments')
+  const pageFaqs = CORPORATE_AEO_FAQS['/coating-and-surface-treatments'] ?? []
   return (
     <article>
       <CorporatePageHero
@@ -34,6 +39,8 @@ export function CoatingTreatmentsPage() {
           captionRight: 'ON ENQUIRY',
         }}
       />
+
+      {aeoBrief && <AeoQuickAnswer brief={aeoBrief} />}
 
       {/* Explicit Supplier-Network Disclosure */}
       <section
@@ -119,6 +126,12 @@ export function CoatingTreatmentsPage() {
           </div>
         </div>
       </section>
+
+      <TechnicalFaqSection
+        headingId="coatings-faqs-heading"
+        subjectName="Coating & Surface Treatments"
+        faqs={pageFaqs}
+      />
 
       <EnquiryCTA
         subjectContext="Coating & Surface Treatment Requirements"

@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import { EnquiryCTA } from '../components/catalog/EnquiryCTA.tsx'
 import { CorporatePageHero } from '../components/corporate/CorporatePageHero.tsx'
 import { FaqAccordion } from '../components/corporate/FaqAccordion.tsx'
+import { AeoQuickAnswer } from '../components/technical/AeoQuickAnswer.tsx'
 import {
   buildMaterialUrl,
   getAllMaterials,
@@ -10,9 +11,11 @@ import {
   PRODUCTS_ROOT_PATH,
 } from '../lib/catalog/queries.ts'
 import { technicalResourcesData } from '../lib/corporate/index.ts'
+import { getCorporateAeoBrief } from '../lib/seo/aeo.ts'
 
 export function TechnicalResourcesPage() {
   const materials = getAllMaterials()
+  const aeoBrief = getCorporateAeoBrief('/technical-resources')
 
   const resolvedComparisons = technicalResourcesData.gradeComparisons
     .map((group) => ({
@@ -51,6 +54,8 @@ export function TechnicalResourcesPage() {
           captionRight: 'ENGINEERING HUB',
         }}
       />
+
+      {aeoBrief && <AeoQuickAnswer brief={aeoBrief} />}
 
       {/* 1. MATERIAL INFORMATION DIRECTORY */}
       <section

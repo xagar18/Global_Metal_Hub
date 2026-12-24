@@ -4,6 +4,8 @@ import { useSearchParams } from 'react-router'
 import { Breadcrumbs } from '../components/catalog/Breadcrumbs.tsx'
 import { EnquiryCTA } from '../components/catalog/EnquiryCTA.tsx'
 import { MaterialCard } from '../components/catalog/MaterialCard.tsx'
+import { AeoQuickAnswer } from '../components/technical/AeoQuickAnswer.tsx'
+import { TechnicalFaqSection } from '../components/technical/TechnicalFaqSection.tsx'
 import { getNavigationConfig } from '../lib/catalog/navigation.ts'
 import {
   getAllMaterials,
@@ -12,6 +14,7 @@ import {
   getMaterialsOfferingProductType,
   getProductTypeBySlug,
 } from '../lib/catalog/queries.ts'
+import { CORPORATE_AEO_FAQS, getCorporateAeoBrief } from '../lib/seo/aeo.ts'
 import { MATERIAL_CATEGORIES } from '../types/catalog.ts'
 import type { MaterialCategoryGroup } from '../types/catalog.ts'
 
@@ -21,6 +24,8 @@ export function ProductsIndexPage() {
   const productTypes = getAllProductTypes()
   const navConfig = getNavigationConfig()
   const breadcrumbs = getCatalogueBreadcrumbs({})
+  const aeoBrief = getCorporateAeoBrief('/products')
+  const pageFaqs = CORPORATE_AEO_FAQS['/products'] ?? []
 
   const activeFormSlug = searchParams.get('form') ?? ''
   const activeProductType = activeFormSlug
@@ -89,6 +94,8 @@ export function ProductsIndexPage() {
           </div>
         </div>
       </header>
+
+      {aeoBrief && <AeoQuickAnswer brief={aeoBrief} />}
 
       <section className="gmh-section" aria-labelledby="materials-grid-heading">
         <div className="gmh-container">
@@ -171,6 +178,12 @@ export function ProductsIndexPage() {
           </div>
         </div>
       </section>
+
+      <TechnicalFaqSection
+        headingId="products-index-faqs-heading"
+        subjectName="Global Metal Hub Product Catalogue"
+        faqs={pageFaqs}
+      />
 
       <EnquiryCTA
         subjectContext="Industrial Metals & Alloys Supply"

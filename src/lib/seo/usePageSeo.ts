@@ -1,8 +1,8 @@
 /**
  * Global Metal Hub — Client-Side Head Synchronization Hook
  *
- * Updates `<title>`, `<meta>`, `<link rel="canonical">`, Open Graph tags, and
- * JSON-LD structured data whenever client-side route navigation occurs.
+ * Updates `<title>`, `<meta>`, `<link rel="canonical">`, keywords, Open Graph
+ * tags, and JSON-LD structured data whenever client-side route navigation occurs.
  */
 
 import { useEffect } from 'react'
@@ -69,6 +69,12 @@ export function usePageSeo(seo: ResolvedPageSeo): void {
   useEffect(() => {
     document.title = seo.title
     upsertMeta('name', 'description', seo.description)
+    if (seo.keywords.length > 0) {
+      upsertMeta('name', 'keywords', seo.keywords.join(', '))
+    } else {
+      removeMeta('name', 'keywords')
+    }
+    upsertMeta('name', 'author', seo.ogSiteName)
     upsertMeta('name', 'robots', seo.robots)
     upsertCanonical(seo.canonicalUrl)
 
@@ -78,6 +84,9 @@ export function usePageSeo(seo: ResolvedPageSeo): void {
     upsertMeta('property', 'og:title', seo.ogTitle)
     upsertMeta('property', 'og:description', seo.ogDescription)
     upsertMeta('property', 'og:image', seo.ogImage)
+    upsertMeta('property', 'og:image:type', 'image/png')
+    upsertMeta('property', 'og:image:width', '1200')
+    upsertMeta('property', 'og:image:height', '630')
     upsertMeta(
       'property',
       'og:image:alt',

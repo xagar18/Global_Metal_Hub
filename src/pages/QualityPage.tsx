@@ -3,10 +3,15 @@ import { Link } from 'react-router'
 import { EnquiryCTA } from '../components/catalog/EnquiryCTA.tsx'
 import { CorporatePageHero } from '../components/corporate/CorporatePageHero.tsx'
 import { FeatureCardGrid } from '../components/corporate/FeatureCardGrid.tsx'
+import { AeoQuickAnswer } from '../components/technical/AeoQuickAnswer.tsx'
+import { TechnicalFaqSection } from '../components/technical/TechnicalFaqSection.tsx'
 import { PRODUCTS_ROOT_PATH } from '../lib/catalog/queries.ts'
 import { qualityPageData } from '../lib/corporate/index.ts'
+import { CORPORATE_AEO_FAQS, getCorporateAeoBrief } from '../lib/seo/aeo.ts'
 
 export function QualityPage() {
+  const aeoBrief = getCorporateAeoBrief('/quality')
+  const pageFaqs = CORPORATE_AEO_FAQS['/quality'] ?? []
   const hasVerifiedCerts =
     qualityPageData.certifications.verified &&
     qualityPageData.certifications.items.length > 0
@@ -37,6 +42,8 @@ export function QualityPage() {
           captionRight: 'QUALITY FOCUS',
         }}
       />
+
+      {aeoBrief && <AeoQuickAnswer brief={aeoBrief} />}
 
       {/* Overview */}
       <section
@@ -208,6 +215,12 @@ export function QualityPage() {
           )}
         </div>
       </section>
+
+      <TechnicalFaqSection
+        headingId="quality-faqs-heading"
+        subjectName="Quality Documentation & Mill Test Certificates"
+        faqs={pageFaqs}
+      />
 
       <EnquiryCTA
         subjectContext="Quality Documentation & MTC Requirements"

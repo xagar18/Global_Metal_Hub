@@ -2,6 +2,8 @@ import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router'
 import { EnquiryCTA } from '../components/catalog/EnquiryCTA.tsx'
 import { CorporatePageHero } from '../components/corporate/CorporatePageHero.tsx'
+import { AeoQuickAnswer } from '../components/technical/AeoQuickAnswer.tsx'
+import { TechnicalFaqSection } from '../components/technical/TechnicalFaqSection.tsx'
 import {
   buildGradeUrl,
   buildMaterialUrl,
@@ -9,10 +11,13 @@ import {
   PRODUCTS_ROOT_PATH,
 } from '../lib/catalog/queries.ts'
 import { industriesPageData } from '../lib/corporate/index.ts'
+import { CORPORATE_AEO_FAQS, getCorporateAeoBrief } from '../lib/seo/aeo.ts'
 import type { MaterialCategory, MaterialGrade } from '../types/catalog.ts'
 
 export function IndustriesPage() {
   const materials = getAllMaterials()
+  const aeoBrief = getCorporateAeoBrief('/industries')
+  const pageFaqs = CORPORATE_AEO_FAQS['/industries'] ?? []
 
   const resolvedSectors = industriesPageData.sectors.map((sector) => {
     const keySet = new Set(sector.catalogIndustryKeys)
@@ -66,6 +71,8 @@ export function IndustriesPage() {
           height: 720,
         }}
       />
+
+      {aeoBrief && <AeoQuickAnswer brief={aeoBrief} />}
 
       <section
         className="gmh-section gmh-section--grey gmh-section--bordered-bottom"
@@ -161,6 +168,12 @@ export function IndustriesPage() {
           </div>
         </div>
       </section>
+
+      <TechnicalFaqSection
+        headingId="industries-faqs-heading"
+        subjectName="Industrial Sectors & Alloy Selection"
+        faqs={pageFaqs}
+      />
 
       <EnquiryCTA
         subjectContext="Sector-Specific Industrial Metal Supply"

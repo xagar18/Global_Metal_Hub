@@ -6,9 +6,9 @@ import type { SeoMetadata } from './catalog.ts'
 
 export interface ComingSoonConfig {
   /**
-   * When false (default), visitors directly access the main website on `/`.
-   * When true, `/` displays the Coming Soon page until the visitor clicks
-   * the "Access Main Website" button.
+   * When false, visitors directly access the main website on `/`.
+   * When true, `/` displays the pre-launch Coming Soon page (while private
+   * review remains accessible via `/?preview=site`).
    * Can also be overridden via `VITE_COMING_SOON_ENABLED=true|false`.
    */
   enabled: boolean

@@ -10,12 +10,17 @@ import {
 import { useSearchParams } from 'react-router'
 import { CorporatePageHero } from '../components/corporate/CorporatePageHero.tsx'
 import { EnquiryForm } from '../components/forms/EnquiryForm.tsx'
+import { AeoQuickAnswer } from '../components/technical/AeoQuickAnswer.tsx'
+import { TechnicalFaqSection } from '../components/technical/TechnicalFaqSection.tsx'
 import { getSiteConfig } from '../lib/catalog/queries.ts'
 import { contactPageData } from '../lib/corporate/index.ts'
+import { CORPORATE_AEO_FAQS, getCorporateAeoBrief } from '../lib/seo/aeo.ts'
 
 export function ContactPage() {
   const [searchParams] = useSearchParams()
   const site = getSiteConfig()
+  const aeoBrief = getCorporateAeoBrief('/contact')
+  const pageFaqs = CORPORATE_AEO_FAQS['/contact'] ?? []
 
   const prefillMaterial = searchParams.get('material') ?? ''
   const prefillGrade = searchParams.get('grade') ?? ''
@@ -71,6 +76,8 @@ export function ContactPage() {
         title={contactPageData.heading}
         lead={contactPageData.lead}
       />
+
+      {aeoBrief && <AeoQuickAnswer brief={aeoBrief} />}
 
       <section
         className="gmh-section gmh-section--grey gmh-section--bordered-bottom"
@@ -247,6 +254,12 @@ export function ContactPage() {
           </div>
         </div>
       </section>
+
+      <TechnicalFaqSection
+        headingId="contact-faqs-heading"
+        subjectName="Global Metal Hub Trade Desk"
+        faqs={pageFaqs}
+      />
     </article>
   )
 }

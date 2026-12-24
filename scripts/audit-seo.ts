@@ -102,10 +102,39 @@ function main(): void {
     if (!robotsTxt.includes(`Sitemap: ${SITE_ORIGIN}/sitemap.xml`)) {
       errors.push(`robots.txt missing Sitemap: ${SITE_ORIGIN}/sitemap.xml`)
     }
+    for (const bot of ['OAI-SearchBot', 'PerplexityBot', 'ClaudeBot', 'Google-Extended']) {
+      if (!robotsTxt.includes(`User-agent: ${bot}`)) {
+        errors.push(`robots.txt missing explicit AI answer engine allow directive for ${bot}`)
+      }
+    }
     for (const protectedPath of ['/assets', '/images', '/brand', '/products']) {
       if (robotsTxt.includes(`Disallow: ${protectedPath}`)) {
         errors.push(`robots.txt accidentally blocks ${protectedPath}`)
       }
+    }
+  }
+
+  // 1b. Validate AI / Answer Engine discovery files (llms.txt & llms-full.txt)
+  const llmsPath = path.join(DIST_DIR, 'llms.txt')
+  const llmsFullPath = path.join(DIST_DIR, 'llms-full.txt')
+  if (!fs.existsSync(llmsPath)) {
+    errors.push('Missing dist/llms.txt')
+  } else {
+    const llmsTxt = fs.readFileSync(llmsPath, 'utf8')
+    if (
+      !llmsTxt.includes('# Global Metal Hub') ||
+      !llmsTxt.includes('27CBYPC3668K1ZW') ||
+      !llmsTxt.includes('/llms-full.txt')
+    ) {
+      errors.push('dist/llms.txt missing core Global Metal Hub corporate or technical index fields')
+    }
+  }
+  if (!fs.existsSync(llmsFullPath)) {
+    errors.push('Missing dist/llms-full.txt')
+  } else {
+    const llmsFullTxt = fs.readFileSync(llmsFullPath, 'utf8')
+    if (llmsFullTxt.length < 15000 || !llmsFullTxt.includes('## Aluminium')) {
+      errors.push('dist/llms-full.txt unexpectedly thin or missing material coverage')
     }
   }
 
@@ -159,6 +188,7 @@ function main(): void {
   // 4. Audit every indexable HTML page
   const seenTitles = new Map<string, string>()
   const seenDescriptions = new Map<string, string>()
+  const seenKeywords = new Map<string, string>()
   const seenCanonicals = new Map<string, string>()
   const schemaTypeCounts = new Map<string, number>()
 
@@ -170,6 +200,8 @@ function main(): void {
   let missingImgAssets = 0
   let legacyUnoptimizedLogoRefs = 0
   let totalJsonLdBlocks = 0
+  let speakablePagesVerified = 0
+  let aeoSummaryPagesVerified = 0
 
   for (const filePath of indexablePages) {
     const route = htmlPathToRoute(filePath)
@@ -234,18 +266,48 @@ function main(): void {
       html,
       /<meta\s+name="robots"\s+content="([^"]+)"\s*\/?>/g,
     )
-    if (robotsTags.length !== 1 || robotsTags[0] !== 'index, follow') {
+    if (
+      robotsTags.length !== 1 ||
+      (robotsTags[0] !== 'index, follow' &&
+        robotsTags[0] !==
+          'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1')
+    ) {
       errors.push(`${route}: unexpected robots directive "${robotsTags.join(', ')}"`)
     }
 
-    // 4c. Open Graph + Twitter completeness
+    const keywordsTags = extractTagMatches(
+      html,
+      /<meta\s+name="keywords"\s+content="([^"]+)"\s*\/?>/g,
+    )
+    if (keywordsTags.length !== 1) {
+      errors.push(`${route}: expected 1 meta keywords tag, found ${keywordsTags.length}`)
+    } else {
+      const kwList = keywordsTags[0]
+        .split(',')
+        .map((k) => k.trim())
+        .filter(Boolean)
+      if (kwList.length < 3 || kwList.length > 14) {
+        errors.push(`${route}: meta keywords count (${kwList.length}) outside clean 3–14 range`)
+      }
+      const kwKey = keywordsTags[0].trim().toLowerCase()
+      if (seenKeywords.has(kwKey)) {
+        errors.push(`${route}: duplicate meta keywords with ${seenKeywords.get(kwKey)}`)
+      }
+      seenKeywords.set(kwKey, route)
+    }
+
+    // 4c. Open Graph + Twitter + LLM Discovery completeness
     for (const prop of [
+      'name="author"',
+      'href="/llms.txt"',
       'property="og:type"',
       'property="og:locale"',
       'property="og:site_name"',
       'property="og:title"',
       'property="og:description"',
       'property="og:image"',
+      'property="og:image:width"',
+      'property="og:image:height"',
       'property="og:url"',
       'name="twitter:card"',
       'name="twitter:title"',
@@ -255,6 +317,10 @@ function main(): void {
       if (!html.includes(prop)) {
         errors.push(`${route}: missing meta tag (${prop})`)
       }
+    }
+
+    if (html.includes('gmh-aeo-summary')) {
+      aeoSummaryPagesVerified += 1
     }
 
     // 4d. Heading hierarchy (exactly one <h1>)
@@ -290,6 +356,20 @@ function main(): void {
       } catch (err) {
         errors.push(`${route}: invalid JSON-LD block (${String(err)})`)
       }
+    }
+
+    if (html.includes('SpeakableSpecification')) {
+      speakablePagesVerified += 1
+    } else {
+      errors.push(`${route}: missing SpeakableSpecification in JSON-LD`)
+    }
+
+    if (
+      route !== '/privacy-policy' &&
+      route !== '/terms' &&
+      !pageTypes.has('FAQPage')
+    ) {
+      errors.push(`${route}: missing FAQPage JSON-LD for AEO`)
     }
 
     if (route === '/' && (!pageTypes.has('Organization') || !pageTypes.has('WebSite'))) {
@@ -411,7 +491,11 @@ function main(): void {
   console.log(`Robots policy verified:      dist/robots.txt`)
   console.log(`Unique titles verified:      ${seenTitles.size} / ${indexablePages.length}`)
   console.log(`Unique descriptions verified:${seenDescriptions.size} / ${indexablePages.length}`)
+  console.log(`Unique keywords verified:    ${seenKeywords.size} / ${indexablePages.length}`)
   console.log(`Unique canonicals verified:  ${seenCanonicals.size} / ${indexablePages.length}`)
+  console.log(`AEO Speakable JSON-LD pages: ${speakablePagesVerified} / ${indexablePages.length}`)
+  console.log(`AEO Quick Answer capsules:   ${aeoSummaryPagesVerified} / ${indexablePages.length}`)
+  console.log(`AI Discovery files verified: dist/llms.txt & dist/llms-full.txt`)
   console.log(`Internal links checked:      ${totalInternalLinksChecked} (${brokenInternalLinks} broken)`)
   console.log(`Image elements checked:      ${totalImgTagsChecked} (${missingImgAlt} missing alt, ${missingImgDims} missing dims, ${missingImgAssets} missing files, ${legacyUnoptimizedLogoRefs} legacy 1.3MB refs)`)
   console.log(`JSON-LD blocks validated:    ${totalJsonLdBlocks}`)

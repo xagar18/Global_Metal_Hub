@@ -16,6 +16,8 @@ import type { ResolvedPageSeo } from '../src/types/seo.ts'
 interface SsrEntryModule {
   getPrerenderRoutes: () => string[]
   getComingSoonRoutePath: () => string
+  generateLlmsTxt: () => string
+  generateLlmsFullTxt: () => string
   renderRoute: (url: string) => {
     html: string
     headTagsHtml: string
@@ -228,6 +230,12 @@ async function main(): Promise<void> {
   const sitemapXml = buildSitemapXml(sitemapEntries)
   fs.writeFileSync(path.join(DIST_DIR, 'sitemap.xml'), sitemapXml, 'utf8')
 
+  // Emit AI / Answer Engine discovery files (llms.txt & llms-full.txt)
+  const llmsTxt = ssrModule.generateLlmsTxt()
+  const llmsFullTxt = ssrModule.generateLlmsFullTxt()
+  fs.writeFileSync(path.join(DIST_DIR, 'llms.txt'), llmsTxt, 'utf8')
+  fs.writeFileSync(path.join(DIST_DIR, 'llms-full.txt'), llmsFullTxt, 'utf8')
+
   // Generate dedicated Coming Soon page (noindex, follow — excluded from sitemap.xml)
   const comingSoonPath = ssrModule.getComingSoonRoutePath()
   const comingSoonRender = ssrModule.renderRoute(comingSoonPath)
@@ -283,6 +291,7 @@ async function main(): Promise<void> {
   console.log(`Prerendered HTML routes:     ${generatedCount}`)
   console.log(`Coming Soon page generated:  ${comingSoonPath} (noindex, follow)`)
   console.log(`XML Sitemap URLs emitted:    ${sitemapEntries.length} -> dist/sitemap.xml`)
+  console.log(`AI Discovery files emitted:  dist/llms.txt & dist/llms-full.txt`)
   console.log(`404 fallback generated:      dist/404.html`)
   console.log(`Invalid route probes passed: ${invalidRouteProbes.length} / ${invalidRouteProbes.length}`)
   console.log(`Unique SEO titles verified:  ${seenTitles.size}`)

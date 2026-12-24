@@ -1,12 +1,12 @@
 /**
- * Global Metal Hub — Deterministic Route SEO Metadata Resolver
+ * Global Metal Hub — Deterministic Route SEO, AEO & Keyword Metadata Resolver
  *
  * Shared between build-time SSG prerendering (`scripts/prerender.ts`) and
  * client-side SPA navigation (`usePageSeo.ts`) so raw server-rendered HTML
  * and hydrated document head tags remain 100% consistent with zero duplication.
  */
 
-import type { ResolvedPageSeo } from '../../types/seo.ts'
+import type { ResolvedPageSeo, RobotsDirective } from '../../types/seo.ts'
 import {
   buildGradeProductUrl,
   buildGradeUrl,
@@ -15,12 +15,14 @@ import {
   getCatalogueBreadcrumbs,
   getGradeBySlugs,
   getGradeProductBySlugs,
+  getGradeProducts,
   getMaterialBySlug,
+  getMaterialProductRange,
   getSiteConfig,
   PRODUCTS_ROOT_PATH,
 } from '../catalog/queries.ts'
 import { technicalResourcesData } from '../corporate/index.ts'
-import { getComingSoonRoutePath } from '../site/comingSoon.ts'
+import { getComingSoonRoutePath, isComingSoonEnabled } from '../site/comingSoon.ts'
 import {
   getGradeTechnicalData,
   getMaterialTechnicalProfile,
@@ -28,14 +30,32 @@ import {
   getProductFormTechnicalData,
 } from '../technical/index.ts'
 import {
+  COMING_SOON_FAQS,
+  CORPORATE_AEO_FAQS,
+  getHomeEffectiveFaqs,
+} from './aeo.ts'
+import {
+  getComingSoonKeywords,
+  getCorporateKeywords,
+  getGradeKeywords,
+  getHomeKeywords,
+  getMaterialKeywords,
+  getProductFormKeywords,
+  getProductsIndexKeywords,
+} from './keywords.ts'
+import {
   buildBreadcrumbListSchema,
   buildCollectionPageSchema,
   buildContactPageSchema,
   buildFaqPageSchema,
   buildGradeProductSchema,
   buildOrganizationSchema,
+  buildWebPageSchema,
   buildWebSiteSchema,
 } from './jsonld.ts'
+
+const INDEX_ROBOTS: RobotsDirective =
+  'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
 
 export function normalizePathname(pathname: string): string {
   const clean = pathname.split(/[?#]/)[0] ?? '/'
@@ -66,6 +86,7 @@ function buildNotFoundSeo(): ResolvedPageSeo {
   return {
     title,
     description,
+    keywords: ['Global Metal Hub', 'industrial metals catalogue'],
     canonicalUrl: null,
     robots: 'noindex, follow',
     ogType: 'website',
@@ -86,62 +107,78 @@ const CORPORATE_ROUTES_SEO: Record<
     parentCrumb?: { label: string; href: string }
     title: string
     description: string
+    pageType?: 'WebPage' | 'AboutPage'
+    aboutName?: string
   }
 > = {
   '/about': {
     label: 'About Us',
-    title: 'About Global Metal Hub — Industrial Metals Supplier, Stockist & Exporter',
+    title:
+      'About Global Metal Hub — Industrial Metals Supplier, Stockist & Exporter Mumbai',
     description:
-      'Global Metal Hub operates as an industrial metal supplier, stockist, and exporter across ferrous, non-ferrous, nickel-alloy, and titanium grades.',
+      'Learn about Global Metal Hub (GSTIN: 27CBYPC3668K1ZW), an independent B2B industrial metal supplier, stockist, and exporter in Mumbai, India across 14 alloy families & 50 grades.',
+    pageType: 'AboutPage',
+    aboutName: 'Global Metal Hub Industrial Metals Supply & Export',
   },
   '/industries': {
     label: 'Industries',
-    title: 'Industries Served — Oil & Gas, Chemical, Marine & Engineering | Global Metal Hub',
+    title:
+      'Industries Served — Oil & Gas, Chemical, Marine, Power & EPC | Global Metal Hub',
     description:
-      'Explore industrial sectors supplied by Global Metal Hub including oil and gas, petrochemical, chemical processing, power generation, desalination, marine, pharmaceutical, and engineering.',
+      'Industrial alloys supplied by Global Metal Hub for oil & gas, petrochemical, chemical processing, power generation, marine, desalination, pharmaceutical, and heavy engineering.',
+    aboutName: 'Industrial Sectors & Engineering Alloy Applications',
   },
   '/quality': {
     label: 'Quality & Certifications',
-    title: 'Quality & Certifications — Traceability & MTC Documentation | Global Metal Hub',
+    title:
+      'Quality, EN 10204 3.1 MTC & Material Traceability | Global Metal Hub',
     description:
-      'Material traceability, Mill Test Certificates (MTC), applicable international standards alignment, and inspection documentation support from Global Metal Hub.',
+      'Heat-number material traceability, Mill Test Certificates (EN 10204 3.1), PMI/NDT inspection coordination, and ASTM/ASME/EN standards alignment from Global Metal Hub.',
+    aboutName: 'Industrial Metal Quality Documentation & Traceability',
   },
   '/coating-and-surface-treatments': {
     label: 'Coating & Surface Treatments',
     parentCrumb: { label: 'Quality & Certifications', href: '/quality' },
-    title: 'Coating & Surface Treatments — Pickling, Polishing & Finishes | Global Metal Hub',
+    title:
+      'Metal Surface Finishes, Pickling, Passivation & Pipe Coatings | Global Metal Hub',
     description:
-      'Enquiry-based pickling and passivation, mechanical polishing, mill surface finishes, and industrial protective coatings coordinated through Global Metal Hub supply partners.',
+      'Enquiry-based pickling, passivation, 2B/BA/No.4/mirror polishing, hot-dip galvanizing, and 3LPE/FBE epoxy coatings coordinated via Global Metal Hub supply partners.',
+    aboutName: 'Industrial Metal Surface Treatments & Protective Coatings',
   },
   '/technical-resources': {
     label: 'Technical Resources',
-    title: 'Technical Resources, Material Guides & Procurement FAQs | Global Metal Hub',
+    title:
+      'Metallurgical Guides, Alloy Comparisons & Pipe Schedules | Global Metal Hub',
     description:
-      'Access Global Metal Hub material information, alloy grade comparisons, international standards overview, pipe schedule guidance, weight inputs, and technical FAQs.',
+      'Engineering guides covering SS 304 vs 316L, Duplex 2205 vs 2507, ASTM/ASME/EN/DIN/JIS standards, ASME B36.10M/B36.19M pipe schedules, weight formulas, and procurement FAQs.',
+    aboutName: 'Metallurgical Technical Reference & Standards Guides',
   },
   '/contact': {
     label: 'Contact Us',
-    title: 'Contact Global Metal Hub — Sales Desk & Trade Enquiries',
+    title:
+      'Contact Global Metal Hub Mumbai — Sales & Export Trade Desk (+91 7506690181)',
     description:
-      'Connect with the Global Metal Hub sales and export desk via email, phone, or structured quotation enquiry form for domestic and international industrial metal supply.',
+      'Contact Global Metal Hub in Mumbai, India (GSTIN: 27CBYPC3668K1ZW) via sales@gmhmetal.com, +91 7506690181, or our B2B enquiry form for domestic and export metal supply.',
   },
   '/request-a-quote': {
     label: 'Request a Quote',
-    title: 'Request a Quote — Industrial Metals RFQ | Global Metal Hub',
+    title:
+      'Request an Industrial Metal Quote (B2B RFQ & BOQ Desk) | Global Metal Hub',
     description:
-      'Submit a structured quotation enquiry for stainless steel, duplex, carbon steel, alloy steel, aluminium, brass, copper, nickel alloys, and titanium products.',
+      'Submit a structured B2B RFQ for stainless steel, duplex, carbon steel, alloy steel, aluminium, brass, copper, nickel alloys, and titanium pipes, plates, bars, fittings & flanges.',
+    aboutName: 'Industrial Metal Request for Quotation (RFQ)',
   },
   '/privacy-policy': {
     label: 'Privacy Policy',
-    title: 'Privacy Policy | Global Metal Hub',
+    title: 'Privacy Policy — Commercial & RFQ Data Handling | Global Metal Hub',
     description:
-      'Privacy policy governing business contact details and commercial quotation enquiries submitted to Global Metal Hub.',
+      'Privacy policy detailing how Global Metal Hub handles business contact information and commercial quotation enquiries submitted through our industrial metals portal.',
   },
   '/terms': {
     label: 'Terms & Conditions',
-    title: 'Terms & Conditions | Global Metal Hub',
+    title: 'Terms & Conditions — Catalogue & Trade Enquiries | Global Metal Hub',
     description:
-      'Terms and conditions governing use of the Global Metal Hub industrial metals product catalogue and commercial quotation enquiries.',
+      'Terms and conditions governing use of the Global Metal Hub industrial metals specification catalogue, reference data notices, and B2B commercial quotations.',
   },
 }
 
@@ -150,38 +187,59 @@ export function resolveRouteSeo(rawPathname: string): ResolvedPageSeo {
   const pathname = normalizePathname(rawPathname)
   const ogImage = getDefaultOgImage()
 
-  // 1. Main Production Homepage
+  // 1. Main Production Homepage (adapts cleanly whether Coming Soon or Main Home is active)
   if (pathname === '/') {
     const canonicalUrl = buildCanonicalUrl('/')
-    const title =
-      'Global Metal Hub — Industrial Metals Supplier, Stockist & Exporter'
-    const description =
-      'Global Metal Hub is an international B2B supplier, stockist, and exporter of stainless steel, duplex steel, carbon steel, alloy steel, aluminium, brass, copper, nickel alloys, and titanium in industrial pipes, tubes, plates, sheets, bars, fittings, and flanges.'
+    const keywords = getHomeKeywords()
+    const comingSoonActive = isComingSoonEnabled()
+    const title = comingSoonActive
+      ? 'Global Metal Hub — Industrial Metals Supplier, Stockist & Exporter (Pre-Launch)'
+      : 'Global Metal Hub — Industrial Metals Supplier, Stockist & Exporter India'
+    const description = comingSoonActive
+      ? 'Global Metal Hub (Mumbai, India · GSTIN 27CBYPC3668K1ZW) supplies 14 alloy families & 50 grades across stainless, duplex, carbon steel, aluminium, nickel alloys & titanium. Request B2B quotes now.'
+      : 'Global Metal Hub (Mumbai, India) is an international B2B supplier, stockist, and exporter of stainless steel, duplex, carbon steel, alloy steel, aluminium, brass, copper, nickel alloys & titanium.'
+
+    const homeFaqs = getHomeEffectiveFaqs()
 
     return {
       title,
       description,
+      keywords,
       canonicalUrl,
-      robots: 'index, follow',
+      robots: INDEX_ROBOTS,
       ogType: 'website',
       ogTitle: title,
       ogDescription: description,
       ogUrl: canonicalUrl,
       ogSiteName: site.brandName,
       ogImage,
-      jsonLd: [buildOrganizationSchema(site), buildWebSiteSchema(site)],
+      jsonLd: [
+        buildOrganizationSchema(site),
+        buildWebSiteSchema(site),
+        buildWebPageSchema({
+          site,
+          name: title,
+          description,
+          url: canonicalUrl,
+          keywords,
+          aboutName: 'Industrial Metals Supply, Stocking & Export',
+        }),
+        buildFaqPageSchema(homeFaqs),
+      ],
       isNotFound: false,
     }
   }
 
   // 1a. Dedicated Coming Soon Route (Always Available on Demand, Noindex)
   if (pathname === getComingSoonRoutePath()) {
-    const title = `Coming Soon | ${site.brandName}`
-    const description = `${site.brandName} pre-launch portal and direct industrial metals trade desk. Launching January 1, 2027 — connect directly via sales@gmhmetal.com or +91 7506690181 for quotations.`
+    const title = `Coming Soon — Direct Industrial Metals Trade Desk | ${site.brandName}`
+    const description = `${site.brandName} pre-launch portal and direct industrial metals trade desk in Mumbai, India. Launching January 1, 2027 — submit structured B2B RFQs or contact sales@gmhmetal.com.`
+    const keywords = getComingSoonKeywords()
 
     return {
       title,
       description,
+      keywords,
       canonicalUrl: null,
       robots: 'noindex, follow',
       ogType: 'website',
@@ -190,7 +248,18 @@ export function resolveRouteSeo(rawPathname: string): ResolvedPageSeo {
       ogUrl: null,
       ogSiteName: site.brandName,
       ogImage,
-      jsonLd: [buildOrganizationSchema(site)],
+      jsonLd: [
+        buildOrganizationSchema(site),
+        buildWebPageSchema({
+          site,
+          name: title,
+          description,
+          url: buildCanonicalUrl(getComingSoonRoutePath()),
+          keywords,
+          aboutName: 'Global Metal Hub Pre-Launch Trade Desk',
+        }),
+        buildFaqPageSchema(COMING_SOON_FAQS),
+      ],
       isNotFound: false,
     }
   }
@@ -199,6 +268,7 @@ export function resolveRouteSeo(rawPathname: string): ResolvedPageSeo {
   const corporateSeo = CORPORATE_ROUTES_SEO[pathname]
   if (corporateSeo) {
     const canonicalUrl = buildCanonicalUrl(pathname)
+    const keywords = getCorporateKeywords(pathname)
     const breadcrumbs = [
       { label: 'Home', href: '/' },
       ...(corporateSeo.parentCrumb ? [corporateSeo.parentCrumb] : []),
@@ -209,18 +279,34 @@ export function resolveRouteSeo(rawPathname: string): ResolvedPageSeo {
     ]
 
     if (pathname === '/contact') {
-      jsonLd.push(buildContactPageSchema(site, canonicalUrl))
-    } else if (pathname === '/technical-resources') {
-      jsonLd.push(buildFaqPageSchema(technicalResourcesData.faqs))
+      jsonLd.push(buildContactPageSchema(site, canonicalUrl, keywords))
     } else {
       jsonLd.push(buildOrganizationSchema(site))
+      jsonLd.push(
+        buildWebPageSchema({
+          site,
+          type: corporateSeo.pageType ?? 'WebPage',
+          name: corporateSeo.title,
+          description: corporateSeo.description,
+          url: canonicalUrl,
+          keywords,
+          aboutName: corporateSeo.aboutName,
+        }),
+      )
+    }
+
+    if (pathname === '/technical-resources') {
+      jsonLd.push(buildFaqPageSchema(technicalResourcesData.faqs))
+    } else if (CORPORATE_AEO_FAQS[pathname]) {
+      jsonLd.push(buildFaqPageSchema(CORPORATE_AEO_FAQS[pathname]))
     }
 
     return {
       title: corporateSeo.title,
       description: corporateSeo.description,
+      keywords,
       canonicalUrl,
-      robots: 'index, follow',
+      robots: INDEX_ROBOTS,
       ogType: 'website',
       ogTitle: corporateSeo.title,
       ogDescription: corporateSeo.description,
@@ -237,15 +323,17 @@ export function resolveRouteSeo(rawPathname: string): ResolvedPageSeo {
     const canonicalUrl = buildCanonicalUrl(PRODUCTS_ROOT_PATH)
     const breadcrumbs = getCatalogueBreadcrumbs({})
     const allMaterials = getAllMaterials()
-    const title = `Industrial Metals & Alloys Catalogue | ${site.brandName}`
+    const keywords = getProductsIndexKeywords()
+    const title = `Industrial Metals & Alloy Catalogue — 14 Families, 50 Grades | ${site.brandName}`
     const description =
-      'Browse Global Metal Hub industrial material categories including Stainless Steel, Duplex Steel, Super Duplex, Carbon Steel, Alloy Steel, Aluminium, Brass, Copper, Nickel Alloys, Inconel, Hastelloy, Monel, Incoloy, and Titanium.'
+      'Browse 14 industrial metal categories, 50 verified alloy grades & 342 product-form specs: Stainless Steel, Duplex, Super Duplex, Carbon & Alloy Steel, Aluminium, Brass, Copper, Inconel, Hastelloy, Monel & Titanium.'
 
     return {
       title,
       description,
+      keywords,
       canonicalUrl,
-      robots: 'index, follow',
+      robots: INDEX_ROBOTS,
       ogType: 'website',
       ogTitle: title,
       ogDescription: description,
@@ -256,14 +344,17 @@ export function resolveRouteSeo(rawPathname: string): ResolvedPageSeo {
         buildOrganizationSchema(site),
         buildBreadcrumbListSchema(breadcrumbs, site.siteUrl, PRODUCTS_ROOT_PATH),
         buildCollectionPageSchema({
+          site,
           name: 'Industrial Metals & Alloys Catalogue',
           description,
           canonicalUrl,
+          keywords,
           itemUrls: allMaterials.map((mat) => ({
             name: mat.name,
             url: buildCanonicalUrl(buildMaterialUrl(mat.slug)),
           })),
         }),
+        buildFaqPageSchema(CORPORATE_AEO_FAQS['/products'] ?? []),
       ],
       isNotFound: false,
     }
@@ -286,19 +377,39 @@ export function resolveRouteSeo(rawPathname: string): ResolvedPageSeo {
       const canonicalUrl = buildCanonicalUrl(path)
       const breadcrumbs = getCatalogueBreadcrumbs({ materialSlug: material.slug })
       const matProfile = getMaterialTechnicalProfile(material.id)
+      const productRange = getMaterialProductRange(material)
+      const productFormNames = productRange.map((entry) => entry.productType.name)
+      const primaryStandards = (matProfile?.governingStandards ?? []).map(
+        (s) => s.code,
+      )
+      const keywords = getMaterialKeywords({
+        material,
+        productFormNames,
+        primaryStandards,
+      })
+
       const isAl = material.id === 'aluminium'
+      const gradeListPreview = material.grades
+        .slice(0, 5)
+        .map((g) => g.name)
+        .join(', ')
+      const formPreview = productFormNames.slice(0, 4).join(', ')
+
       const title = isAl
         ? `Aluminium Products, Grades & Hindalco Technical Specs | ${site.brandName}`
-        : material.seo.title
+        : `${material.name} Grades, Specs, Pipes, Plates & Bars Supplier | ${site.brandName}`
       const description = isAl
         ? 'Explore Aluminium 1100, 2024, 3003, 5052, 5083, 6061, 6063, 6082 & 7075 across 57 product forms—Hindalco-referenced tempers, EN 15088 DoP mechanicals, grade comparisons & B2B supply.'
-        : material.seo.description
+        : `${material.name} supplier & exporter in India: ${material.grades.length} grades (${gradeListPreview}) across ${productFormNames.length} forms (${formPreview}) with verified chemical, mechanical & ASTM/EN specs.`
+
       const jsonLd: Record<string, unknown>[] = [
         buildBreadcrumbListSchema(breadcrumbs, site.siteUrl, path),
         buildCollectionPageSchema({
+          site,
           name: `${material.name} Grades & Products`,
           description,
           canonicalUrl,
+          keywords,
           itemUrls: material.grades.map((grade) => ({
             name: grade.name,
             url: buildCanonicalUrl(buildGradeUrl(material.slug, grade.slug)),
@@ -312,8 +423,9 @@ export function resolveRouteSeo(rawPathname: string): ResolvedPageSeo {
       return {
         title,
         description,
+        keywords,
         canonicalUrl,
-        robots: material.seo.noIndex ? 'noindex, follow' : 'index, follow',
+        robots: material.seo.noIndex ? 'noindex, follow' : INDEX_ROBOTS,
         ogType: 'website',
         ogTitle: title,
         ogDescription: description,
@@ -339,38 +451,65 @@ export function resolveRouteSeo(rawPathname: string): ResolvedPageSeo {
         gradeSlug: grade.slug,
       })
       const gradeTech = getGradeTechnicalData(material, grade)
+      const assignedForms = getGradeProducts(material.slug, grade.slug)
+      const productFormNames = assignedForms.map((f) => f.productType.name)
+      const keywords = getGradeKeywords({
+        material,
+        grade,
+        gradeTech,
+        productFormNames,
+      })
+
       const alExt = gradeTech.aluminiumExtension
+      const eq = gradeTech.equivalents
+      const topStds = gradeTech.standards
+        .filter((s) => s.category === 'product' || s.category === 'material')
+        .slice(0, 2)
+        .map((s) => s.code.split('(')[0].trim())
+
       let title: string
       let description: string
 
       if (alExt) {
         const alTag =
-          gradeTech.equivalents?.enNumber ??
-          gradeTech.equivalents?.enName ??
-          grade.commonAliases[0] ??
-          ''
+          eq?.enNumber ?? eq?.enName ?? grade.commonAliases[0] ?? ''
         const alTagSuffix = alTag ? ` (${alTag.split(' / ')[0]})` : ''
+        const temperText = alExt.applicableTempers
+          .slice(0, 3)
+          .map((t) => t.code)
+          .join('/')
         if (alExt.dopMechanicalMatrix) {
           title = `${grade.name}${alTagSuffix} Mechanical Properties, Tempers & Forms | ${site.brandName}`
-          description = `${grade.name} technical catalogue (exclusive Hindalco reference): ${alExt.dopMechanicalMatrix.rows.length} official Hirakud-FRP EN 15088:2005 DoP mechanical datasets, documented tempers, standards, grade comparisons & ${grade.availableProducts.length} supplied forms.`
+          description = `${grade.name}${alTagSuffix} (exclusive Hindalco reference): ${alExt.dopMechanicalMatrix.rows.length} Hirakud-FRP EN 15088:2005 DoP datasets, ${temperText || 'documented'} tempers, grade comparisons & ${grade.availableProducts.length} supplied forms.`
         } else {
-          const topStd = gradeTech.standards[0]?.code.split('(')[0].trim()
-          title = `${grade.name}${alTagSuffix} Specifications, Tempers & Product Forms | ${site.brandName}`
-          description = `${grade.name} technical guide (exclusive Hindalco reference): documented tempers${topStd ? `, ${topStd}` : ''}, applications, grade comparisons, TDS verification status & ${grade.availableProducts.length} supplied product forms by ${site.brandName}.`
+          const topStd = topStds[0]
+          title = `${grade.name}${alTagSuffix} Specifications, Tempers & Forms | ${site.brandName}`
+          description = `${grade.name}${alTagSuffix} technical guide (exclusive Hindalco reference): ${temperText ? `${temperText} tempers` : 'documented tempers'}${topStd ? `, ${topStd}` : ''}, grade comparisons, TDS verification & ${grade.availableProducts.length} supplied forms.`
         }
       } else {
         const unsTag = gradeTech.unsNumber ? ` (${gradeTech.unsNumber})` : ''
-        title = `${grade.name}${unsTag} Composition, Mechanical Properties & Products | ${site.brandName}`
-        description = `${grade.name}${unsTag} ${material.name.toLowerCase()} technical catalogue: verified chemical composition, product-form mechanical & physical properties, ASTM/EN standards, equivalents, and ${grade.availableProducts.length} supplied forms.`
+        const enRef = eq?.enNumber ? ` / EN ${eq.enNumber}` : ''
+        const stdText = topStds.length > 0 ? ` per ${topStds.join(', ')}` : ''
+        title = `${grade.name}${unsTag} Composition, Mechanical Specs & Forms | ${site.brandName}`
+        description = `${grade.name}${unsTag}${enRef} ${material.name.toLowerCase()} specs${stdText}: verified chemical composition, form-specific mechanical & physical properties, equivalents & ${grade.availableProducts.length} forms (${productFormNames.slice(0, 3).join(', ')}).`
       }
 
       const jsonLd: Record<string, unknown>[] = [
         buildBreadcrumbListSchema(breadcrumbs, site.siteUrl, path),
+        buildWebPageSchema({
+          site,
+          name: title,
+          description,
+          url: canonicalUrl,
+          keywords,
+          aboutName: `${grade.name} ${material.name}`,
+        }),
         buildGradeProductSchema({
           site,
           material,
           grade,
           canonicalUrl,
+          keywords,
         }),
       ]
       if (gradeTech.faqs.length > 0) {
@@ -380,8 +519,9 @@ export function resolveRouteSeo(rawPathname: string): ResolvedPageSeo {
       return {
         title,
         description,
+        keywords,
         canonicalUrl,
-        robots: grade.seo.noIndex ? 'noindex, follow' : 'index, follow',
+        robots: grade.seo.noIndex ? 'noindex, follow' : INDEX_ROBOTS,
         ogType: 'product',
         ogTitle: title,
         ogDescription: description,
@@ -419,37 +559,76 @@ export function resolveRouteSeo(rawPathname: string): ResolvedPageSeo {
             ?.code.split('(')[0]
             .trim()
         : undefined
+      const dimStd = formTech?.formStandards
+        .find((s) => s.category === 'dimensional')
+        ?.code.split('(')[0]
+        .trim()
       const unsCode = formTech?.gradeTechnical.unsNumber
+      const enCode = formTech?.gradeTechnical.equivalents?.enNumber
+      const supplyConditions =
+        assignment.supplyConditions.length > 0
+          ? assignment.supplyConditions
+          : (formTech?.supplyConditions ?? [])
+
+      const keywords = getProductFormKeywords({
+        material,
+        grade,
+        productType,
+        formTech,
+        supplyConditions,
+      })
 
       let title: string
       let description: string
 
       if (alExt) {
+        const temperSnippet = alExt.applicableTempers
+          .slice(0, 3)
+          .map((t) => t.code)
+          .join('/')
         title =
           assignment.seo?.title ??
           `${grade.name} ${productType.name}${primaryStd ? ` (${primaryStd})` : ''} — Tempers & Specs | ${site.brandName}`
         description =
           assignment.seo?.description ??
           (alExt.dopMechanicalMatrix
-            ? `${grade.name} ${productType.name} (Hindalco Hirakud-FRP EN 15088:2005 reference): ${alExt.dopMechanicalMatrix.rows.length} verified temper × thickness mechanical rows, specifications, standards & independent B2B supply by ${site.brandName}.`
-            : `${grade.name} ${productType.name} (exclusive Hindalco reference): ${productType.singularName.toLowerCase()} specifications, documented tempers${primaryStd ? ` (${primaryStd})` : ''}, applications, TDS verification status & B2B supply by ${site.brandName}.`)
+            ? `${grade.name} ${productType.name} (Hindalco Hirakud-FRP EN 15088:2005 reference): ${alExt.dopMechanicalMatrix.rows.length} verified ${temperSnippet || ''} temper × thickness mechanical rows, specs & independent India export supply.`
+            : `${grade.name} ${productType.name} (exclusive Hindalco reference): ${temperSnippet ? `${temperSnippet} tempers, ` : ''}${primaryStd ? `${primaryStd}, ` : ''}${productType.singularName.toLowerCase()} specs, TDS verification & independent B2B supply by ${site.brandName}.`)
       } else {
+        const desigParts = [unsCode, enCode ? `EN ${enCode}` : null]
+          .filter(Boolean)
+          .join(' / ')
+        const stdParts = [primaryStd, dimStd].filter(Boolean).join(', ')
+        const condSnippet =
+          supplyConditions.length > 0
+            ? `${supplyConditions.slice(0, 2).join(' & ')} `
+            : ''
+
         title =
           assignment.seo?.title ??
-          `${grade.name} ${productType.name}${primaryStd ? ` (${primaryStd})` : ''} — Specs & Properties | ${site.brandName}`
+          `${grade.name} ${productType.name}${primaryStd ? ` (${primaryStd})` : ''} Supplier & Specs | ${site.brandName}`
         description =
           assignment.seo?.description ??
           assignment.description ??
-          `${grade.name} ${productType.name}${unsCode ? ` (${unsCode})` : ''}${primaryStd ? ` per ${primaryStd}` : ''}: chemical composition, ${productType.singularName.toLowerCase()} mechanical properties, physical data, international standards, and industrial supply by ${site.brandName}.`
+          `${condSnippet}${grade.name} ${productType.name}${desigParts ? ` (${desigParts})` : ''}${stdParts ? ` per ${stdParts}` : ''}: chemical composition, ${productType.singularName.toLowerCase()} mechanical & physical properties, MTC & export supply by ${site.brandName}.`
       }
 
       const jsonLd: Record<string, unknown>[] = [
         buildBreadcrumbListSchema(breadcrumbs, site.siteUrl, path),
+        buildWebPageSchema({
+          site,
+          name: title,
+          description,
+          url: canonicalUrl,
+          keywords,
+          aboutName: `${grade.name} ${productType.name}`,
+        }),
         buildGradeProductSchema({
           site,
           material,
           grade,
           canonicalUrl,
+          keywords,
           productForm: match,
         }),
       ]
@@ -460,8 +639,9 @@ export function resolveRouteSeo(rawPathname: string): ResolvedPageSeo {
       return {
         title,
         description,
+        keywords,
         canonicalUrl,
-        robots: assignment.seo?.noIndex ? 'noindex, follow' : 'index, follow',
+        robots: assignment.seo?.noIndex ? 'noindex, follow' : INDEX_ROBOTS,
         ogType: 'product',
         ogTitle: title,
         ogDescription: description,
@@ -501,8 +681,19 @@ export function renderHeadTagsHtml(seo: ResolvedPageSeo): string {
   const lines: string[] = [
     `<title>${escapeHtmlText(seo.title)}</title>`,
     `<meta name="description" content="${escapeHtmlAttr(seo.description)}" />`,
-    `<meta name="robots" content="${escapeHtmlAttr(seo.robots)}" />`,
   ]
+
+  if (seo.keywords.length > 0) {
+    lines.push(
+      `<meta name="keywords" content="${escapeHtmlAttr(seo.keywords.join(', '))}" />`,
+    )
+  }
+
+  lines.push(
+    `<meta name="author" content="${escapeHtmlAttr(seo.ogSiteName)}" />`,
+    `<meta name="robots" content="${escapeHtmlAttr(seo.robots)}" />`,
+    `<link rel="alternate" type="text/plain" href="/llms.txt" title="${escapeHtmlAttr(`${seo.ogSiteName} LLM Context Index`)}" />`,
+  )
 
   if (seo.canonicalUrl) {
     lines.push(
@@ -517,6 +708,9 @@ export function renderHeadTagsHtml(seo: ResolvedPageSeo): string {
     `<meta property="og:title" content="${escapeHtmlAttr(seo.ogTitle)}" data-gmh-seo="true" />`,
     `<meta property="og:description" content="${escapeHtmlAttr(seo.ogDescription)}" data-gmh-seo="true" />`,
     `<meta property="og:image" content="${escapeHtmlAttr(seo.ogImage)}" data-gmh-seo="true" />`,
+    `<meta property="og:image:type" content="image/png" data-gmh-seo="true" />`,
+    `<meta property="og:image:width" content="1200" data-gmh-seo="true" />`,
+    `<meta property="og:image:height" content="630" data-gmh-seo="true" />`,
     `<meta property="og:image:alt" content="${escapeHtmlAttr(`${seo.ogSiteName} — Industrial Metals Supplier, Stockist & Exporter`)}" data-gmh-seo="true" />`,
   )
 

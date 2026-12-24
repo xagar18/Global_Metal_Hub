@@ -11,11 +11,12 @@ import { renderToString } from 'react-dom/server'
 import { StaticRouter } from 'react-router'
 import { AppRoutes } from './App.tsx'
 import { getAllCatalogueUrls } from './lib/catalog/queries.ts'
+import { generateLlmsFullTxt, generateLlmsTxt } from './lib/seo/llms.ts'
 import { renderHeadTagsHtml, resolveRouteSeo } from './lib/seo/metadata.ts'
 import { getComingSoonRoutePath } from './lib/site/comingSoon.ts'
 import type { ResolvedPageSeo } from './types/seo.ts'
 
-export { getComingSoonRoutePath }
+export { generateLlmsFullTxt, generateLlmsTxt, getComingSoonRoutePath }
 
 export interface RenderedRouteResult {
   html: string

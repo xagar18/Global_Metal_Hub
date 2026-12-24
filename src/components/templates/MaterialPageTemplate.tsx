@@ -16,6 +16,7 @@ import {
   getRelatedMaterials,
   PRODUCTS_ROOT_PATH,
 } from '../../lib/catalog/queries.ts'
+import { buildMaterialAeoBrief } from '../../lib/seo/aeo.ts'
 import {
   getMaterialAluminiumExtension,
   getMaterialTechnicalCoverage,
@@ -27,6 +28,7 @@ import { EnquiryCTA } from '../catalog/EnquiryCTA.tsx'
 import { GradeCard } from '../catalog/GradeCard.tsx'
 import { MaterialCard } from '../catalog/MaterialCard.tsx'
 import { ProductFormIcon } from '../catalog/ProductFormIcon.tsx'
+import { AeoQuickAnswer } from '../technical/AeoQuickAnswer.tsx'
 import { AluminiumGradeComparisonSection } from '../technical/AluminiumGradeComparisonSection.tsx'
 import { AluminiumTemperSection } from '../technical/AluminiumTemperSection.tsx'
 import { ApplicableStandardsSection } from '../technical/ApplicableStandardsSection.tsx'
@@ -76,6 +78,13 @@ export function MaterialPageTemplate({ material }: MaterialPageTemplateProps) {
     (sum, grade) => sum + grade.availableProducts.length,
     0,
   )
+
+  const aeoBrief = buildMaterialAeoBrief({
+    material,
+    productFormNames: productRange.map((entry) => entry.productType.name),
+    primaryStandards: (techProfile?.governingStandards ?? []).map((s) => s.code),
+    isAluminiumHindalco,
+  })
 
   return (
     <article>
@@ -200,6 +209,9 @@ export function MaterialPageTemplate({ material }: MaterialPageTemplateProps) {
           </nav>
         </div>
       </header>
+
+      {/* 2b. AEO DIRECT-ANSWER SUMMARY */}
+      <AeoQuickAnswer brief={aeoBrief} />
 
       {/* 3. MATERIAL OVERVIEW & METALLURGICAL FAMILIES */}
       <section
