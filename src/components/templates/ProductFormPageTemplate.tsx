@@ -20,7 +20,7 @@ import {
 } from '../../lib/technical/index.ts'
 import type { ResolvedGradeProduct } from '../../types/catalog.ts'
 import { Breadcrumbs } from '../catalog/Breadcrumbs.tsx'
-import { EnquiryForm } from '../catalog/EnquiryForm.tsx'
+import { EnquiryForm } from '../forms/EnquiryForm.tsx'
 import { AeoQuickAnswer } from '../technical/AeoQuickAnswer.tsx'
 import { AluminiumDopMatrixTable } from '../technical/AluminiumDopMatrixTable.tsx'
 import { AluminiumGradeComparisonSection } from '../technical/AluminiumGradeComparisonSection.tsx'

@@ -292,25 +292,5 @@
     --z-backdrop: 140;
     --z-drawer: 150;
     --z-skip-link: 200;
-
-    /* ----------------------------------------------------------------------
-       11. COMING SOON PAGE TOKEN ALIASES (Mapped directly to Brand Primitives)
-       ---------------------------------------------------------------------- */
-    --gmh-white: var(--brand-white);
-    --gmh-grey: var(--brand-light-grey);
-    --gmh-light-grey: var(--brand-light-grey);
-    --gmh-navy: var(--brand-navy);
-    --gmh-navy-soft: var(--brand-navy-soft);
-    --gmh-navy-mid: var(--brand-navy-hover);
-    --gmh-navy-deep: var(--brand-navy-deep);
-    --gmh-silver: var(--brand-silver);
-    --gmh-silver-line: var(--color-border-default);
-    --gmh-silver-soft: rgba(167, 169, 172, 0.18);
-    --gmh-gold: var(--brand-gold);
-    --gmh-gold-bright: var(--brand-gold-bright);
-    --gmh-gold-soft: var(--brand-gold-soft);
-    --gmh-gold-tint: var(--brand-gold-tint);
-    --gmh-charcoal: var(--brand-charcoal);
-    --gmh-charcoal-soft: var(--brand-charcoal-secondary);
   }
 }

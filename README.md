@@ -9,7 +9,7 @@ International B2B supplier, stockist, and exporter web platform built with **Rea
   - Level 2 — Material Grades (`/products/:materialSlug/:gradeSlug`): `50` alloy grades
   - Level 3 — Grade × Product Forms (`/products/:materialSlug/:gradeSlug/:productSlug`): `342` assigned product offerings across `15` registered forms in `src/data/product-types/product-types.json`
 - **Corporate & Quotation Pages**: `/`, `/about`, `/industries`, `/quality`, `/coating-and-surface-treatments`, `/technical-resources`, `/contact`, `/request-a-quote`, `/privacy-policy`, `/terms`
-- **Build-Time SSG Prerendering**: `scripts/prerender.ts` emits static crawlable HTML for all **417** indexable routes into `dist/`, plus `dist/404.html` (`noindex, follow`) and `dist/sitemap.xml`.
+- **Build-Time SSG Prerendering**: `scripts/prerender.ts` emits static crawlable HTML for all **417** indexable routes into `dist/`, plus `dist/404.html` (`noindex, follow`), `dist/sitemap.xml`, `dist/llms.txt`, and `dist/llms-full.txt`.
 
 ## Scripts
 
@@ -25,7 +25,7 @@ pnpm run preview        # Preview production build locally
 
 ## Coming Soon Page Toggle
 
-The Coming Soon page is currently **enabled on `/`** (with a direct **Access Main Website** button to enter the main site) and also remains available at `/coming-soon`.
+The Coming Soon page is currently **enabled on `/`** (with an integrated pre-launch Supply Programme explorer and Quick RFQ composer; private site preview remains available via `/?preview=site`) and also remains available at `/coming-soon`.
 
 To enable or disable Coming Soon mode on `/`:
 

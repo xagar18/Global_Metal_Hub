@@ -24,14 +24,10 @@ import { QualityPage } from './pages/QualityPage.tsx'
 import { RequestQuotePage } from './pages/RequestQuotePage.tsx'
 import { TechnicalResourcesPage } from './pages/TechnicalResourcesPage.tsx'
 
-const COMING_SOON_CHANGE_EVENT = 'gmh:coming-soon-change'
-
 function subscribeComingSoonBypass(onStoreChange: () => void): () => void {
   window.addEventListener('storage', onStoreChange)
-  window.addEventListener(COMING_SOON_CHANGE_EVENT, onStoreChange)
   return () => {
     window.removeEventListener('storage', onStoreChange)
-    window.removeEventListener(COMING_SOON_CHANGE_EVENT, onStoreChange)
   }
 }
 
