@@ -395,13 +395,38 @@ export function EnquiryForm({
   const whatsappUrl = buildWhatsAppEnquiryUrl(contactPageData, activePayload)
 
   const handleCopySummary = async () => {
-    try {
-      await navigator.clipboard.writeText(
-        formatEnquirySummaryText(activePayload),
-      )
-      setCopied(true)
-    } catch {
-      setCopied(false)
+    const summaryText = formatEnquirySummaryText(activePayload)
+    let ok = false
+
+    if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(summaryText)
+        ok = true
+      } catch {
+        ok = false
+      }
+    }
+
+    if (!ok && typeof document !== 'undefined') {
+      try {
+        const textarea = document.createElement('textarea')
+        textarea.value = summaryText
+        textarea.setAttribute('readonly', '')
+        textarea.style.position = 'fixed'
+        textarea.style.top = '-9999px'
+        textarea.style.left = '-9999px'
+        document.body.appendChild(textarea)
+        textarea.select()
+        ok = document.execCommand('copy')
+        document.body.removeChild(textarea)
+      } catch {
+        ok = false
+      }
+    }
+
+    setCopied(ok)
+    if (ok && typeof window !== 'undefined') {
+      window.setTimeout(() => setCopied(false), 2400)
     }
   }
 

@@ -54,7 +54,7 @@ export function AluminiumGradeComparisonSection({
                 <div className="gmh-cluster">
                   <Link
                     to={buildGradeUrl('aluminium', gradeIdToSlug(cmp.gradeAId))}
-                    className="gmh-link gmh-text-xs"
+                    className="gmh-link gmh-link--arrow gmh-text-xs"
                   >
                     <span>{cmp.gradeAName.split(' (')[0]}</span>
                     <ArrowRight size={12} aria-hidden="true" />
@@ -64,7 +64,7 @@ export function AluminiumGradeComparisonSection({
                   </span>
                   <Link
                     to={buildGradeUrl('aluminium', gradeIdToSlug(cmp.gradeBId))}
-                    className="gmh-link gmh-text-xs"
+                    className="gmh-link gmh-link--arrow gmh-text-xs"
                   >
                     <span>{cmp.gradeBName.split(' (')[0]}</span>
                     <ArrowRight size={12} aria-hidden="true" />

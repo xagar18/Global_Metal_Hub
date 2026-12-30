@@ -52,7 +52,7 @@ export function RequestQuotePage() {
         <div className="gmh-container gmh-container--wide">
           <div className="gmh-enquiry-layout">
             <EnquiryForm
-              key={`${prefillMaterial}|${prefillGrade}|${prefillForm}|${prefillTopic}|${prefillQty}|${prefillDims}|${prefillThickness}`}
+              key={`${prefillMaterial}|${prefillGrade}|${prefillForm}|${prefillTopic}|${prefillQty}|${prefillDims}|${prefillThickness}|${prefillNotes}`}
               idPrefix="quote-rfq"
               eyebrow="Structured RFQ"
               heading="Quotation Details"

@@ -69,7 +69,9 @@ export function HindalcoSourceReferencesSection({
                     </td>
                     <td className="gmh-text-xs gmh-code-spec">
                       {src.publicationOrIssueDate}
-                      {src.validUntil ? ` (Valid: ${src.validUntil})` : ''}
+                      {src.validUntil
+                        ? ` (Cited PDF valid to: ${src.validUntil})`
+                        : ''}
                     </td>
                     <td className="gmh-text-xs">
                       <a

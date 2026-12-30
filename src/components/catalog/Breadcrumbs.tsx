@@ -10,7 +10,7 @@ export function Breadcrumbs({ items }: BreadcrumbsProps) {
 
   return (
     <nav className="gmh-breadcrumbs" aria-label="Breadcrumb">
-      <div className="gmh-container">
+      <div className="gmh-container gmh-container--wide">
         <ol className="gmh-breadcrumbs__list">
           {items.map((item, index) => {
             const isLast = index === items.length - 1

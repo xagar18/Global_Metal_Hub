@@ -64,7 +64,7 @@ export function ProductsIndexPage() {
       <Breadcrumbs items={breadcrumbs} />
 
       <header className="gmh-page-hero">
-        <div className="gmh-container gmh-page-hero__inner">
+        <div className="gmh-container gmh-container--wide gmh-page-hero__inner">
           <div className="gmh-page-hero__top">
             <span className="gmh-eyebrow">Global Metal Hub Catalogue</span>
             <h1 className="gmh-h1">Industrial Metals &amp; Alloy Categories</h1>
@@ -98,7 +98,7 @@ export function ProductsIndexPage() {
       {aeoBrief && <AeoQuickAnswer brief={aeoBrief} />}
 
       <section className="gmh-section" aria-labelledby="materials-grid-heading">
-        <div className="gmh-container">
+        <div className="gmh-container gmh-container--wide">
           <div className="gmh-section-head">
             <span className="gmh-eyebrow">Level 1 — Material Categories</span>
             <h2 id="materials-grid-heading" className="gmh-section-head__title">

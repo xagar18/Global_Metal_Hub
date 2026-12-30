@@ -9,7 +9,8 @@ International B2B supplier, stockist, and exporter web platform built with **Rea
   - Level 2 — Material Grades (`/products/:materialSlug/:gradeSlug`): `50` alloy grades
   - Level 3 — Grade × Product Forms (`/products/:materialSlug/:gradeSlug/:productSlug`): `342` assigned product offerings across `15` registered forms in `src/data/product-types/product-types.json`
 - **Corporate & Quotation Pages**: `/`, `/about`, `/industries`, `/quality`, `/coating-and-surface-treatments`, `/technical-resources`, `/contact`, `/request-a-quote`, `/privacy-policy`, `/terms`
-- **Build-Time SSG Prerendering**: `scripts/prerender.ts` emits static crawlable HTML for all **417** indexable routes into `dist/`, plus `dist/404.html` (`noindex, follow`), `dist/sitemap.xml`, `dist/llms.txt`, and `dist/llms-full.txt`.
+- **Engineering Calculators**: `/calculators` plus 15 dedicated product-form weight calculators (`/calculators/:calculatorSlug`)
+- **Build-Time SSG Prerendering**: `scripts/prerender.ts` emits static crawlable HTML for all **433** indexable routes into `dist/`, plus `/coming-soon` (`noindex, follow`), `dist/404.html` (`noindex, follow`), `dist/sitemap.xml`, `dist/llms.txt`, and `dist/llms-full.txt`.
 
 ## Scripts
 
@@ -17,8 +18,8 @@ International B2B supplier, stockist, and exporter web platform built with **Rea
 pnpm run dev            # Local Vite development server
 pnpm run validate:data  # Validate central product database & relationships
 pnpm run lint           # Run Oxlint checks
-pnpm run build          # Validate data, type-check, build client + SSR, prerender 417 routes + sitemap.xml
-pnpm run audit:seo      # Audit all 417 built HTML routes, JSON-LD, links, images, sitemap & robots.txt
+pnpm run build          # Validate data, type-check, build client + SSR, prerender 433 routes + sitemap.xml
+pnpm run audit:seo      # Audit all 433 built HTML routes, JSON-LD, links, images, sitemap & robots.txt
 pnpm run qa:verify      # Run product hierarchy, enquiry validation & live static HTTP probe checks
 pnpm run preview        # Preview production build locally
 ```

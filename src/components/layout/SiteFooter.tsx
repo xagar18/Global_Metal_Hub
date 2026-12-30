@@ -9,7 +9,7 @@ import {
   PRODUCTS_ROOT_PATH,
 } from '../../lib/catalog/queries.ts'
 
-const CURRENT_YEAR = new Date().getFullYear()
+const COPYRIGHT_YEAR = Math.max(2027, new Date().getFullYear())
 
 export function SiteFooter() {
   const site = getSiteConfig()
@@ -65,12 +65,23 @@ export function SiteFooter() {
           <div>
             <p className="gmh-site-footer__heading">Quick Navigation</p>
             <ul className="gmh-site-footer__links">
+              <li>
+                <Link to="/">Home</Link>
+              </li>
               {navConfig.primaryLinks.map((link) => (
                 <li key={link.id}>
                   <Link to={link.href}>
-                    {link.id === 'resources'
-                      ? 'Technical Resources & Blog'
-                      : link.label}
+                    {link.id === 'about'
+                      ? 'About Us'
+                      : link.id === 'quality'
+                        ? 'Quality & Certifications'
+                        : link.id === 'resources'
+                          ? 'Technical Resources & Blog'
+                          : link.id === 'calculators'
+                            ? 'Metal Weight Calculators'
+                            : link.id === 'contact'
+                              ? 'Contact Us'
+                              : link.label}
                   </Link>
                 </li>
               ))}
@@ -185,7 +196,8 @@ export function SiteFooter() {
 
         <div className="gmh-site-footer__bottom">
           <span>
-            &copy; {CURRENT_YEAR} {site.brandName}. All rights reserved.
+            &copy; <span suppressHydrationWarning>{COPYRIGHT_YEAR}</span>{' '}
+            {site.brandName}. All rights reserved.
           </span>
 
           <div className="gmh-site-footer__legal">

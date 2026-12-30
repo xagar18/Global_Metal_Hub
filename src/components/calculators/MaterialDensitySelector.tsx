@@ -247,7 +247,7 @@ export function MaterialDensitySelector({
                         {resolved.densityGPerCm3.toFixed(2)} g/cm³
                       </strong>{' '}
                       <span className="gmh-text-xs">
-                        ({Math.round(resolved.densityGPerCm3 * 1000).toLocaleString()} kg/m³)
+                        ({Math.round(resolved.densityGPerCm3 * 1000).toLocaleString('en-US')} kg/m³)
                       </span>
                     </p>
                     {resolved.sourceReference && (

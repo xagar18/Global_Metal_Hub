@@ -1,13 +1,8 @@
 {
   "primaryLinks": [
     {
-      "id": "home",
-      "label": "Home",
-      "href": "/"
-    },
-    {
       "id": "about",
-      "label": "About Us",
+      "label": "About",
       "href": "/about"
     },
     {
@@ -23,12 +18,12 @@
     },
     {
       "id": "quality",
-      "label": "Quality & Certifications",
+      "label": "Quality",
       "href": "/quality"
     },
     {
       "id": "resources",
-      "label": "Technical Resources",
+      "label": "Resources",
       "href": "/technical-resources"
     },
     {
@@ -38,7 +33,7 @@
     },
     {
       "id": "contact",
-      "label": "Contact Us",
+      "label": "Contact",
       "href": "/contact"
     }
   ],

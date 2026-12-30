@@ -160,10 +160,10 @@
     min-height: 4.5rem;
     padding: 0.65rem var(--container-pad-x);
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.75rem 1.25rem;
+    gap: 0.75rem 1rem;
   }
 
   .gmh-cs-brand {
@@ -207,7 +207,7 @@
   }
 
   .gmh-cs-word-silver {
-    background: var(--gradient-silver-vertical);
+    background: linear-gradient(180deg, #4b5563 0%, #63676e 52%, #374151 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -225,17 +225,20 @@
   .gmh-cs-header__nav {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
+    gap: 0.2rem;
+    flex-shrink: 1;
+    min-width: 0;
   }
 
   .gmh-cs-header__nav-link {
-    padding: 0.45rem 0.8rem;
+    padding: 0.4rem 0.65rem;
     border-radius: var(--radius-xs);
     font-family: var(--font-display);
     font-size: 0.875rem;
     font-weight: var(--weight-semibold);
     color: var(--brand-navy);
     text-decoration: none;
+    white-space: nowrap;
     transition:
       background-color var(--duration-fast) var(--ease-standard),
       color var(--duration-fast) var(--ease-standard);
@@ -249,7 +252,8 @@
   .gmh-cs-header__right {
     display: flex;
     align-items: center;
-    gap: 0.85rem;
+    gap: 0.75rem;
+    flex-shrink: 0;
   }
 
   .gmh-cs-launch-badge {
@@ -265,6 +269,7 @@
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--color-text-accent);
+    white-space: nowrap;
   }
 
   .gmh-cs-launch-badge strong {
@@ -303,7 +308,6 @@
     flex-direction: column;
     align-items: flex-start;
     gap: clamp(0.95rem, 1.85vh, 1.35rem);
-    animation: gmhCsRevealUp 0.55s var(--ease-out) both;
   }
 
   .gmh-cs-eyebrow {
@@ -1843,13 +1847,23 @@
   /* ------------------------------------------------------------------------
      9. RESPONSIVE BREAKPOINTS (Tablet & Mobile)
      ------------------------------------------------------------------------ */
-  @media (max-width: 1120px) {
-    .gmh-cs-header__nav {
+  @media (max-width: 1280px) {
+    .gmh-cs-launch-badge {
+      display: none;
+    }
+  }
+
+  @media (max-width: 1180px) {
+    .gmh-cs-brand__tagline {
       display: none;
     }
   }
 
   @media (max-width: 1024px) {
+    .gmh-cs-header__nav {
+      display: none;
+    }
+
     .gmh-cs-stage {
       grid-template-columns: 1fr;
     }
@@ -1945,6 +1959,32 @@
     .gmh-cs-footer__inner {
       justify-content: center;
       text-align: center;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .gmh-cs-header__inner {
+      gap: 0.5rem;
+    }
+
+    .gmh-cs-brand {
+      gap: 0.5rem;
+    }
+
+    .gmh-cs-brand__logo {
+      height: 1.9rem;
+    }
+
+    .gmh-cs-brand__name {
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .gmh-cs-header__right .gmh-cs-btn {
+      padding: 0.42rem 0.68rem;
+      font-size: 0.72rem;
+      white-space: nowrap;
     }
   }
 }

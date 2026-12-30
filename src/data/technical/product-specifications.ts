@@ -168,13 +168,13 @@ export const PRODUCT_FORM_SPECS: Readonly<
       {
         name: 'Heat Exchanger, Instrumentation & Structural Profiles',
         description:
-          'Round straight lengths, U-bend heat-exchanger bundles, coiled instrumentation tubing, and square/rectangular mechanical profiles where supported by grade (e.g., ASTM A554 stainless, ASTM B221 aluminium).',
+          'Round straight lengths, U-bend heat-exchanger bundles, coiled instrumentation tubing, and square/rectangular mechanical profiles where supported by grade (e.g., ASTM A554 stainless, EN 755 extruded aluminium).',
       },
     ],
     specificationParameters: [
       {
         parameter: 'Cross-Section Options',
-        specification: 'Round (primary pressure/heat-exchanger form); Square & Rectangular available where supported by grade/standard (e.g., ASTM A554 stainless, ASTM B221/EN 755 aluminium)',
+        specification: 'Round (primary pressure/heat-exchanger form); Square & Rectangular available where supported by grade/standard (e.g., ASTM A554 stainless, EN 755 aluminium)',
       },
       {
         parameter: 'Outside Dimensions (OD / Section)',
@@ -282,7 +282,7 @@ export const PRODUCT_FORM_SPECS: Readonly<
     specificationParameters: [
       {
         parameter: 'Thickness Classification',
-        specification: 'ASTM A480 stainless/nickel plate: ≥ 4.76 mm (3/16 in.); ASTM B209 aluminium plate: > 6.30 mm; Carbon/Alloy plate per ASTM A6/A20',
+        specification: 'ASTM A480 stainless/nickel plate: ≥ 4.76 mm (3/16 in.); Carbon/Alloy plate per ASTM A6/A20; Copper/Brass per ASTM B248; Titanium per ASTM B265',
         notes: 'Exact available plate thicknesses confirmed on enquiry.',
       },
       {
@@ -296,7 +296,7 @@ export const PRODUCT_FORM_SPECS: Readonly<
       },
       {
         parameter: 'Edge & Flatness Condition',
-        specification: 'Mill Edge, Sheared Edge, or Cut Edge; flatness tolerances governed by ASTM A480 / A20 / A6 / B209',
+        specification: 'Mill Edge, Sheared Edge, or Cut Edge; flatness tolerances governed by ASTM A480 / A20 / A6 / B248 / B265 / B906 per alloy family',
       },
       {
         parameter: 'Available Forms',
@@ -378,7 +378,7 @@ export const PRODUCT_FORM_SPECS: Readonly<
     specificationParameters: [
       {
         parameter: 'Thickness Classification',
-        specification: 'ASTM A480 stainless/nickel sheet: < 4.76 mm (3/16 in.); ASTM B209 aluminium sheet: 0.15 – 6.30 mm; gauge (SWG/BWG/MSG) or exact mm',
+        specification: 'ASTM A480 stainless/nickel sheet: < 4.76 mm (3/16 in.); Carbon/Copper/Nickel/Titanium per governing flat-rolled standard; gauge (SWG/BWG/MSG) or exact mm',
         notes: 'Exact available thicknesses confirmed on enquiry.',
       },
       {

@@ -93,6 +93,16 @@ export function MobileNavDrawer({
           {view === 'root' ? (
             <nav aria-label="Mobile primary navigation">
               <ul className="gmh-mobile-nav__list">
+                <li className="gmh-mobile-nav__item">
+                  <Link
+                    to="/"
+                    className="gmh-mobile-nav__link"
+                    aria-current={currentPathname === '/' ? 'page' : undefined}
+                    onClick={handleClose}
+                  >
+                    <span>Home</span>
+                  </Link>
+                </li>
                 {primaryLinks.map((item) => {
                   const isActive =
                     item.href === '/'

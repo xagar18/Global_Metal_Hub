@@ -32,7 +32,7 @@ const SPEAKABLE_SELECTORS = [
 const ORGANIZATION_KNOWS_ABOUT = [
   'Stainless Steel (304, 304L, 316, 316L, 321, 310S, 904L)',
   'Duplex & Super Duplex Steel (2205, 2507)',
-  'Carbon Steel & Alloy Steel (A106 Gr B, API 5L, A335 P11/P22/P91)',
+  'Carbon Steel & Alloy Steel (A106 Gr B, API 5L, A335 P11/P22, 4140, 4340)',
   'Aluminium Alloys (1100, 2024, 3003, 5052, 5083, 6061, 6063, 6082, 7075)',
   'Copper & Brass Industrial Alloys',
   'Nickel Superalloys (Inconel, Hastelloy, Monel, Incoloy)',

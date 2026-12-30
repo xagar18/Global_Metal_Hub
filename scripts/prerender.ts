@@ -261,7 +261,7 @@ async function main(): Promise<void> {
     template,
     notFoundRender.headTagsHtml,
     notFoundRender.html,
-  )
+  ).replace('<div id="root">', '<div id="root" data-gmh-404="true">')
   fs.writeFileSync(path.join(DIST_DIR, '404.html'), notFoundHtml, 'utf8')
 
   // Verify representative invalid dynamic routes resolve cleanly as Not Found (no empty/thin pages emitted)

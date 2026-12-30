@@ -63,26 +63,29 @@ const MATERIAL_GROUP_TABS: readonly {
   { id: 'specialty-metals', label: 'Specialty Metals' },
 ]
 
+const OFFICIAL_LAUNCH_YEAR = 2027
+const OFFICIAL_LAUNCH_DATE_MS = Date.parse('2027-01-01T00:00:00+05:30')
+const OFFICIAL_CYCLE_START_MS = Date.parse('2026-01-01T00:00:00+05:30')
+
 /**
- * Returns the exact official IST (+05:30) launch instant for the upcoming
- * January 1 milestone so international buyers worldwide count down to the
- * identical launch moment without browser timezone drift.
+ * Returns the pinned official IST (+05:30) launch instant for January 1, 2027
+ * so international buyers count down to the identical launch moment and see
+ * the launched state at 00:00 IST on launch day instead of rolling over to 2028.
  */
 function getOfficialLaunchInfo(): {
   launchYear: number
   launchDateMs: number
   cycleStartMs: number
-  currentYear: number
+  copyrightYear: number
 } {
-  const now = new Date()
-  const currentYear = now.getUTCFullYear()
-  const thisJanFirstIstMs = Date.parse(`${currentYear}-01-01T00:00:00+05:30`)
-  const launchYear =
-    now.getTime() >= thisJanFirstIstMs ? currentYear + 1 : currentYear
-  const launchDateMs = Date.parse(`${launchYear}-01-01T00:00:00+05:30`)
-  const cycleStartMs = Date.parse(`${launchYear - 1}-01-01T00:00:00+05:30`)
+  const copyrightYear = Math.max(OFFICIAL_LAUNCH_YEAR, new Date().getUTCFullYear())
 
-  return { launchYear, launchDateMs, cycleStartMs, currentYear }
+  return {
+    launchYear: OFFICIAL_LAUNCH_YEAR,
+    launchDateMs: OFFICIAL_LAUNCH_DATE_MS,
+    cycleStartMs: OFFICIAL_CYCLE_START_MS,
+    copyrightYear,
+  }
 }
 
 function getCountdownState(
@@ -216,13 +219,16 @@ export function ComingSoonPage() {
     }
   }, [materials, productTypes])
 
-  const [{ launchYear, launchDateMs, cycleStartMs, currentYear }] = useState(
+  const [{ launchYear, launchDateMs, cycleStartMs, copyrightYear }] = useState(
     () => getOfficialLaunchInfo(),
   )
 
-  const [countdown, setCountdown] = useState<CountdownState>(() =>
-    getCountdownState(launchDateMs, cycleStartMs),
-  )
+  const [countdown, setCountdown] = useState<CountdownState>(() => {
+    const initial = getCountdownState(launchDateMs, cycleStartMs)
+    // Defer DOM branch switch to `gmh-cs-launched` until post-hydration effect
+    // so prerendered Dec-2026 HTML never triggers React error #418 on Jan 1, 2027.
+    return initial.isLaunched ? { ...initial, isLaunched: false } : initial
+  })
   const [activeGroup, setActiveGroup] = useState<FilterGroupId>('all')
   const [copiedKey, setCopiedKey] = useState<CopyTargetKey | null>(null)
   const [liveStatus, setLiveStatus] = useState('')
@@ -237,9 +243,11 @@ export function ComingSoonPage() {
   const rfqSectionRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
-    const intervalId = window.setInterval(() => {
+    const syncCountdown = () => {
       setCountdown(getCountdownState(launchDateMs, cycleStartMs))
-    }, 1000)
+    }
+    syncCountdown()
+    const intervalId = window.setInterval(syncCountdown, 1000)
 
     return () => window.clearInterval(intervalId)
   }, [launchDateMs, cycleStartMs])
@@ -519,7 +527,9 @@ export function ComingSoonPage() {
             <span className="gmh-cs-utility__sep" aria-hidden="true" />
             <span className="gmh-cs-status-pill">
               <span className="gmh-cs-status-dot" aria-hidden="true" />
-              {`Pre-Launch · 01 Jan ${launchYear}`}
+              {countdown.isLaunched
+                ? `Official Launch · 01 Jan ${launchYear}`
+                : `Pre-Launch · 01 Jan ${launchYear}`}
             </span>
           </div>
         </div>
@@ -574,7 +584,8 @@ export function ComingSoonPage() {
 
           <div className="gmh-cs-header__right">
             <span className="gmh-cs-launch-badge">
-              Launching <strong>{`Jan 1, ${launchYear}`}</strong>
+              {countdown.isLaunched ? 'Launched ' : 'Launching '}
+              <strong>{`Jan 1, ${launchYear}`}</strong>
             </span>
             <a
               href="#trade-enquiry"
@@ -605,11 +616,11 @@ export function ComingSoonPage() {
 
               <div className="gmh-cs-hero-lockup">
                 <img
-                  src={site.schemaLogoPath ?? site.logoPath}
+                  src={site.logoRetinaPath ?? site.logoPath}
                   alt={`${site.brandName} Emblem`}
                   className="gmh-cs-emblem"
-                  width={512}
-                  height={357}
+                  width={192}
+                  height={134}
                   fetchPriority="high"
                   decoding="async"
                 />
@@ -1703,7 +1714,8 @@ export function ComingSoonPage() {
       <footer className="gmh-cs-footer">
         <div className="gmh-cs-footer__inner">
           <span className="gmh-cs-footer__left">
-            {`© ${currentYear} ${site.brandName}. All rights reserved.`}
+            &copy; <span suppressHydrationWarning>{copyrightYear}</span>{' '}
+            {site.brandName}. All rights reserved.
           </span>
           <span className="gmh-cs-footer__right">
             <strong>{site.shortName}</strong>

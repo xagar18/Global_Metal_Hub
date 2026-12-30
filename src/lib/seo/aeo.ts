@@ -85,7 +85,7 @@ export const HOME_AEO_FAQS: readonly TechnicalFaqItem[] = [
     id: 'home-faq-standards',
     question: 'Which international engineering standards are covered across Global Metal Hub specifications?',
     answer:
-      'Catalogue specifications reference applicable international material, product, and dimensional standards including ASTM, ASME, EN, DIN, JIS, and API for ferrous, copper, nickel, and titanium alloys, and official Hindalco documentation (EN 15088, EN 485-2, EN 755-2, IS 737, DNV/IRS marine approvals) exclusively for Aluminium.',
+      'Catalogue specifications reference applicable international material, product, and dimensional standards including ASTM, ASME, EN, DIN, JIS, and API for ferrous, copper, nickel, and titanium alloys, and official Hindalco documentation (EN 15088, EN 485-2, EN 755-2, IS 733 / IS 5484, DNV/IRS marine approvals) exclusively for Aluminium.',
   },
   {
     id: 'home-faq-rfq',
@@ -147,13 +147,13 @@ export const CORPORATE_AEO_FAQS: Readonly<Record<string, readonly TechnicalFaqIt
       id: 'industries-faq-marine-offshore',
       question: 'Which alloys are commonly requested for marine, seawater, and offshore environments?',
       answer:
-        'Procurement teams commonly specify Duplex 2205 (UNS S32205), Super Duplex 2507 (UNS S32750), Stainless Steel 316L / 904L / 254 SMO, Cu-Ni / Copper alloys, Monel 400, Inconel 625, Titanium Grade 2, and Marine-Grade Aluminium 5083 (H321/H116) / 5052 depending on temperature, chloride exposure, and code requirements.',
+        'Procurement teams commonly specify Duplex 2205 (UNS S32205), Super Duplex 2507 (UNS S32750), Stainless Steel 316L / 904L / 254 SMO, Copper & Brass alloys, Monel 400, Inconel 625, Titanium Grade 2, and Marine-Grade Aluminium 5083 (O / H111 / H321) / 5052 depending on temperature, chloride exposure, and code requirements.',
     },
     {
       id: 'industries-faq-high-temp',
       question: 'Which materials are catalogued for high-temperature boiler, furnace, and chemical service?',
       answer:
-        'Our catalogue includes ASTM A106 Gr B and A335 P11/P22/P91 chrome-moly alloy steels, SS 310S, SS 321, SS 347, Inconel 600/625/718, Incoloy 800/825, and Hastelloy C276/C22, matched to their form-specific ASTM/ASME standards.',
+        'Our catalogue includes ASTM A106 Gr B and A335 P11/P22 chrome-moly alloy steels, SS 310S, SS 321, SS 347, Inconel 600/625/718, Incoloy 800/825, and Hastelloy C276/C22, matched to their form-specific ASTM/ASME standards.',
     },
   ],
   '/quality': [

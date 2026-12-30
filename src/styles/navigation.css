@@ -245,12 +245,12 @@
     display: flex;
     align-items: stretch;
     height: 100%;
-    gap: 0;
+    gap: var(--space-1);
   }
 
   @media (min-width: 1280px) {
     .gmh-nav__list {
-      gap: var(--space-1);
+      gap: var(--space-2);
     }
   }
 
@@ -264,9 +264,9 @@
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    padding: 0 0.45rem;
+    padding: 0 0.65rem;
     font-family: var(--font-body);
-    font-size: 0.78125rem;
+    font-size: 0.8125rem;
     font-weight: var(--weight-semibold);
     color: var(--color-text-heading);
     text-decoration: none;
@@ -278,7 +278,7 @@
 
   @media (min-width: 1280px) {
     .gmh-nav-link {
-      padding: 0 0.7rem;
+      padding: 0 0.9rem;
       font-size: var(--text-sm);
       gap: var(--space-1);
     }

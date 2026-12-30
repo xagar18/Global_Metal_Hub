@@ -17,12 +17,13 @@
     align-items: center;
     justify-content: center;
     gap: var(--space-2);
+    max-width: 100%;
     min-height: 2.75rem;
     padding: 0.625rem 1.375rem;
     font-family: var(--font-body);
     font-size: var(--text-sm);
     font-weight: var(--weight-semibold);
-    line-height: 1.2;
+    line-height: 1.25;
     letter-spacing: 0.015em;
     text-decoration: none;
     border-radius: var(--radius-sm);
@@ -35,6 +36,13 @@
       color var(--duration-fast) var(--ease-out),
       box-shadow var(--duration-fast) var(--ease-out),
       transform var(--duration-fast) var(--ease-out);
+  }
+
+  @media (max-width: 640px) {
+    .gmh-btn {
+      white-space: normal;
+      text-align: center;
+    }
   }
 
   .gmh-btn svg {
@@ -287,18 +295,20 @@
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
+    max-width: 100%;
     padding: 0.22rem 0.62rem;
     font-family: var(--font-body);
     font-size: var(--text-2xs);
     font-weight: var(--weight-bold);
     letter-spacing: 0.05em;
     text-transform: uppercase;
-    line-height: 1.3;
+    line-height: 1.35;
     border-radius: var(--radius-xs);
     border: 1px solid var(--color-border-default);
     background-color: var(--color-bg-subtle);
     color: var(--color-text-heading);
-    white-space: nowrap;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 
   .gmh-badge--navy {
@@ -1552,8 +1562,14 @@
     padding-top: var(--space-3);
     border-top: 1px solid var(--color-border-subtle);
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
     gap: var(--space-3) var(--space-5);
+  }
+
+  @media (min-width: 480px) {
+    .gmh-aeo-facts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
   @media (min-width: 900px) {
