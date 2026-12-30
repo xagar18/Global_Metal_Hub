@@ -177,6 +177,18 @@ const CORPORATE_ROUTE_KEYWORDS: Record<string, readonly string[]> = {
     'metallurgical procurement FAQs',
     'Global Metal Hub technical library',
   ],
+  '/calculators': [
+    'industrial metal weight calculators',
+    'metal pipe weight calculator',
+    'sheet and plate weight calculator',
+    'metal coil strip length OD calculator',
+    'round flat square hex bar weight calculator',
+    'wire spool length weight calculator',
+    'seamless ring and circle weight calculator',
+    'structural section elbow flange calculator',
+    'stainless steel carbon steel alloy density calculator',
+    'Global Metal Hub metal calculators',
+  ],
   '/contact': [
     'Contact Global Metal Hub',
     'Global Metal Hub Mumbai address',

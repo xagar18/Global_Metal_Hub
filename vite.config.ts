@@ -47,6 +47,11 @@ export default defineConfig(({ isSsrBuild }) => ({
                   priority: 13,
                 },
                 {
+                  name: 'calculators',
+                  test: /src[\\/](lib[\\/]calculators|components[\\/]calculators|pages[\\/]Calculator)/,
+                  priority: 11,
+                },
+                {
                   name: 'corporate-data',
                   test: /src[\\/]data[\\/](company|industries|quality|technical-resources|contact)[\\/]/,
                   priority: 10,

@@ -25,7 +25,10 @@ pnpm run preview        # Preview production build locally
 
 ## Coming Soon Page Toggle
 
-The Coming Soon page is currently **enabled on `/`** (with an integrated pre-launch Supply Programme explorer and Quick RFQ composer; private site preview remains available via `/?preview=site`) and also remains available at `/coming-soon`.
+The Coming Soon page is currently **enabled on `/` in production** (`gmhmetal.com`, with an integrated pre-launch Supply Programme explorer and Quick RFQ composer) and also remains available directly at `/coming-soon`.
+
+- **Localhost (`pnpm run dev` / `pnpm run preview`)**: Automatically shows the **full main website** on `/` (`localhost`, `127.0.0.1`, `[::1]`) so you can inspect and develop the complete site locally. To preview the Coming Soon page on localhost, open `/coming-soon` or `/?preview=coming-soon`.
+- **Production (`gmhmetal.com`)**: Serves the **Coming Soon** page on `/` whenever `comingSoon.enabled` is `true` (private site preview remains available via `/?preview=site`).
 
 To enable or disable Coming Soon mode on `/`:
 

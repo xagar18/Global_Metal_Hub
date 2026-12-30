@@ -507,6 +507,11 @@ async function testLiveStaticHttpServing(): Promise<void> {
       '/quality',
       '/coating-and-surface-treatments',
       '/technical-resources',
+      '/calculators',
+      '/calculators/pipe',
+      '/calculators/sheet',
+      '/calculators/coil',
+      '/calculators/flanges',
       '/contact',
       '/request-a-quote',
       '/privacy-policy',
@@ -580,6 +585,7 @@ async function testLiveStaticHttpServing(): Promise<void> {
       '/products/unknown-material',
       '/products/aluminium/304',
       '/products/aluminium/7075/coils',
+      '/calculators/unknown-calculator',
     ]
 
     for (const route of notFoundRoutes) {
@@ -609,7 +615,7 @@ async function main(): Promise<void> {
   console.log('--------------------------------------------------')
   console.log('Product Hierarchy (14 -> 50 -> 342):     PASSED (408 unassigned combos strictly absent)')
   console.log('Enquiry Validation & Attachment Guards:  PASSED (7 required checks + zero-qty rejection)')
-  console.log('Live Static HTTP Probes (25 OK + 4 404): PASSED (clean URLs, /coming-soon, sitemap, robots, llms.txt, true 404)')
+  console.log('Live Static HTTP Probes (30 OK + 5 404): PASSED (clean URLs, /calculators/*, /coming-soon, sitemap, robots, llms.txt, true 404)')
   console.log('QA Verification PASSED with 0 failures.\n')
 }
 

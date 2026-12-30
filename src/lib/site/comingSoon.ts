@@ -1,10 +1,14 @@
 /**
  * Global Metal Hub — Coming Soon Mode Configuration Helpers
  *
- * Keeps the Coming Soon page disabled by default so visitors go directly to
- * the main website. To enable it explicitly:
- *   1. Set `comingSoon.enabled: true` in `src/data/site-config/site-config.json`, OR
- *   2. Set Netlify environment variable `VITE_COMING_SOON_ENABLED=true`.
+ * Production vs. Localhost Behaviour:
+ * - When `comingSoon.enabled: true` in `src/data/site-config/site-config.json`
+ *   (or `VITE_COMING_SOON_ENABLED=true`), production hosts (e.g., gmhmetal.com)
+ *   and build-time SSG prerendered `/` serve the Coming Soon page.
+ * - On local development/preview hosts (`localhost`, `127.0.0.1`, `[::1]`,
+ *   `0.0.0.0`, `*.localhost`), `/` automatically shows the full main website
+ *   for local inspection and development (append `?preview=coming-soon` or
+ *   visit `/coming-soon` anytime to inspect the Coming Soon page locally).
  */
 
 import { getSiteConfig } from '../catalog/queries.ts'
@@ -23,6 +27,23 @@ function parseBooleanFlag(value: unknown): boolean | null {
     return false
   }
   return null
+}
+
+/**
+ * Returns true when running on a local loopback / localhost hostname
+ * (used so local dev & preview show the original full website at `/`
+ * while production hosts like gmhmetal.com show Coming Soon).
+ */
+export function isLocalhostHostname(hostname: string): boolean {
+  const normalized = hostname.trim().toLowerCase()
+  return (
+    normalized === 'localhost' ||
+    normalized === '127.0.0.1' ||
+    normalized === '0.0.0.0' ||
+    normalized === '::1' ||
+    normalized === '[::1]' ||
+    normalized.endsWith('.localhost')
+  )
 }
 
 /**

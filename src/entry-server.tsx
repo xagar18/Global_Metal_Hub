@@ -10,6 +10,7 @@ import { StrictMode } from 'react'
 import { renderToString } from 'react-dom/server'
 import { StaticRouter } from 'react-router'
 import { AppRoutes } from './App.tsx'
+import { getAllCalculatorRoutePaths } from './lib/calculators/registry.ts'
 import { getAllCatalogueUrls } from './lib/catalog/queries.ts'
 import { generateLlmsFullTxt, generateLlmsTxt } from './lib/seo/llms.ts'
 import { renderHeadTagsHtml, resolveRouteSeo } from './lib/seo/metadata.ts'
@@ -38,7 +39,11 @@ const STATIC_SITE_ROUTES = [
 ]
 
 export function getPrerenderRoutes(): string[] {
-  return [...STATIC_SITE_ROUTES, ...getAllCatalogueUrls().map((entry) => entry.path)]
+  return [
+    ...STATIC_SITE_ROUTES,
+    ...getAllCalculatorRoutePaths(),
+    ...getAllCatalogueUrls().map((entry) => entry.path),
+  ]
 }
 
 export function renderRoute(url: string): RenderedRouteResult {

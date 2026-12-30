@@ -7,8 +7,11 @@ import {
   COMING_SOON_BYPASS_STORAGE_KEY,
   getComingSoonRoutePath,
   isComingSoonEnabled,
+  isLocalhostHostname,
 } from './lib/site/comingSoon.ts'
 import { AboutPage } from './pages/AboutPage.tsx'
+import { CalculatorDetailPage } from './pages/CalculatorDetailPage.tsx'
+import { CalculatorsIndexPage } from './pages/CalculatorsIndexPage.tsx'
 import { CoatingTreatmentsPage } from './pages/CoatingTreatmentsPage.tsx'
 import { ComingSoonPage } from './pages/ComingSoonPage.tsx'
 import { ContactPage } from './pages/ContactPage.tsx'
@@ -34,7 +37,18 @@ function subscribeComingSoonBypass(onStoreChange: () => void): () => void {
 function getComingSoonBypassSnapshot(): boolean {
   try {
     const params = new URLSearchParams(window.location.search)
+    if (params.get('preview') === 'coming-soon') {
+      return false
+    }
     if (params.get('preview') === 'site') {
+      return true
+    }
+    if (
+      (typeof import.meta !== 'undefined' &&
+        typeof import.meta.env !== 'undefined' &&
+        import.meta.env.DEV) ||
+      isLocalhostHostname(window.location.hostname)
+    ) {
       return true
     }
     return (
@@ -62,8 +76,11 @@ export function AppRoutes() {
   const showComingSoonAtRoot = comingSoonEnabled && !dismissedInSession
 
   const seo = useMemo(
-    () => resolveRouteSeo(location.pathname),
-    [location.pathname],
+    () =>
+      resolveRouteSeo(location.pathname, {
+        comingSoonActive: showComingSoonAtRoot,
+      }),
+    [location.pathname, showComingSoonAtRoot],
   )
   usePageSeo(seo)
 
@@ -124,6 +141,22 @@ export function AppRoutes() {
         element={
           <SiteLayout>
             <TechnicalResourcesPage />
+          </SiteLayout>
+        }
+      />
+      <Route
+        path="/calculators"
+        element={
+          <SiteLayout>
+            <CalculatorsIndexPage />
+          </SiteLayout>
+        }
+      />
+      <Route
+        path="/calculators/:calculatorSlug"
+        element={
+          <SiteLayout>
+            <CalculatorDetailPage />
           </SiteLayout>
         }
       />

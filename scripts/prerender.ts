@@ -114,6 +114,7 @@ function getSitemapHints(routePath: string): {
     routePath === '/industries' ||
     routePath === '/quality' ||
     routePath === '/technical-resources' ||
+    routePath === '/calculators' ||
     routePath === '/contact' ||
     routePath === '/request-a-quote'
   ) {
@@ -270,6 +271,7 @@ async function main(): Promise<void> {
     '/products/aluminium/304',
     '/products/aluminium/7075/coils',
     '/products/stainless-steel/304/unknown-form',
+    '/calculators/unknown-calculator',
   ]
 
   for (const probe of invalidRouteProbes) {

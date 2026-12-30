@@ -58,6 +58,7 @@ export function generateLlmsTxt(): string {
     `- [Quality & Certifications](${buildCanonicalUrl('/quality')}): Traceability, Mill Test Certificates (MTC), and inspection coordination.`,
     `- [Coating & Surface Treatments](${buildCanonicalUrl('/coating-and-surface-treatments')}): Enquiry-based pickling, passivation, polishing (2B, BA, No.4, mirror), galvanizing, and pipe coatings.`,
     `- [Technical Resources](${buildCanonicalUrl('/technical-resources')}): Alloy comparisons, ASTM/ASME/EN/DIN/JIS standards overview, pipe schedules, and engineering FAQs.`,
+    `- [Metal Weight Calculators](${buildCanonicalUrl('/calculators')}): 15 dedicated product-specific calculators for pipes, tubes, sheets, plates, coils, bars, wire, circles, rings, structural sections, butt-weld elbows, and plate/blind flanges.`,
     `- [Contact Us](${buildCanonicalUrl('/contact')}): Direct Mumbai sales & export desk, verified GSTIN, and registered office details.`,
     `- [Request a Quote](${buildCanonicalUrl('/request-a-quote')}): Structured B2B RFQ and multi-line BOQ enquiry form.`,
     '',

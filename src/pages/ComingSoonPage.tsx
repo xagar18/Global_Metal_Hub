@@ -16,6 +16,7 @@ import {
 } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
+import { Link } from 'react-router'
 import '../App.css'
 import {
   getAllMaterials,
@@ -560,6 +561,9 @@ export function ComingSoonPage() {
             <a href="#supply-programme" className="gmh-cs-header__nav-link">
               Supply Programme
             </a>
+            <Link to="/calculators" className="gmh-cs-header__nav-link">
+              Calculators
+            </Link>
             <a href="#trade-enquiry" className="gmh-cs-header__nav-link">
               Quick RFQ
             </a>

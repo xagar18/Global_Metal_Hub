@@ -54,6 +54,10 @@ export interface EnquiryFormProps {
   initialGradeSlug?: string
   initialProductSlug?: string
   initialTopic?: string
+  initialQuantity?: string
+  initialDimensions?: string
+  initialThickness?: string
+  initialAdditionalRequirements?: string
   /** Exact canonical URL when embedded directly on a material/grade/product page */
   productPageUrl?: string
   /** Optional custom button text (e.g. "Send Enquiry" on Contact page) */
@@ -96,6 +100,10 @@ export function EnquiryForm({
   initialGradeSlug = '',
   initialProductSlug = '',
   initialTopic = '',
+  initialQuantity = '',
+  initialDimensions = '',
+  initialThickness = '',
+  initialAdditionalRequirements = '',
   productPageUrl,
   submitLabel = 'Submit Quotation Enquiry',
   onSubmitPayload,
@@ -132,16 +140,17 @@ export function EnquiryForm({
         productFormName: form?.productType.name,
         topic: initialTopic,
       }),
-      quantity: '',
-      dimensions: '',
-      thickness: '',
+      quantity: initialQuantity,
+      dimensions: initialDimensions,
+      thickness: initialThickness,
       standard: '',
       deliveryLocation: '',
       requiredDeliveryDate: '',
       additionalRequirements:
-        initialTopic === 'MTC'
+        initialAdditionalRequirements ||
+        (initialTopic === 'MTC'
           ? 'Please include Mill Test Certificate (MTC) / technical datasheet availability.'
-          : '',
+          : ''),
       attachment: null,
     }
   }
@@ -152,7 +161,9 @@ export function EnquiryForm({
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [result, setResult] = useState<EnquirySubmissionResult | null>(null)
   const [copied, setCopied] = useState(false)
-  const [showOptionalSpecs, setShowOptionalSpecs] = useState(false)
+  const [showOptionalSpecs, setShowOptionalSpecs] = useState(
+    Boolean(initialDimensions || initialThickness),
+  )
 
   const selectedMaterial = values.materialSlug
     ? getMaterialBySlug(values.materialSlug)

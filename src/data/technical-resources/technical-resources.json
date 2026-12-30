@@ -59,7 +59,7 @@
   },
   "weightCalculationGuidance": {
     "heading": "Theoretical Weight Estimation Reference",
-    "summary": "Theoretical dispatch weight depends on verified alloy density and exact finished tolerances. We refrain from publishing unverified density constants online; share your dimensional bill of materials with our sales desk for exact calculated tonnage per grade and product form:",
+    "summary": "Use our dedicated product-specific metal calculators for instant theoretical weight checks backed by verified reference densities (and transparent TDS/tolerance notices for Aluminium and forged piping components), or share your dimensional BOQ with our sales desk for confirmed dispatch tonnage:",
     "formInputs": [
       { "form": "Pipes & Tubes", "inputs": "Outside Diameter (OD), Wall Thickness (WT), Total Length, and Material Grade" },
       { "form": "Plates, Sheets & Coils", "inputs": "Thickness, Width, Length (or Coil Weight), Piece Count, and Material Grade" },

@@ -32,6 +32,11 @@
       "href": "/technical-resources"
     },
     {
+      "id": "calculators",
+      "label": "Calculators",
+      "href": "/calculators"
+    },
+    {
       "id": "contact",
       "label": "Contact Us",
       "href": "/contact"
@@ -108,6 +113,7 @@
       "heading": "Resources & Catalogue",
       "links": [
         { "label": "All Products", "href": "/products" },
+        { "label": "Metal Weight Calculators", "href": "/calculators" },
         { "label": "Technical Resources & Blog", "href": "/technical-resources" },
         { "label": "Request a Quote", "href": "/request-a-quote" }
       ]

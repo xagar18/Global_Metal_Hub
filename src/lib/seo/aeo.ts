@@ -12,6 +12,7 @@
  * - 100% parity between visible on-page FAQs and FAQPage JSON-LD
  */
 
+import type { CalculatorDefinition } from '../../types/calculator.ts'
 import type {
   MaterialCategory,
   MaterialGrade,
@@ -217,6 +218,26 @@ export const CORPORATE_AEO_FAQS: Readonly<Record<string, readonly TechnicalFaqIt
         'Yes. Our quotation form validates PDF, Excel (.xlsx/.xls), CSV, and Word BOQ attachments and also generates a structured summary you can dispatch immediately via email to sales@gmhmetal.com.',
     },
   ],
+  '/calculators': [
+    {
+      id: 'calc-index-faq-separate',
+      question: 'Why does Global Metal Hub provide separate calculators for each metal product form?',
+      answer:
+        'Pipes, tubes, sheets, plates, coils, bars, wire, circles, rings, structural sections, butt-weld elbows, and flanges all require distinct dimensional inputs and engineering formulas. Separating each calculator avoids forcing incompatible parameters—such as pipe schedules, coil OD/PIW, hex across-flats, or flange bolt-hole deductions—into one generic form.',
+    },
+    {
+      id: 'calc-index-faq-densities',
+      question: 'Where do the alloy densities in Global Metal Hub calculators come from?',
+      answer:
+        'All 41 non-Aluminium grades pull verified room-temperature (~20 °C) reference densities directly from Global Metal Hub’s central technical database (sourced from ASM Handbooks, ASME BPVC, CDA, Outokumpu/Alleima, Special Metals, Haynes, and TIMET). For Aluminium, Global Metal Hub follows an exclusive Hindalco reference policy and flags numerical density as pending Hindalco TDS confirmation so unverified third-party constants are never silently assumed.',
+    },
+    {
+      id: 'calc-index-faq-tolerances',
+      question: 'Are calculated weights exact dispatch weights or theoretical engineering estimates?',
+      answer:
+        'All calculator outputs represent theoretical nominal weights based on ideal geometry and room-temperature reference density. Actual mill dispatch weight can vary within standard dimensional and rolling tolerances (such as ASTM A312/A106 wall tolerances or ASTM A480/A20 plate crown), and complex forged components like ASME B16.5 hubbed flanges or B16.9 tees require standard dimensional weight tables.',
+    },
+  ],
 }
 
 export function getHomeEffectiveFaqs(): readonly TechnicalFaqItem[] {
@@ -329,8 +350,45 @@ export function getCorporateAeoBrief(pathname: string): AeoQuickAnswerBrief | nu
           { label: 'Scope', value: 'Domestic India & Worldwide Export' },
         ],
       }
+    case '/calculators':
+      return {
+        eyebrow: 'Engineering Calculators Summary',
+        question: 'Which metal weight calculators are available on Global Metal Hub?',
+        answer:
+          'Global Metal Hub provides 15 dedicated product-specific calculators covering Pipes, Tubes (Round/BWG, Square, Rectangular), Sheets, Plates, Coils (3-way Weight/Length/OD), Round/Flat/Square/Hex Bars, Wire, Circles, Seamless Rings, Structural Sections, Butt-Weld Elbows, and Plate/Blind Flanges—linked directly to verified alloy densities and transparent assumption flags.',
+        facts: [
+          { label: 'Dedicated Tools', value: '15 Product Calculators' },
+          { label: 'Alloy Coverage', value: '41 Verified Densities + Custom' },
+          { label: 'Aluminium Policy', value: 'Hindalco TDS Flagged Explicitly' },
+          { label: 'RFQ Handoff', value: 'One-Click Spec Prefill' },
+        ],
+      }
     default:
       return null
+  }
+}
+
+export function buildCalculatorAeoBrief(
+  calculator: CalculatorDefinition,
+): AeoQuickAnswerBrief {
+  return {
+    eyebrow: 'Documented Formula Summary',
+    question: calculator.aeoQuestion,
+    answer: calculator.aeoAnswer,
+    facts: [
+      { label: 'Product Scope', value: calculator.shortTitle },
+      { label: 'Formula Basis', value: calculator.formulaBadge },
+      {
+        label: 'Density Source',
+        value: '41 Verified Grades + Custom',
+      },
+      {
+        label: 'Calculation Status',
+        value: calculator.hasApproximationNote
+          ? 'Geometric Model (Assumptions Flagged)'
+          : 'Exact Nominal Geometry',
+      },
+    ],
   }
 }
 

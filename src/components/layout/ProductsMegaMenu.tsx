@@ -158,6 +158,16 @@ export function ProductsMegaMenu({
 
           <div className="gmh-megamenu__bar-actions">
             <Link
+              to="/calculators"
+              className="gmh-link gmh-link--arrow"
+              tabIndex={isOpen ? 0 : -1}
+              onClick={onClose}
+            >
+              <span>Weight Calculators</span>
+              <ArrowRight size={14} aria-hidden="true" />
+            </Link>
+
+            <Link
               to={data.allProductsHref}
               className="gmh-link gmh-link--arrow"
               tabIndex={isOpen ? 0 : -1}

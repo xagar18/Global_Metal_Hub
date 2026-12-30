@@ -1,5 +1,9 @@
-import { ArrowLeft, ArrowRight, Mail, Phone } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Calculator, Mail, Phone } from 'lucide-react'
 import { Link } from 'react-router'
+import {
+  buildCalculatorUrl,
+  getCalculatorByProductTypeId,
+} from '../../lib/calculators/registry.ts'
 import {
   getProductFormSpecProfile,
   getProductVisualPath,
@@ -89,6 +93,13 @@ export function ProductFormPageTemplate({
     gradeSlug: grade.slug,
     productSlug: productType.slug,
   })
+  const matchedCalculator = getCalculatorByProductTypeId(productType.id)
+  const calculatorHref = matchedCalculator
+    ? buildCalculatorUrl(matchedCalculator.slug, {
+        materialSlug: material.slug,
+        gradeSlug: grade.slug,
+      })
+    : null
 
   const gradeTech = tech?.gradeTechnical ?? null
   const alExt = tech?.aluminiumExtension ?? null
@@ -388,6 +399,15 @@ export function ProductFormPageTemplate({
                   borderTop: '1px solid var(--color-border-subtle)',
                 }}
               >
+                {calculatorHref && (
+                  <Link
+                    to={calculatorHref}
+                    className="gmh-btn gmh-btn--primary gmh-btn--sm gmh-btn--block"
+                  >
+                    <Calculator size={14} aria-hidden="true" />
+                    <span>Calculate {productType.singularName} Weight</span>
+                  </Link>
+                )}
                 <Link
                   to={buildGradeUrl(material.slug, grade.slug)}
                   className="gmh-btn gmh-btn--secondary gmh-btn--sm gmh-btn--block"

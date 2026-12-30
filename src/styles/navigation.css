@@ -264,9 +264,9 @@
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    padding: 0 0.6rem;
+    padding: 0 0.45rem;
     font-family: var(--font-body);
-    font-size: 0.8125rem;
+    font-size: 0.78125rem;
     font-weight: var(--weight-semibold);
     color: var(--color-text-heading);
     text-decoration: none;
@@ -278,7 +278,7 @@
 
   @media (min-width: 1280px) {
     .gmh-nav-link {
-      padding: 0 0.85rem;
+      padding: 0 0.7rem;
       font-size: var(--text-sm);
       gap: var(--space-1);
     }

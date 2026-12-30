@@ -26,6 +26,10 @@ export function RequestQuotePage() {
   const prefillForm =
     searchParams.get('form') ?? searchParams.get('product') ?? ''
   const prefillTopic = searchParams.get('topic') ?? ''
+  const prefillQty = searchParams.get('qty') ?? ''
+  const prefillDims = searchParams.get('dims') ?? ''
+  const prefillThickness = searchParams.get('thickness') ?? ''
+  const prefillNotes = searchParams.get('notes') ?? ''
 
   return (
     <article>
@@ -48,7 +52,7 @@ export function RequestQuotePage() {
         <div className="gmh-container gmh-container--wide">
           <div className="gmh-enquiry-layout">
             <EnquiryForm
-              key={`${prefillMaterial}|${prefillGrade}|${prefillForm}|${prefillTopic}`}
+              key={`${prefillMaterial}|${prefillGrade}|${prefillForm}|${prefillTopic}|${prefillQty}|${prefillDims}|${prefillThickness}`}
               idPrefix="quote-rfq"
               eyebrow="Structured RFQ"
               heading="Quotation Details"
@@ -57,6 +61,10 @@ export function RequestQuotePage() {
               initialGradeSlug={prefillGrade}
               initialProductSlug={prefillForm}
               initialTopic={prefillTopic}
+              initialQuantity={prefillQty}
+              initialDimensions={prefillDims}
+              initialThickness={prefillThickness}
+              initialAdditionalRequirements={prefillNotes}
             />
 
             <aside className="gmh-stack gmh-stack--md">

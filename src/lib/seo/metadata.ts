@@ -8,6 +8,12 @@
 
 import type { ResolvedPageSeo, RobotsDirective } from '../../types/seo.ts'
 import {
+  buildCalculatorUrl,
+  CALCULATORS_ROOT_PATH,
+  getAllCalculators,
+  getCalculatorBySlug,
+} from '../calculators/registry.ts'
+import {
   buildGradeProductUrl,
   buildGradeUrl,
   buildMaterialUrl,
@@ -182,7 +188,10 @@ const CORPORATE_ROUTES_SEO: Record<
   },
 }
 
-export function resolveRouteSeo(rawPathname: string): ResolvedPageSeo {
+export function resolveRouteSeo(
+  rawPathname: string,
+  options?: { comingSoonActive?: boolean },
+): ResolvedPageSeo {
   const site = getSiteConfig()
   const pathname = normalizePathname(rawPathname)
   const ogImage = getDefaultOgImage()
@@ -191,7 +200,7 @@ export function resolveRouteSeo(rawPathname: string): ResolvedPageSeo {
   if (pathname === '/') {
     const canonicalUrl = buildCanonicalUrl('/')
     const keywords = getHomeKeywords()
-    const comingSoonActive = isComingSoonEnabled()
+    const comingSoonActive = options?.comingSoonActive ?? isComingSoonEnabled()
     const title = comingSoonActive
       ? 'Global Metal Hub — Industrial Metals Supplier, Stockist & Exporter (Pre-Launch)'
       : 'Global Metal Hub — Industrial Metals Supplier, Stockist & Exporter India'
@@ -314,6 +323,98 @@ export function resolveRouteSeo(rawPathname: string): ResolvedPageSeo {
       ogSiteName: site.brandName,
       ogImage,
       jsonLd,
+      isNotFound: false,
+    }
+  }
+
+  // 1c. Engineering Metal Calculators Hub (/calculators) & Individual Calculators (/calculators/:slug)
+  if (pathname === CALCULATORS_ROOT_PATH) {
+    const canonicalUrl = buildCanonicalUrl(CALCULATORS_ROOT_PATH)
+    const allCalculators = getAllCalculators()
+    const keywords = getCorporateKeywords(CALCULATORS_ROOT_PATH)
+    const title = `Industrial Metal Weight Calculators — 15 Product Forms | ${site.brandName}`
+    const description =
+      'Calculate theoretical metal weights using 15 dedicated product-specific calculators: Pipes (ASME B36.10M/B36.19M), Tubes (BWG/Box), Sheets, Plates, Coils, Bars, Wire, Circles, Rings, Structural Sections, Elbows & Flanges.'
+    const breadcrumbs = [
+      { label: 'Home', href: '/' },
+      { label: 'Calculators' },
+    ]
+
+    return {
+      title,
+      description,
+      keywords,
+      canonicalUrl,
+      robots: INDEX_ROBOTS,
+      ogType: 'website',
+      ogTitle: title,
+      ogDescription: description,
+      ogUrl: canonicalUrl,
+      ogSiteName: site.brandName,
+      ogImage,
+      jsonLd: [
+        buildOrganizationSchema(site),
+        buildBreadcrumbListSchema(breadcrumbs, site.siteUrl, CALCULATORS_ROOT_PATH),
+        buildCollectionPageSchema({
+          site,
+          name: 'Industrial Metal Weight Calculators',
+          description,
+          canonicalUrl,
+          keywords,
+          itemUrls: allCalculators.map((calc) => ({
+            name: calc.title,
+            url: buildCanonicalUrl(buildCalculatorUrl(calc.slug)),
+          })),
+        }),
+        buildFaqPageSchema(CORPORATE_AEO_FAQS[CALCULATORS_ROOT_PATH] ?? []),
+      ],
+      isNotFound: false,
+    }
+  }
+
+  if (pathname.startsWith(`${CALCULATORS_ROOT_PATH}/`)) {
+    const segments = pathname
+      .slice(CALCULATORS_ROOT_PATH.length + 1)
+      .split('/')
+      .filter(Boolean)
+
+    if (segments.length !== 1) return buildNotFoundSeo()
+    const calculator = getCalculatorBySlug(segments[0])
+    if (!calculator) return buildNotFoundSeo()
+
+    const path = buildCalculatorUrl(calculator.slug)
+    const canonicalUrl = buildCanonicalUrl(path)
+    const breadcrumbs = [
+      { label: 'Home', href: '/' },
+      { label: 'Calculators', href: CALCULATORS_ROOT_PATH },
+      { label: calculator.shortTitle },
+    ]
+
+    return {
+      title: calculator.seo.title,
+      description: calculator.seo.description,
+      keywords: [...calculator.seo.keywords],
+      canonicalUrl,
+      robots: INDEX_ROBOTS,
+      ogType: 'website',
+      ogTitle: calculator.seo.title,
+      ogDescription: calculator.seo.description,
+      ogUrl: canonicalUrl,
+      ogSiteName: site.brandName,
+      ogImage,
+      jsonLd: [
+        buildOrganizationSchema(site),
+        buildBreadcrumbListSchema(breadcrumbs, site.siteUrl, path),
+        buildWebPageSchema({
+          site,
+          name: calculator.seo.title,
+          description: calculator.seo.description,
+          url: canonicalUrl,
+          keywords: calculator.seo.keywords,
+          aboutName: calculator.title,
+        }),
+        buildFaqPageSchema(calculator.faqs),
+      ],
       isNotFound: false,
     }
   }

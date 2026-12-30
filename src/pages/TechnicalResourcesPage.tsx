@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, CheckCircle2, Scale } from 'lucide-react'
+import { ArrowRight, BookOpen, Calculator, CheckCircle2, Scale } from 'lucide-react'
 import { Link } from 'react-router'
 import { EnquiryCTA } from '../components/catalog/EnquiryCTA.tsx'
 import { CorporatePageHero } from '../components/corporate/CorporatePageHero.tsx'
@@ -296,8 +296,15 @@ export function TechnicalResourcesPage() {
 
               <div className="gmh-cluster">
                 <Link
-                  to="/request-a-quote?topic=Weight%20%26%20Tonnage%20Estimate"
+                  to="/calculators"
                   className="gmh-btn gmh-btn--primary gmh-btn--sm"
+                >
+                  <Calculator size={14} aria-hidden="true" />
+                  <span>Open Metal Weight Calculators</span>
+                </Link>
+                <Link
+                  to="/request-a-quote?topic=Weight%20%26%20Tonnage%20Estimate"
+                  className="gmh-btn gmh-btn--secondary gmh-btn--sm"
                 >
                   <Scale size={14} aria-hidden="true" />
                   <span>Request Calculated BOQ Weight</span>
