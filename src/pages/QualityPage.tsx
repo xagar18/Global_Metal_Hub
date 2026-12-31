@@ -5,11 +5,12 @@ import { CorporatePageHero } from '../components/corporate/CorporatePageHero.tsx
 import { FeatureCardGrid } from '../components/corporate/FeatureCardGrid.tsx'
 import { AeoQuickAnswer } from '../components/technical/AeoQuickAnswer.tsx'
 import { TechnicalFaqSection } from '../components/technical/TechnicalFaqSection.tsx'
-import { PRODUCTS_ROOT_PATH } from '../lib/catalog/queries.ts'
+import { getSiteConfig, PRODUCTS_ROOT_PATH } from '../lib/catalog/queries.ts'
 import { qualityPageData } from '../lib/corporate/index.ts'
 import { CORPORATE_AEO_FAQS, getCorporateAeoBrief } from '../lib/seo/aeo.ts'
 
 export function QualityPage() {
+  const site = getSiteConfig()
   const aeoBrief = getCorporateAeoBrief('/quality')
   const pageFaqs = CORPORATE_AEO_FAQS['/quality'] ?? []
   const hasVerifiedCerts =
@@ -194,21 +195,41 @@ export function QualityPage() {
               ))}
             </div>
           ) : (
-            <div className="gmh-spec-notice" role="status">
-              <FileCheck2
-                className="gmh-spec-notice__icon"
-                aria-hidden="true"
-              />
-              <div className="gmh-spec-notice__body">
-                <p className="gmh-spec-notice__title">
-                  Company Registration &amp; Mill Test Documentation Available
-                  on Request
-                </p>
-                <p className="gmh-spec-notice__text">
+            <div className="gmh-grid gmh-grid--cols-2">
+              <div className="gmh-card gmh-card--compact">
+                <div className="gmh-card__header">
+                  <h3 className="gmh-card__title">Verified Trade Registration</h3>
+                  <ShieldCheck size={18} aria-hidden="true" />
+                </div>
+                <dl className="gmh-mat-overview-list" style={{ marginTop: 'var(--space-3)' }}>
+                  <div className="gmh-mat-overview-row">
+                    <dt>Trade Name</dt>
+                    <dd>{site.tradeName ?? site.brandName}</dd>
+                  </div>
+                  <div className="gmh-mat-overview-row">
+                    <dt>GSTIN</dt>
+                    <dd className="gmh-code-spec">{site.contact.gstin}</dd>
+                  </div>
+                  {site.contact.headquartersLocation && (
+                    <div className="gmh-mat-overview-row">
+                      <dt>Headquarters</dt>
+                      <dd>{site.contact.headquartersLocation}</dd>
+                    </div>
+                  )}
+                </dl>
+              </div>
+
+              <div className="gmh-card gmh-card--compact">
+                <div className="gmh-card__header">
+                  <h3 className="gmh-card__title">Order-Specific Mill Documentation</h3>
+                  <FileCheck2 size={18} aria-hidden="true" />
+                </div>
+                <p className="gmh-card__body" style={{ marginTop: 'var(--space-3)' }}>
                   Global Metal Hub publishes only officially verified company
-                  certifications. Supplier credentials, tax registration details
-                  (GSTIN), and order-specific Mill Test Certificates (MTC) from
-                  producing mills are provided directly upon commercial enquiry.
+                  credentials and never displays unverified accreditation badges.
+                  Producing-mill EN 10204 3.1 Mill Test Certificates (MTC),
+                  heat-number traceability sheets, and third-party inspection
+                  dossiers are coordinated and supplied with confirmed orders.
                 </p>
               </div>
             </div>

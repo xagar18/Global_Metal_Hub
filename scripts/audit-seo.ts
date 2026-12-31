@@ -24,7 +24,7 @@ const FORBIDDEN_JSONLD_KEYS = new Set([
   'review',
   'hasCredential',
 ])
-const NON_INDEXABLE_HTML_FILES = new Set(['404.html', 'coming-soon/index.html'])
+const NON_INDEXABLE_HTML_FILES = new Set(['404.html', '__forms.html'])
 
 function collectHtmlFiles(dir: string, results: string[] = []): string[] {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -443,26 +443,34 @@ function main(): void {
     }
   }
 
-  // 5b. Verify dedicated Coming Soon route (available on demand, noindex, with button to main site)
+  // 5b. Verify no Coming Soon page or placeholder remnants exist in production dist/
   const comingSoonPath = path.join(DIST_DIR, 'coming-soon', 'index.html')
-  if (!fs.existsSync(comingSoonPath)) {
-    errors.push('Missing dist/coming-soon/index.html')
+  if (fs.existsSync(comingSoonPath)) {
+    errors.push('Legacy dist/coming-soon/index.html must not exist in production build')
+  }
+  const homeHtmlPath = path.join(DIST_DIR, 'index.html')
+  if (fs.existsSync(homeHtmlPath)) {
+    const homeHtml = fs.readFileSync(homeHtmlPath, 'utf8')
+    if (
+      /coming soon|under construction|pre-launch|frontend demonstration/i.test(
+        homeHtml,
+      )
+    ) {
+      errors.push('dist/index.html contains pre-launch or coming-soon placeholder text')
+    }
+  }
+
+  // 5c. Verify static Netlify Forms detection file (noindex, excluded from sitemap)
+  const netlifyFormsPath = path.join(DIST_DIR, '__forms.html')
+  if (!fs.existsSync(netlifyFormsPath)) {
+    errors.push('Missing dist/__forms.html Netlify Forms detection template')
   } else {
-    const htmlComingSoon = fs.readFileSync(comingSoonPath, 'utf8')
-    if (!htmlComingSoon.includes('content="noindex, follow"')) {
-      errors.push('dist/coming-soon/index.html missing robots noindex, follow directive')
+    const formsHtml = fs.readFileSync(netlifyFormsPath, 'utf8')
+    if (!formsHtml.includes('data-netlify="true"') || !formsHtml.includes('name="gmh-enquiry"')) {
+      errors.push('dist/__forms.html missing data-netlify="true" or name="gmh-enquiry"')
     }
-    if (htmlComingSoon.includes('rel="canonical"')) {
-      errors.push('dist/coming-soon/index.html must not emit a canonical link')
-    }
-    if (htmlComingSoon.includes('Access Main Website')) {
-      errors.push('dist/coming-soon/index.html must not expose the "Access Main Website" button while in Coming Soon mode')
-    }
-    if (!htmlComingSoon.includes('Our Website is Coming Soon')) {
-      errors.push('dist/coming-soon/index.html missing Coming Soon headline')
-    }
-    if (htmlComingSoon.includes('logo gmh')) {
-      errors.push('dist/coming-soon/index.html references unoptimized legacy logo')
+    if (!formsHtml.includes('content="noindex, nofollow"')) {
+      errors.push('dist/__forms.html missing robots noindex, nofollow directive')
     }
   }
 

@@ -23,7 +23,6 @@ import type {
   ResolvedGradeTechnicalData,
   ResolvedProductFormTechnicalData,
 } from '../../types/technical.ts'
-import { isComingSoonEnabled } from '../site/comingSoon.ts'
 
 export interface AeoKeyFact {
   label: string
@@ -38,35 +37,8 @@ export interface AeoQuickAnswerBrief {
 }
 
 /* --------------------------------------------------------------------------
-   1. CORPORATE, HOME, COMING SOON & CATALOGUE INDEX AEO BRIEFS + VISIBLE FAQS
+   1. CORPORATE, HOME & CATALOGUE INDEX AEO BRIEFS + VISIBLE FAQS
    -------------------------------------------------------------------------- */
-
-export const COMING_SOON_FAQS: readonly TechnicalFaqItem[] = [
-  {
-    id: 'cs-faq-what-is-gmh',
-    question: 'What is Global Metal Hub and what industrial metals do you supply?',
-    answer:
-      'Global Metal Hub (GSTIN: 27CBYPC3668K1ZW), based in Mumbai, Maharashtra, India, is an independent B2B industrial metal supplier, stockist, and exporter covering 14 alloy families, 50 grades, and 15 product forms—including stainless steel, duplex and super duplex steel, carbon and alloy steel, aluminium, copper, brass, nickel alloys (Inconel, Hastelloy, Monel, Incoloy), and titanium.',
-  },
-  {
-    id: 'cs-faq-order-before-launch',
-    question: 'Can industrial buyers request quotations before the January 1, 2027 website launch?',
-    answer:
-      'Yes. Our Mumbai sales and export desk is fully operational today for domestic and international quotations. You can submit a structured RFQ directly on this page, email sales@gmhmetal.com, or call +91 7506690181.',
-  },
-  {
-    id: 'cs-faq-manufacturer-or-supplier',
-    question: 'Is Global Metal Hub a primary mill manufacturer or an industrial stockist and exporter?',
-    answer:
-      'Global Metal Hub operates strictly as an industrial metal supplier, stockist, and export trading house—not an OEM steel mill. This enables multi-alloy order consolidation across pipes, tubes, plates, sheets, coils, bars, wire, fittings, flanges, circles, rings, and structural sections.',
-  },
-  {
-    id: 'cs-faq-mtc-documentation',
-    question: 'Does Global Metal Hub coordinate Mill Test Certificates (MTC) and export packing?',
-    answer:
-      'Yes. Mill Test Certificates (such as EN 10204 3.1 where applicable), heat traceability records, buyer-nominated inspection support, and seaworthy export packing are coordinated in alignment with confirmed purchase order specifications.',
-  },
-]
 
 export const HOME_AEO_FAQS: readonly TechnicalFaqItem[] = [
   {
@@ -238,10 +210,6 @@ export const CORPORATE_AEO_FAQS: Readonly<Record<string, readonly TechnicalFaqIt
         'All calculator outputs represent theoretical nominal weights based on ideal geometry and room-temperature reference density. Actual mill dispatch weight can vary within standard dimensional and rolling tolerances (such as ASTM A312/A106 wall tolerances or ASTM A480/A20 plate crown), and complex forged components like ASME B16.5 hubbed flanges or B16.9 tees require standard dimensional weight tables.',
     },
   ],
-}
-
-export function getHomeEffectiveFaqs(): readonly TechnicalFaqItem[] {
-  return isComingSoonEnabled() ? COMING_SOON_FAQS : HOME_AEO_FAQS
 }
 
 export function getCorporateAeoBrief(pathname: string): AeoQuickAnswerBrief | null {

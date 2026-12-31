@@ -18,7 +18,6 @@ import type {
   ResolvedGradeTechnicalData,
   ResolvedProductFormTechnicalData,
 } from '../../types/technical.ts'
-import { isComingSoonEnabled } from '../site/comingSoon.ts'
 
 const MAX_KEYWORDS_PER_PAGE = 14
 
@@ -60,23 +59,6 @@ function formatEnKeyword(enNumber: string): string {
 }
 
 export function getHomeKeywords(): string[] {
-  if (isComingSoonEnabled()) {
-    return finalizeKeywords([
-      'Global Metal Hub',
-      'Global Metal Hub India',
-      'industrial metals supplier Mumbai',
-      'metal stockist and exporter India',
-      'stainless steel pipes and plates supplier',
-      'duplex steel 2205 supplier',
-      'aluminium sheets and plates exporter',
-      'carbon steel and alloy steel pipes',
-      'Inconel Hastelloy Monel supplier',
-      'titanium bars and tubes India',
-      'B2B industrial metals RFQ',
-      'GSTIN 27CBYPC3668K1ZW',
-    ])
-  }
-
   return finalizeKeywords([
     'Global Metal Hub',
     'industrial metals supplier India',
@@ -90,18 +72,6 @@ export function getHomeKeywords(): string[] {
     'copper brass titanium supplier',
     'industrial flanges and pipe fittings',
     'ASTM ASME EN DIN industrial metals',
-  ])
-}
-
-export function getComingSoonKeywords(): string[] {
-  return finalizeKeywords([
-    'Global Metal Hub coming soon',
-    'Global Metal Hub pre-launch trade desk',
-    'industrial metals supplier Mumbai',
-    'B2B metal stockist exporter India',
-    'industrial metals quotation India',
-    'stainless steel duplex aluminium nickel alloys',
-    'sales@gmhmetal.com',
   ])
 }
 

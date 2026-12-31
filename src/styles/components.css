@@ -947,7 +947,7 @@
     color: var(--color-status-error);
   }
 
-  .gmh-form-alert--demo {
+  .gmh-form-alert--ready {
     background-color: var(--color-bg-gold-soft);
     border-color: var(--brand-gold);
     color: var(--color-text-heading);

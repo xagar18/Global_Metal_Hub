@@ -4,15 +4,11 @@
   "shortName": "GMH",
   "tagline": "Metal Trading & Supply",
   "siteUrl": "https://gmhmetal.com",
-  "siteUrlVerified": false,
+  "siteUrlVerified": true,
   "logoPath": "/brand/gmh-logo-96.png",
   "logoRetinaPath": "/brand/gmh-logo-192.png",
   "schemaLogoPath": "/brand/gmh-logo-512.png",
   "ogImagePath": "/brand/gmh-og-card.png",
-  "comingSoon": {
-    "enabled": true,
-    "routePath": "/coming-soon"
-  },
   "contact": {
     "salesEmail": "sales@gmhmetal.com",
     "phoneDisplay": "+91 7506690181",

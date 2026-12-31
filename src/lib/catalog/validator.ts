@@ -501,19 +501,6 @@ function validateSiteConfig(
     errors.push({ severity: 'error', scope: `${scope}.defaultSeo`, message: 'Invalid `defaultSeo`.' })
   }
 
-  if (raw.comingSoon !== undefined) {
-    if (!isRecord(raw.comingSoon)) {
-      errors.push({ severity: 'error', scope: `${scope}.comingSoon`, message: '`comingSoon` must be an object.' })
-    } else {
-      if (typeof raw.comingSoon.enabled !== 'boolean') {
-        errors.push({ severity: 'error', scope: `${scope}.comingSoon`, message: '`comingSoon.enabled` must be a boolean.' })
-      }
-      if (!isNonEmptyString(raw.comingSoon.routePath) || !raw.comingSoon.routePath.startsWith('/')) {
-        errors.push({ severity: 'error', scope: `${scope}.comingSoon`, message: '`comingSoon.routePath` must start with "/".' })
-      }
-    }
-  }
-
   return raw as unknown as SiteConfig
 }
 

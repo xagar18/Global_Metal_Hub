@@ -446,7 +446,7 @@ function testFrontendEnquiryValidation(): void {
   )
   assert.equal(siteConfig.tradeName, 'GLOBAL METAL HUB')
   assert.equal(siteConfig.contact.gstin, '27CBYPC3668K1ZW')
-  assert.equal(typeof siteConfig.comingSoon?.enabled, 'boolean')
+  assert.equal(siteConfig.siteUrlVerified, true)
   assert.equal(contactData.businessAddress.verified, true)
   assert.equal(contactData.businessAddress.city, 'Mumbai')
   assert.equal(contactData.businessAddress.state, 'Maharashtra')
@@ -516,7 +516,6 @@ async function testLiveStaticHttpServing(): Promise<void> {
       '/request-a-quote',
       '/privacy-policy',
       '/terms',
-      '/coming-soon',
       '/products',
       '/products/stainless-steel',
       '/products/stainless-steel/304',
@@ -533,11 +532,6 @@ async function testLiveStaticHttpServing(): Promise<void> {
       '/images/hero-industrial-metals.svg',
     ]
 
-    const siteConfig = readJson<SiteConfig>(
-      path.join(DATA_DIR, 'site-config', 'site-config.json'),
-    )
-    const comingSoonEnabled = siteConfig.comingSoon?.enabled === true
-
     for (const route of okRoutes) {
       const resp = await fetch(`${baseUrl}${route}`)
       assert.equal(
@@ -547,38 +541,22 @@ async function testLiveStaticHttpServing(): Promise<void> {
       )
       if (route === '/') {
         const homeHtml = await resp.text()
-        if (comingSoonEnabled) {
-          assert.ok(
-            homeHtml.includes('Our Website is Coming Soon') &&
-              !homeHtml.includes('Access Main Website') &&
-              homeHtml.includes('sales@gmhmetal.com') &&
-              homeHtml.includes('id="supply-programme"') &&
-              homeHtml.includes('id="trade-enquiry"') &&
-              homeHtml.includes('Chaurasia Bhavan') &&
-              homeHtml.includes('00:00 IST'),
-            'Root route "/" must serve the upgraded Coming Soon page with Supply Programme, Quick RFQ, verified Mumbai address, IST target, and zero Access Main Website button',
-          )
-        } else {
-          assert.ok(
-            !homeHtml.includes('Our Website is Coming Soon'),
-            'Root route "/" must serve the main website when Coming Soon is disabled',
-          )
-        }
-      }
-      if (route === '/coming-soon') {
-        const csHtml = await resp.text()
         assert.ok(
-          csHtml.includes('Our Website is Coming Soon') &&
-            !csHtml.includes('Access Main Website') &&
-            csHtml.includes('sales@gmhmetal.com') &&
-            csHtml.includes('27CBYPC3668K1ZW') &&
-            csHtml.includes('id="supply-programme"') &&
-            csHtml.includes('id="trade-enquiry"') &&
-            csHtml.includes('Chaurasia Bhavan'),
-          'Coming Soon route must display the upgraded pre-launch portal with Supply Programme, Quick RFQ, verified Mumbai address, and zero Access Main Website button',
+          !homeHtml.includes('Our Website is Coming Soon') &&
+            !homeHtml.includes('Pre-Launch') &&
+            homeHtml.includes('Your Global Partner for Industrial Metals') &&
+            homeHtml.includes('Explore Products') &&
+            homeHtml.includes('sales@gmhmetal.com'),
+          'Root route "/" must serve the live production HomePage with zero Coming Soon content',
         )
       }
     }
+
+    assert.equal(
+      fs.existsSync(path.join(DIST_DIR, 'coming-soon', 'index.html')),
+      false,
+      'Production dist/ must not emit coming-soon/index.html',
+    )
 
     const notFoundRoutes = [
       '/nonexistent-page',
@@ -615,7 +593,7 @@ async function main(): Promise<void> {
   console.log('--------------------------------------------------')
   console.log('Product Hierarchy (14 -> 50 -> 342):     PASSED (408 unassigned combos strictly absent)')
   console.log('Enquiry Validation & Attachment Guards:  PASSED (7 required checks + zero-qty rejection)')
-  console.log('Live Static HTTP Probes (30 OK + 5 404): PASSED (clean URLs, /calculators/*, /coming-soon, sitemap, robots, llms.txt, true 404)')
+  console.log('Live Static HTTP Probes (29 OK + 5 404): PASSED (clean URLs, /calculators/*, sitemap, robots, llms.txt, true 404, zero Coming Soon)')
   console.log('QA Verification PASSED with 0 failures.\n')
 }
 

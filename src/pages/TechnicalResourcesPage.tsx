@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, Calculator, CheckCircle2, Scale } from 'lucide-react'
+import { ArrowRight, Calculator, CheckCircle2, Scale } from 'lucide-react'
 import { Link } from 'react-router'
 import { EnquiryCTA } from '../components/catalog/EnquiryCTA.tsx'
 import { CorporatePageHero } from '../components/corporate/CorporatePageHero.tsx'
@@ -321,59 +321,50 @@ export function TechnicalResourcesPage() {
         </div>
       </section>
 
-      {/* 6. TECHNICAL ARTICLES & GUIDES (BLOG HUB) */}
+      {/* 6. ENGINEERING GUIDES & METALLURGY BRIEFS */}
       <section
         id="technical-articles"
         className="gmh-section gmh-section--grey gmh-section--bordered-top gmh-section--bordered-bottom"
         aria-labelledby="tech-blog-heading"
       >
-        <div className="gmh-container gmh-container--wide gmh-stack">
+        <div className="gmh-container gmh-container--wide gmh-stack gmh-stack--lg">
           <div className="gmh-section-head" style={{ marginBottom: 0 }}>
             <span className="gmh-eyebrow">
-              06 · Technical Articles &amp; Guides
+              06 · Engineering Guides &amp; Briefs
             </span>
             <h2 id="tech-blog-heading" className="gmh-section-head__title">
-              Engineering Articles &amp; Metallurgy Guides
+              Metallurgical Selection &amp; Procurement Guides
             </h2>
+            <p className="gmh-section-head__lead">
+              Concise engineering reference briefs grounded directly in our
+              verified alloy, dimensional standard, and quality documentation
+              pages.
+            </p>
           </div>
 
-          {publishedArticles.length > 0 ? (
-            <div className="gmh-grid gmh-grid--cols-3">
-              {publishedArticles.map((article) => (
-                <article
-                  key={article.id}
-                  className="gmh-card gmh-card--compact"
-                >
-                  <span className="gmh-badge gmh-badge--neutral">
+          <div className="gmh-grid gmh-grid--cols-3">
+            {publishedArticles.map((article) => (
+              <article
+                key={article.id}
+                className="gmh-card gmh-card--compact"
+                style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}
+              >
+                <div>
+                  <span className="gmh-badge gmh-badge--gold">
                     {article.category}
                   </span>
-                  <h3
-                    className="gmh-card__title"
-                    style={{ marginTop: 'var(--space-3)' }}
-                  >
-                    {article.title}
-                  </h3>
-                  <p className="gmh-card__body">{article.summary}</p>
-                </article>
-              ))}
-            </div>
-          ) : (
-            <div className="gmh-spec-notice" role="status">
-              <BookOpen className="gmh-spec-notice__icon" aria-hidden="true" />
-              <div className="gmh-spec-notice__body">
-                <p className="gmh-spec-notice__title">
-                  Verified Technical Articles &amp; Guides — Editorial Hub Ready
-                </p>
-                <p className="gmh-spec-notice__text">
-                  Global Metal Hub publishes only reviewed technical articles
-                  backed by verified metallurgical data. Use the material
-                  directory and grade comparison pathways above to explore
-                  active specifications, or request a grade-specific technical
-                  datasheet directly from our team.
-                </p>
-              </div>
-            </div>
-          )}
+                </div>
+                <h3 className="gmh-card__title">{article.title}</h3>
+                <p className="gmh-card__body">{article.summary}</p>
+                <div style={{ marginTop: 'auto', paddingTop: 'var(--space-2)' }}>
+                  <Link to={article.href} className="gmh-link gmh-link--arrow">
+                    <span>{article.linkLabel}</span>
+                    <ArrowRight size={14} aria-hidden="true" />
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 

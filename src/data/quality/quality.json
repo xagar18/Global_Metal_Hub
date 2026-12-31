@@ -50,7 +50,6 @@
   },
   "certifications": {
     "verified": false,
-    "items": [],
-    "todo": "TODO: Add verified company certifications (e.g., ISO 9001 certificate number, registrar, validity dates) once officially supplied by Global Metal Hub. Do not add unverified certifications."
+    "items": []
   }
 }

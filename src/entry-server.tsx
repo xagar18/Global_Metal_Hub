@@ -14,10 +14,9 @@ import { getAllCalculatorRoutePaths } from './lib/calculators/registry.ts'
 import { getAllCatalogueUrls } from './lib/catalog/queries.ts'
 import { generateLlmsFullTxt, generateLlmsTxt } from './lib/seo/llms.ts'
 import { renderHeadTagsHtml, resolveRouteSeo } from './lib/seo/metadata.ts'
-import { getComingSoonRoutePath } from './lib/site/comingSoon.ts'
 import type { ResolvedPageSeo } from './types/seo.ts'
 
-export { generateLlmsFullTxt, generateLlmsTxt, getComingSoonRoutePath }
+export { generateLlmsFullTxt, generateLlmsTxt }
 
 export interface RenderedRouteResult {
   html: string

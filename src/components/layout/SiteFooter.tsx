@@ -76,7 +76,7 @@ export function SiteFooter() {
                       : link.id === 'quality'
                         ? 'Quality & Certifications'
                         : link.id === 'resources'
-                          ? 'Technical Resources & Blog'
+                          ? 'Technical Resources'
                           : link.id === 'calculators'
                             ? 'Metal Weight Calculators'
                             : link.id === 'contact'

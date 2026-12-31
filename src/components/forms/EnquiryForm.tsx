@@ -7,6 +7,7 @@ import {
   Mail,
   MessageSquare,
   Paperclip,
+  Phone,
   RotateCcw,
   SlidersHorizontal,
   Trash2,
@@ -111,6 +112,8 @@ export function EnquiryForm({
   const site = getSiteConfig()
   const materials = getAllMaterials()
   const fileInputRef = useRef<HTMLInputElement>(null)
+  const selectedFileRef = useRef<File | null>(null)
+  const [botField, setBotField] = useState('')
 
   const createInitialValues = (): EnquiryFormValues => {
     const mat = initialMaterialSlug
@@ -277,6 +280,7 @@ export function EnquiryForm({
   const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0]
     if (!file) {
+      selectedFileRef.current = null
       updateField('attachment', null)
       setAttachmentError(null)
       return
@@ -284,12 +288,14 @@ export function EnquiryForm({
 
     const validationError = validateAttachmentFile(file)
     if (validationError) {
+      selectedFileRef.current = null
       setAttachmentError(validationError)
       updateField('attachment', null)
       if (fileInputRef.current) fileInputRef.current.value = ''
       return
     }
 
+    selectedFileRef.current = file
     setAttachmentError(null)
     updateField('attachment', {
       name: file.name,
@@ -299,12 +305,15 @@ export function EnquiryForm({
   }
 
   const handleClearFile = () => {
+    selectedFileRef.current = null
     updateField('attachment', null)
     setAttachmentError(null)
     if (fileInputRef.current) fileInputRef.current.value = ''
   }
 
   const handleReset = () => {
+    selectedFileRef.current = null
+    setBotField('')
     setValues(createInitialValues())
     setErrors({})
     setAttachmentError(null)
@@ -380,7 +389,10 @@ export function EnquiryForm({
       const payload = buildPayload(new Date().toISOString())
       const submissionResult = onSubmitPayload
         ? await onSubmitPayload(payload)
-        : await submitEnquiry(payload)
+        : await submitEnquiry(payload, {
+            attachmentFile: selectedFileRef.current,
+            botField,
+          })
       setResult(submissionResult)
     } finally {
       setIsSubmitting(false)
@@ -524,7 +536,28 @@ export function EnquiryForm({
           </div>
         )}
 
-        <form className="gmh-form gmh-form--medium" onSubmit={handleSubmit} noValidate>
+        <form
+          name="gmh-enquiry"
+          method="POST"
+          className="gmh-form gmh-form--medium"
+          onSubmit={handleSubmit}
+          noValidate
+        >
+          <input type="hidden" name="form-name" value="gmh-enquiry" />
+          <div className="gmh-sr-only" aria-hidden="true">
+            <label htmlFor={`${idPrefix}-bot-field`}>
+              Leave this field empty
+            </label>
+            <input
+              id={`${idPrefix}-bot-field`}
+              name="bot-field"
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+              value={botField}
+              onChange={(e) => setBotField(e.target.value)}
+            />
+          </div>
           {/* CORE CONTACT & ENQUIRY DETAILS (Compact Medium Layout) */}
           <div className="gmh-form-grid gmh-form-grid--2">
             <div className="gmh-field">
@@ -1034,22 +1067,36 @@ export function EnquiryForm({
           </div>
         </form>
 
-        {/* FRONTEND-ONLY DEMONSTRATION / API STATUS FEEDBACK */}
-        {result && result.mode === 'demo_placeholder' && (
+        {/* PRODUCTION ENQUIRY SUBMISSION & DISPATCH FEEDBACK */}
+        {result && result.mode === 'direct_email' && (
           <div
-            className="gmh-form-alert gmh-form-alert--demo"
+            className="gmh-form-alert gmh-form-alert--ready"
             role="status"
             aria-live="polite"
           >
             <Check size={18} aria-hidden="true" />
             <div style={{ width: '100%' }}>
               <strong>
-                Enquiry Validated (Frontend Demonstration — Backend API Not Yet
-                Connected)
+                Enquiry Validated — Ready to Send to {site.contact.salesEmail}
               </strong>
               <p className="gmh-text-sm" style={{ marginTop: 'var(--space-1)' }}>
                 {result.message}
               </p>
+              {activePayload.additional.attachment && (
+                <p
+                  className="gmh-text-xs"
+                  style={{
+                    marginTop: 'var(--space-2)',
+                    color: 'var(--color-text-secondary)',
+                  }}
+                >
+                  <strong>Attachment Reminder:</strong> Please attach{' '}
+                  <span className="gmh-code-spec">
+                    {activePayload.additional.attachment.name}
+                  </span>{' '}
+                  inside your email message before sending.
+                </p>
+              )}
               <div
                 className="gmh-cluster"
                 style={{ marginTop: 'var(--space-4)' }}
@@ -1078,6 +1125,13 @@ export function EnquiryForm({
                     </>
                   )}
                 </button>
+                <a
+                  href={site.contact.phoneHref}
+                  className="gmh-btn gmh-btn--outline gmh-btn--sm"
+                >
+                  <Phone size={14} aria-hidden="true" />
+                  <span>Call {site.contact.phoneDisplay}</span>
+                </a>
                 {whatsappUrl && (
                   <a
                     href={whatsappUrl}
@@ -1094,7 +1148,7 @@ export function EnquiryForm({
           </div>
         )}
 
-        {result && result.mode === 'api_success' && (
+        {result && result.mode === 'submitted' && (
           <div
             className="gmh-form-alert gmh-form-alert--success"
             role="status"
@@ -1108,13 +1162,16 @@ export function EnquiryForm({
           </div>
         )}
 
-        {result && result.mode === 'api_error' && (
+        {result && result.mode === 'error' && (
           <div className="gmh-form-alert gmh-form-alert--error" role="alert">
             <AlertCircle size={18} aria-hidden="true" />
             <div>
-              <strong>Submission Error</strong>
+              <strong>Automatic Submission Unavailable</strong>
               <p className="gmh-text-sm">{result.message}</p>
-              <div style={{ marginTop: 'var(--space-3)' }}>
+              <div
+                className="gmh-cluster"
+                style={{ marginTop: 'var(--space-3)' }}
+              >
                 <a
                   href={mailtoHref}
                   className="gmh-btn gmh-btn--primary gmh-btn--sm"
@@ -1122,6 +1179,14 @@ export function EnquiryForm({
                   <Mail size={14} aria-hidden="true" />
                   <span>Send Directly via Email</span>
                 </a>
+                <button
+                  type="button"
+                  className="gmh-btn gmh-btn--secondary gmh-btn--sm"
+                  onClick={handleCopySummary}
+                >
+                  <Copy size={14} aria-hidden="true" />
+                  <span>{copied ? 'Copied Summary' : 'Copy Summary'}</span>
+                </button>
               </div>
             </div>
           </div>

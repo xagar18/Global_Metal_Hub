@@ -26,7 +26,6 @@ const SPEAKABLE_SELECTORS = [
   '.gmh-aeo-summary',
   'h1',
   '.gmh-text-lead',
-  '.gmh-cs-lead',
 ] as const
 
 const ORGANIZATION_KNOWS_ABOUT = [

@@ -109,7 +109,7 @@
       "links": [
         { "label": "All Products", "href": "/products" },
         { "label": "Metal Weight Calculators", "href": "/calculators" },
-        { "label": "Technical Resources & Blog", "href": "/technical-resources" },
+        { "label": "Technical Resources", "href": "/technical-resources" },
         { "label": "Request a Quote", "href": "/request-a-quote" }
       ]
     }

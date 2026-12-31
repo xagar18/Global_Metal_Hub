@@ -45,13 +45,6 @@
     "Reviewing customer bills of materials by material category, grade designation, product form, dimensions, and required standard.",
     "Coordinating ready-stock and mill-sourced supply across multiple alloy families without restricting buyers to a single production line.",
     "Arranging export-worthy packing, marking, and standard commercial/mill test documentation where required by the purchase order.",
-    "Maintaining transparent communication on lead times, inspection requirements, and unverified technical parameters prior to order confirmation."
-  ],
-  "todoFields": {
-    "foundedYear": null,
-    "companyHistorySummary": null,
-    "warehouseLocations": [],
-    "exportRegionsConfirmed": [],
-    "todoNote": "TODO: Supply verified year of establishment, factual company history, stocking warehouse locations, and confirmed export markets if you wish to display them on About Us."
-  }
+    "Maintaining transparent communication on lead times, inspection requirements, and order-specific technical parameters prior to order confirmation."
+  ]
 }

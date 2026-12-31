@@ -1,9 +1,9 @@
 /**
  * Global Metal Hub — Centralised Corporate & Informational Page Schemas
  *
- * Explicitly models `verified` flags and editable `todo` fields so unverified
- * company credentials, addresses, certifications, or processing capabilities
- * are never fabricated or rendered as confirmed claims.
+ * Explicitly models `verified` flags so unverified company credentials,
+ * addresses, certifications, or processing capabilities are never fabricated
+ * or rendered as confirmed claims.
  */
 
 export interface CorporateFeatureItem {
@@ -34,13 +34,6 @@ export interface CompanyAboutData {
   supplyApproachPillars: CorporateFeatureItem[]
   sourcingPrinciplesHeading: string
   sourcingPrinciples: string[]
-  todoFields: {
-    foundedYear: number | null
-    companyHistorySummary: string | null
-    warehouseLocations: string[]
-    exportRegionsConfirmed: string[]
-    todoNote: string
-  }
 }
 
 export interface IndustryProfileData {
@@ -82,7 +75,6 @@ export interface QualityPageData {
   certifications: {
     verified: boolean
     items: VerifiedCertificationRecord[]
-    todo: string
   }
 }
 
@@ -101,7 +93,6 @@ export interface CoatingsPageData {
   lead: string
   networkDisclosure: string
   treatments: CoatingTreatmentItem[]
-  todo: string
 }
 
 export interface GradeComparisonPair {
@@ -122,8 +113,8 @@ export interface TechnicalArticleItem {
   title: string
   summary: string
   category: string
-  slug: string
-  publishedDate: string
+  href: string
+  linkLabel: string
 }
 
 export interface TechnicalResourcesPageData {
@@ -144,7 +135,6 @@ export interface TechnicalResourcesPageData {
   }
   articles: {
     items: TechnicalArticleItem[]
-    todo: string
   }
   faqs: TechnicalFaqItem[]
 }
@@ -163,23 +153,19 @@ export interface ContactPageData {
     postalCode: string | null
     country: string
     fullAddress?: string | null
-    todo: string
   }
   whatsapp: {
     verified: boolean
     number: string | null
     display: string | null
-    todo: string
   }
   googleMaps: {
     verified: boolean
     embedUrl: string | null
     directionsUrl: string | null
-    todo: string
   }
   businessHours: {
     verified: boolean
     label: string | null
-    todo: string
   }
 }

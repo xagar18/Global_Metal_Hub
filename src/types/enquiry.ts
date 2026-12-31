@@ -1,7 +1,7 @@
 /**
- * Global Metal Hub — Frontend Enquiry & Quotation Type Contracts
+ * Global Metal Hub — Enquiry & Quotation Type Contracts
  *
- * Strictly frontend types structured cleanly for future backend API integration
+ * Supports direct email dispatch, Netlify Forms, and custom backend APIs
  * without modifying form UI components.
  */
 
@@ -74,8 +74,11 @@ export interface EnquirySubmissionPayload {
   }
 }
 
+export type EnquiryDeliveryChannel = 'api' | 'netlify_forms' | 'email_dispatch'
+
 export interface EnquirySubmissionResult {
-  mode: 'demo_placeholder' | 'api_success' | 'api_error'
+  mode: 'direct_email' | 'submitted' | 'error'
+  channel: EnquiryDeliveryChannel
   message: string
   payload: EnquirySubmissionPayload
 }

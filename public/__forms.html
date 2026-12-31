@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Global Metal Hub — Netlify Form Definition</title>
+  </head>
+  <body>
+    <!-- Static form schema for Netlify Forms build-time detection -->
+    <form
+      name="gmh-enquiry"
+      method="POST"
+      enctype="multipart/form-data"
+      data-netlify="true"
+      netlify-honeypot="bot-field"
+      hidden
+    >
+      <input type="hidden" name="form-name" value="gmh-enquiry" />
+      <input type="text" name="bot-field" />
+      <input type="text" name="fullName" />
+      <input type="text" name="companyName" />
+      <input type="email" name="email" />
+      <input type="tel" name="phone" />
+      <input type="text" name="materialName" />
+      <input type="text" name="gradeName" />
+      <input type="text" name="productFormName" />
+      <input type="text" name="productRequirement" />
+      <input type="text" name="quantity" />
+      <input type="text" name="dimensions" />
+      <input type="text" name="thickness" />
+      <input type="text" name="standard" />
+      <input type="text" name="deliveryLocation" />
+      <input type="text" name="requiredDeliveryDate" />
+      <textarea name="additionalRequirements"></textarea>
+      <input type="url" name="sourcePageUrl" />
+      <input type="file" name="attachment" />
+    </form>
+  </body>
+</html>

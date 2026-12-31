@@ -44,6 +44,5 @@
       "applicableMaterialsNote": "Hot-dip galvanizing applies to carbon steel sections and pipes; anodizing-grade finish applies to aluminium grades such as 6063 and 5052.",
       "enquiryGuidance": "Specify coating thickness/mass or anodizing grade requirement along with order volume for feasibility confirmation."
     }
-  ],
-  "todo": "TODO: Confirm which specific coating, polishing, and surface treatment services are formally verified across Global Metal Hub's approved supply partners, and update `availabilityStatus` accordingly."
+  ]
 }

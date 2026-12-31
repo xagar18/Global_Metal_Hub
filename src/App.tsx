@@ -1,19 +1,12 @@
-import { useMemo, useSyncExternalStore } from 'react'
+import { useMemo } from 'react'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router'
 import { SiteLayout } from './components/layout/SiteLayout.tsx'
 import { resolveRouteSeo } from './lib/seo/metadata.ts'
 import { usePageSeo } from './lib/seo/usePageSeo.ts'
-import {
-  COMING_SOON_BYPASS_STORAGE_KEY,
-  getComingSoonRoutePath,
-  isComingSoonEnabled,
-  isLocalhostHostname,
-} from './lib/site/comingSoon.ts'
 import { AboutPage } from './pages/AboutPage.tsx'
 import { CalculatorDetailPage } from './pages/CalculatorDetailPage.tsx'
 import { CalculatorsIndexPage } from './pages/CalculatorsIndexPage.tsx'
 import { CoatingTreatmentsPage } from './pages/CoatingTreatmentsPage.tsx'
-import { ComingSoonPage } from './pages/ComingSoonPage.tsx'
 import { ContactPage } from './pages/ContactPage.tsx'
 import { GradePage } from './pages/GradePage.tsx'
 import { HomePage } from './pages/HomePage.tsx'
@@ -27,81 +20,26 @@ import { QualityPage } from './pages/QualityPage.tsx'
 import { RequestQuotePage } from './pages/RequestQuotePage.tsx'
 import { TechnicalResourcesPage } from './pages/TechnicalResourcesPage.tsx'
 
-function subscribeComingSoonBypass(onStoreChange: () => void): () => void {
-  window.addEventListener('storage', onStoreChange)
-  return () => {
-    window.removeEventListener('storage', onStoreChange)
-  }
-}
-
-function getComingSoonBypassSnapshot(): boolean {
-  try {
-    const params = new URLSearchParams(window.location.search)
-    if (params.get('preview') === 'coming-soon') {
-      return false
-    }
-    if (params.get('preview') === 'site') {
-      return true
-    }
-    if (
-      (typeof import.meta !== 'undefined' &&
-        typeof import.meta.env !== 'undefined' &&
-        import.meta.env.DEV) ||
-      isLocalhostHostname(window.location.hostname)
-    ) {
-      return true
-    }
-    return (
-      window.sessionStorage.getItem(COMING_SOON_BYPASS_STORAGE_KEY) === 'true'
-    )
-  } catch {
-    return false
-  }
-}
-
-function getComingSoonBypassServerSnapshot(): boolean {
-  return false
-}
-
 export function AppRoutes() {
   const location = useLocation()
-  const comingSoonEnabled = isComingSoonEnabled()
-  const comingSoonRoutePath = getComingSoonRoutePath()
-  const dismissedInSession = useSyncExternalStore(
-    subscribeComingSoonBypass,
-    getComingSoonBypassSnapshot,
-    getComingSoonBypassServerSnapshot,
-  )
-
-  const showComingSoonAtRoot = comingSoonEnabled && !dismissedInSession
 
   const seo = useMemo(
-    () =>
-      resolveRouteSeo(location.pathname, {
-        comingSoonActive: showComingSoonAtRoot,
-      }),
-    [location.pathname, showComingSoonAtRoot],
+    () => resolveRouteSeo(location.pathname),
+    [location.pathname],
   )
   usePageSeo(seo)
 
   return (
     <Routes>
-      {/* Main Homepage (or Coming Soon gateway ONLY when explicitly enabled) */}
+      {/* Main Homepage */}
       <Route
         path="/"
         element={
-          showComingSoonAtRoot ? (
-            <ComingSoonPage />
-          ) : (
-            <SiteLayout>
-              <HomePage />
-            </SiteLayout>
-          )
+          <SiteLayout>
+            <HomePage />
+          </SiteLayout>
         }
       />
-
-      {/* Dedicated Coming Soon Route (Always Available on Demand) */}
-      <Route path={comingSoonRoutePath} element={<ComingSoonPage />} />
 
       {/* Corporate, Informational & Quotation Routes */}
       <Route

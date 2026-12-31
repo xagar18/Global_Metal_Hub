@@ -68,8 +68,56 @@
     ]
   },
   "articles": {
-    "items": [],
-    "todo": "TODO: Add verified technical blog articles and metallurgy guides (title, slug, summary, category, verified content) when editorial publishing begins."
+    "items": [
+      {
+        "id": "ss-304-vs-316l-selection-guide",
+        "title": "Austenitic Stainless Steel Selection: SS 304, SS 304L & SS 316L",
+        "summary": "Compares standard 18Cr-8Ni SS 304, low-carbon SS 304L for welded corrosion resistance, and molybdenum-alloyed SS 316L for chloride-bearing process, marine, and hygienic piping under ASTM A312 and ASTM A240.",
+        "category": "Stainless Steel",
+        "href": "/products/stainless-steel/316l",
+        "linkLabel": "Explore SS 316L Specifications"
+      },
+      {
+        "id": "duplex-2205-vs-super-duplex-2507",
+        "title": "Duplex S32205 vs. Super Duplex S32750 for Chloride Service",
+        "summary": "Reviews ferritic-austenitic microstructure advantages, elevated yield strength over standard austenitic grades, and ASTM A790 / A789 / A240 / A182 supply routes for offshore, desalination, and chemical heat-exchanger service.",
+        "category": "Duplex & Super Duplex",
+        "href": "/products/duplex-steel/s32205",
+        "linkLabel": "Explore Duplex S32205 Specifications"
+      },
+      {
+        "id": "asme-pipe-schedules-and-tubular-specs",
+        "title": "Specifying Industrial Pipes & Tubes: ASME B36.10M, B36.19M & BWG",
+        "summary": "Clarifies Nominal Pipe Size (NPS/DN) and wall schedule conventions across ASME B36.10M (carbon and alloy steel) and ASME B36.19M (stainless steel) versus outside-diameter heat-exchanger tubes specified by BWG gauge.",
+        "category": "Piping & Standards",
+        "href": "/calculators/pipe",
+        "linkLabel": "Open Pipe Weight Calculator"
+      },
+      {
+        "id": "aluminium-alloy-temper-reference-guide",
+        "title": "Wrought Aluminium Alloy & Temper Reference Guide (Hindalco Reference)",
+        "summary": "Summarises non-heat-treatable 1xxx, 3xxx, and 5xxx marine and forming alloys (1100, 3003, 5052, 5083 in O, H14, H32, H321 tempers) versus heat-treatable 6xxx, 2xxx, and 7xxx structural alloys (6061, 6063, 6082, 2024, 7075) using official Hindalco documentation.",
+        "category": "Aluminium",
+        "href": "/products/aluminium",
+        "linkLabel": "Explore Aluminium Catalogue"
+      },
+      {
+        "id": "nickel-superalloys-corrosion-high-temp",
+        "title": "High-Nickel Alloys: Inconel 625, Hastelloy C276 & Monel 400 Overview",
+        "summary": "Outlines alloy chemistry and service distinctions separating nickel-chromium-molybdenum Inconel 625 and Hastelloy C276 from nickel-copper Monel 400 across sour-gas, acid processing, seawater, and elevated-temperature environments.",
+        "category": "Nickel Superalloys",
+        "href": "/products/inconel/625",
+        "linkLabel": "Explore Inconel 625 Specifications"
+      },
+      {
+        "id": "mtc-en-10204-3-1-traceability-guide",
+        "title": "Mill Test Certificates (EN 10204 3.1) & Traceability in B2B Procurement",
+        "summary": "Explains heat-number stamping, chemical and mechanical verification records, EN 10204 3.1 documentation coordination, and buyer-nominated third-party inspection (PMI, UT, RT, hydrotest) for domestic and export consignments.",
+        "category": "Quality & Inspection",
+        "href": "/quality",
+        "linkLabel": "Explore Quality & Documentation"
+      }
+    ]
   },
   "faqs": [
     {

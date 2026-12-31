@@ -11,12 +11,14 @@ import {
   getAllMaterials,
   getAllProductTypes,
   getIndustrySummary,
+  getSiteConfig,
   PRODUCTS_ROOT_PATH,
 } from '../lib/catalog/queries.ts'
 import { companyAboutData } from '../lib/corporate/index.ts'
 import { CORPORATE_AEO_FAQS, getCorporateAeoBrief } from '../lib/seo/aeo.ts'
 
 export function AboutPage() {
+  const site = getSiteConfig()
   const navConfig = getNavigationConfig()
   const materials = getAllMaterials()
   const productTypes = getAllProductTypes()
@@ -98,6 +100,43 @@ export function AboutPage() {
                   </li>
                 ))}
               </ul>
+
+              {companyAboutData.officialDetails && (
+                <div className="gmh-mat-overview-card" style={{ marginTop: 'var(--space-2)' }}>
+                  <span className="gmh-eyebrow">Registered Business Identity</span>
+                  <dl className="gmh-mat-overview-list">
+                    <div className="gmh-mat-overview-row">
+                      <dt>Trade Name</dt>
+                      <dd>{companyAboutData.officialDetails.tradeName}</dd>
+                    </div>
+                    <div className="gmh-mat-overview-row">
+                      <dt>GSTIN</dt>
+                      <dd className="gmh-code-spec">
+                        {companyAboutData.officialDetails.gstin}
+                      </dd>
+                    </div>
+                    <div className="gmh-mat-overview-row">
+                      <dt>Sales Desk</dt>
+                      <dd>
+                        <a
+                          href={`mailto:${site.contact.salesEmail}`}
+                          className="gmh-link gmh-code-spec"
+                        >
+                          {site.contact.salesEmail}
+                        </a>
+                      </dd>
+                    </div>
+                    <div className="gmh-mat-overview-row">
+                      <dt>Registered Office</dt>
+                      <dd>
+                        <address style={{ fontStyle: 'normal' }}>
+                          {companyAboutData.officialDetails.registeredOfficeAddress}
+                        </address>
+                      </dd>
+                    </div>
+                  </dl>
+                </div>
+              )}
             </div>
           </div>
         </div>

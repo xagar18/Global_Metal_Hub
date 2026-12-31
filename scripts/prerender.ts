@@ -15,7 +15,6 @@ import type { ResolvedPageSeo } from '../src/types/seo.ts'
 
 interface SsrEntryModule {
   getPrerenderRoutes: () => string[]
-  getComingSoonRoutePath: () => string
   generateLlmsTxt: () => string
   generateLlmsFullTxt: () => string
   renderRoute: (url: string) => {
@@ -237,21 +236,6 @@ async function main(): Promise<void> {
   fs.writeFileSync(path.join(DIST_DIR, 'llms.txt'), llmsTxt, 'utf8')
   fs.writeFileSync(path.join(DIST_DIR, 'llms-full.txt'), llmsFullTxt, 'utf8')
 
-  // Generate dedicated Coming Soon page (noindex, follow — excluded from sitemap.xml)
-  const comingSoonPath = ssrModule.getComingSoonRoutePath()
-  const comingSoonRender = ssrModule.renderRoute(comingSoonPath)
-  if (comingSoonRender.seo.isNotFound) {
-    throw new Error(`Coming Soon route "${comingSoonPath}" unexpectedly resolved to 404.`)
-  }
-  const comingSoonHtml = injectIntoTemplate(
-    template,
-    comingSoonRender.headTagsHtml,
-    comingSoonRender.html,
-  )
-  const comingSoonOutPath = getOutputFilePath(comingSoonPath)
-  fs.mkdirSync(path.dirname(comingSoonOutPath), { recursive: true })
-  fs.writeFileSync(comingSoonOutPath, comingSoonHtml, 'utf8')
-
   // Generate semantic 404 fallback page (noindex, follow)
   const notFoundRender = ssrModule.renderRoute('/__not-found__')
   if (!notFoundRender.seo.isNotFound) {
@@ -291,7 +275,6 @@ async function main(): Promise<void> {
   console.log('\nGlobal Metal Hub — Static Prerendering (SSG)')
   console.log('------------------------------------------------')
   console.log(`Prerendered HTML routes:     ${generatedCount}`)
-  console.log(`Coming Soon page generated:  ${comingSoonPath} (noindex, follow)`)
   console.log(`XML Sitemap URLs emitted:    ${sitemapEntries.length} -> dist/sitemap.xml`)
   console.log(`AI Discovery files emitted:  dist/llms.txt & dist/llms-full.txt`)
   console.log(`404 fallback generated:      dist/404.html`)

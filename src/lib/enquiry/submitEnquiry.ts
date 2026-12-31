@@ -1,10 +1,12 @@
 /**
- * Global Metal Hub — Isolated Frontend Enquiry Submission Handler
+ * Global Metal Hub — Production Enquiry Submission Handler
  *
- * FRONTEND-ONLY PLACEHOLDER IMPLEMENTATION:
- * No backend API, database, or email delivery service is connected in this
- * stage. When you connect your backend later, set `VITE_ENQUIRY_API_URL` or
- * replace the transport call inside `submitEnquiry` without modifying any UI.
+ * Supports three production delivery transports:
+ * 1. Custom Backend API (`VITE_ENQUIRY_API_URL`) — POST JSON payload.
+ * 2. Netlify Forms (`VITE_NETLIFY_FORMS_ENABLED=true`) — POST multipart/URL-encoded
+ *    form payload to `/__forms.html` (`form-name=gmh-enquiry`) with file upload support.
+ * 3. Direct Email Dispatch (default) — Validates and formats the full structured RFQ
+ *    for direct dispatch to `sales@gmhmetal.com` via mailto, clipboard copy, or phone.
  */
 
 import type { ContactPageData } from '../../types/corporate.ts'
@@ -13,15 +15,32 @@ import type {
   EnquirySubmissionResult,
 } from '../../types/enquiry.ts'
 
-export const ENQUIRY_API_CONFIG = {
-  /**
-   * TODO (Backend Stage): Configure your production enquiry API endpoint via
-   * environment variable `VITE_ENQUIRY_API_URL` (e.g. `/api/enquiries`).
-   * Keep credentials/secrets strictly on the server—never in frontend env vars.
-   */
-  endpointUrl: (import.meta.env.VITE_ENQUIRY_API_URL as string | undefined) || null,
-  demoDelayMs: 320,
+function isEnvFlagEnabled(value: unknown): boolean {
+  if (typeof value === 'boolean') return value
+  if (typeof value !== 'string') return false
+  const normalized = value.trim().toLowerCase()
+  return normalized === 'true' || normalized === '1' || normalized === 'yes'
+}
+
+export const ENQUIRY_TRANSPORT_CONFIG = {
+  endpointUrl:
+    (typeof import.meta !== 'undefined' &&
+    typeof import.meta.env !== 'undefined'
+      ? (import.meta.env.VITE_ENQUIRY_API_URL as string | undefined)
+      : undefined) || null,
+  netlifyFormsEnabled:
+    typeof import.meta !== 'undefined' &&
+    typeof import.meta.env !== 'undefined' &&
+    isEnvFlagEnabled(import.meta.env.VITE_NETLIFY_FORMS_ENABLED),
+  netlifyFormName: 'gmh-enquiry',
+  netlifyFormAction: '/__forms.html',
 } as const
+
+export interface SubmitEnquiryOptions {
+  endpointOverride?: string | null
+  attachmentFile?: File | null
+  botField?: string
+}
 
 export function formatEnquirySummaryText(
   payload: EnquirySubmissionPayload,
@@ -61,7 +80,7 @@ export function formatEnquirySummaryText(
       ? `Additional Requirements: ${payload.additional.requirements}`
       : '',
     payload.additional.attachment
-      ? `Selected Attachment (attach manually until API connected): ${payload.additional.attachment.name}`
+      ? `Reference File Selected (please attach in email): ${payload.additional.attachment.name}`
       : '',
   ].filter((line, idx, arr) => {
     if (line !== '') return true
@@ -110,57 +129,136 @@ export function buildWhatsAppEnquiryUrl(
   return `https://wa.me/${cleanDigits}?text=${encodeURIComponent(text)}`
 }
 
+function buildFlatFormFields(
+  payload: EnquirySubmissionPayload,
+  botField = '',
+): Record<string, string> {
+  return {
+    'form-name': ENQUIRY_TRANSPORT_CONFIG.netlifyFormName,
+    'bot-field': botField,
+    fullName: payload.contact.fullName,
+    companyName: payload.contact.companyName,
+    email: payload.contact.email,
+    phone: payload.contact.phone,
+    materialName: payload.product.materialName ?? '',
+    gradeName: payload.product.gradeName ?? '',
+    productFormName: payload.product.productFormName ?? '',
+    productRequirement: payload.product.productRequirement,
+    quantity: payload.product.quantity,
+    dimensions: payload.product.dimensions ?? '',
+    thickness: payload.product.thickness ?? '',
+    standard: payload.product.standard ?? '',
+    deliveryLocation: payload.delivery.location,
+    requiredDeliveryDate: payload.delivery.requiredDeliveryDate ?? '',
+    additionalRequirements: payload.additional.requirements ?? '',
+    sourcePageUrl: payload.sourcePageUrl ?? '',
+  }
+}
+
 /**
- * Single reusable submission entry point.
- * Runs a transparent frontend-only placeholder flow when no API endpoint is
- * configured so the UI never fakes a real server submission.
+ * Single reusable production enquiry submission entry point.
  */
 export async function submitEnquiry(
   payload: EnquirySubmissionPayload,
-  endpointOverride?: string | null,
+  options: SubmitEnquiryOptions = {},
 ): Promise<EnquirySubmissionResult> {
-  const endpoint = endpointOverride ?? ENQUIRY_API_CONFIG.endpointUrl
+  const endpoint =
+    options.endpointOverride ?? ENQUIRY_TRANSPORT_CONFIG.endpointUrl
 
-  if (!endpoint) {
-    await new Promise((resolve) =>
-      window.setTimeout(resolve, ENQUIRY_API_CONFIG.demoDelayMs),
-    )
+  // 1. Custom Backend API Endpoint (when configured via VITE_ENQUIRY_API_URL)
+  if (endpoint) {
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      })
 
-    return {
-      mode: 'demo_placeholder',
-      message:
-        'Frontend demonstration only — no backend API is connected yet. Your enquiry details passed validation and are formatted below for direct email dispatch or copying.',
-      payload,
-    }
-  }
+      if (!response.ok) {
+        return {
+          mode: 'error',
+          channel: 'api',
+          message: `We could not transmit your enquiry automatically (HTTP ${response.status}). Please retry or send your formatted RFQ directly to our sales desk below.`,
+          payload,
+        }
+      }
 
-  try {
-    const response = await fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    })
-
-    if (!response.ok) {
       return {
-        mode: 'api_error',
-        message: `Unable to submit enquiry (HTTP ${response.status}). Please retry or send directly via email.`,
+        mode: 'submitted',
+        channel: 'api',
+        message:
+          'Thank you. Your quotation enquiry has been received by the Global Metal Hub sales and export desk.',
+        payload,
+      }
+    } catch {
+      return {
+        mode: 'error',
+        channel: 'api',
+        message:
+          'A network error occurred while submitting your enquiry. You can dispatch your validated RFQ directly via email or telephone below.',
         payload,
       }
     }
+  }
 
-    return {
-      mode: 'api_success',
-      message:
-        'Thank you. Your quotation enquiry has been received by our sales desk.',
-      payload,
+  // 2. Netlify Forms Submission (when enabled via VITE_NETLIFY_FORMS_ENABLED=true)
+  if (ENQUIRY_TRANSPORT_CONFIG.netlifyFormsEnabled) {
+    try {
+      const fields = buildFlatFormFields(payload, options.botField ?? '')
+      let response: Response
+
+      if (options.attachmentFile) {
+        const formData = new FormData()
+        for (const [key, value] of Object.entries(fields)) {
+          formData.append(key, value)
+        }
+        formData.append('attachment', options.attachmentFile)
+        response = await fetch(ENQUIRY_TRANSPORT_CONFIG.netlifyFormAction, {
+          method: 'POST',
+          body: formData,
+        })
+      } else {
+        const encoded = new URLSearchParams(fields).toString()
+        response = await fetch(ENQUIRY_TRANSPORT_CONFIG.netlifyFormAction, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: encoded,
+        })
+      }
+
+      if (!response.ok) {
+        return {
+          mode: 'error',
+          channel: 'netlify_forms',
+          message: `Automatic form delivery returned HTTP ${response.status}. Use the direct email or copy buttons below to send your enquiry immediately to sales@gmhmetal.com.`,
+          payload,
+        }
+      }
+
+      return {
+        mode: 'submitted',
+        channel: 'netlify_forms',
+        message:
+          'Thank you. Your quotation enquiry has been submitted to the Global Metal Hub sales and export desk.',
+        payload,
+      }
+    } catch {
+      return {
+        mode: 'error',
+        channel: 'netlify_forms',
+        message:
+          'A network error prevented automatic form delivery. Please send your formatted enquiry directly via email or phone below.',
+        payload,
+      }
     }
-  } catch {
-    return {
-      mode: 'api_error',
-      message:
-        'Network error while connecting to the enquiry endpoint. You can dispatch your validated enquiry directly by email below.',
-      payload,
-    }
+  }
+
+  // 3. Direct Email Dispatch (transparent, zero fake-submission behaviour)
+  return {
+    mode: 'direct_email',
+    channel: 'email_dispatch',
+    message:
+      'Your quotation details have been validated and formatted into a structured RFQ for our Mumbai sales desk. Click below to open your email client addressed to sales@gmhmetal.com, or copy the enquiry summary.',
+    payload,
   }
 }

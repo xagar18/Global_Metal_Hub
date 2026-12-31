@@ -28,20 +28,14 @@ import {
   PRODUCTS_ROOT_PATH,
 } from '../catalog/queries.ts'
 import { technicalResourcesData } from '../corporate/index.ts'
-import { getComingSoonRoutePath, isComingSoonEnabled } from '../site/comingSoon.ts'
 import {
   getGradeTechnicalData,
   getMaterialTechnicalProfile,
   getPrimaryFormStandard,
   getProductFormTechnicalData,
 } from '../technical/index.ts'
+import { CORPORATE_AEO_FAQS, HOME_AEO_FAQS } from './aeo.ts'
 import {
-  COMING_SOON_FAQS,
-  CORPORATE_AEO_FAQS,
-  getHomeEffectiveFaqs,
-} from './aeo.ts'
-import {
-  getComingSoonKeywords,
   getCorporateKeywords,
   getGradeKeywords,
   getHomeKeywords,
@@ -188,27 +182,19 @@ const CORPORATE_ROUTES_SEO: Record<
   },
 }
 
-export function resolveRouteSeo(
-  rawPathname: string,
-  options?: { comingSoonActive?: boolean },
-): ResolvedPageSeo {
+export function resolveRouteSeo(rawPathname: string): ResolvedPageSeo {
   const site = getSiteConfig()
   const pathname = normalizePathname(rawPathname)
   const ogImage = getDefaultOgImage()
 
-  // 1. Main Production Homepage (adapts cleanly whether Coming Soon or Main Home is active)
+  // 1. Main Production Homepage
   if (pathname === '/') {
     const canonicalUrl = buildCanonicalUrl('/')
     const keywords = getHomeKeywords()
-    const comingSoonActive = options?.comingSoonActive ?? isComingSoonEnabled()
-    const title = comingSoonActive
-      ? 'Global Metal Hub — Industrial Metals Supplier, Stockist & Exporter (Pre-Launch)'
-      : 'Global Metal Hub — Industrial Metals Supplier, Stockist & Exporter India'
-    const description = comingSoonActive
-      ? 'Global Metal Hub (Mumbai, India · GSTIN 27CBYPC3668K1ZW) supplies 14 alloy families & 50 grades across stainless, duplex, carbon steel, aluminium, nickel alloys & titanium. Request B2B quotes now.'
-      : 'Global Metal Hub (Mumbai, India) is an international B2B supplier, stockist, and exporter of stainless steel, duplex, carbon steel, alloy steel, aluminium, brass, copper, nickel alloys & titanium.'
-
-    const homeFaqs = getHomeEffectiveFaqs()
+    const title =
+      'Global Metal Hub — Industrial Metals Supplier, Stockist & Exporter India'
+    const description =
+      'Global Metal Hub (Mumbai, India) is an international B2B supplier, stockist, and exporter of stainless steel, duplex, carbon steel, alloy steel, aluminium, brass, copper, nickel alloys & titanium.'
 
     return {
       title,
@@ -233,41 +219,7 @@ export function resolveRouteSeo(
           keywords,
           aboutName: 'Industrial Metals Supply, Stocking & Export',
         }),
-        buildFaqPageSchema(homeFaqs),
-      ],
-      isNotFound: false,
-    }
-  }
-
-  // 1a. Dedicated Coming Soon Route (Always Available on Demand, Noindex)
-  if (pathname === getComingSoonRoutePath()) {
-    const title = `Coming Soon — Direct Industrial Metals Trade Desk | ${site.brandName}`
-    const description = `${site.brandName} pre-launch portal and direct industrial metals trade desk in Mumbai, India. Launching January 1, 2027 — submit structured B2B RFQs or contact sales@gmhmetal.com.`
-    const keywords = getComingSoonKeywords()
-
-    return {
-      title,
-      description,
-      keywords,
-      canonicalUrl: null,
-      robots: 'noindex, follow',
-      ogType: 'website',
-      ogTitle: title,
-      ogDescription: description,
-      ogUrl: null,
-      ogSiteName: site.brandName,
-      ogImage,
-      jsonLd: [
-        buildOrganizationSchema(site),
-        buildWebPageSchema({
-          site,
-          name: title,
-          description,
-          url: buildCanonicalUrl(getComingSoonRoutePath()),
-          keywords,
-          aboutName: 'Global Metal Hub Pre-Launch Trade Desk',
-        }),
-        buildFaqPageSchema(COMING_SOON_FAQS),
+        buildFaqPageSchema(HOME_AEO_FAQS),
       ],
       isNotFound: false,
     }

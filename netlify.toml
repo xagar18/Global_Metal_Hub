@@ -1,4 +1,5 @@
-# Global Metal Hub — Netlify Static SSG Deployment Configuration
+# Global Metal Hub — Netlify Production Static SSG Configuration
+# Production domain: https://gmhmetal.com
 # Prerendered static routes live in dist/<route>/index.html with true HTTP 404 via dist/404.html.
 # IMPORTANT: Do NOT add a wildcard `/* -> /index.html 200` SPA rewrite, which turns 404s into Soft 404s.
 
@@ -7,7 +8,20 @@
   publish = "dist"
 
 [build.environment]
-  NODE_VERSION = "22"
+  NODE_VERSION = "24"
+
+# Permanently redirect retired pre-launch URLs to the live production homepage
+[[redirects]]
+  from = "/coming-soon"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/coming-soon/*"
+  to = "/"
+  status = 301
+  force = true
 
 [[headers]]
   for = "/assets/*"
@@ -23,6 +37,11 @@
   for = "/images/*"
   [headers.values]
     Cache-Control = "public, max-age=2592000"
+
+[[headers]]
+  for = "/__forms.html"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
 
 [[headers]]
   for = "/*"
