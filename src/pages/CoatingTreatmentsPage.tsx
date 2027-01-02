@@ -4,6 +4,7 @@ import { EnquiryCTA } from '../components/catalog/EnquiryCTA.tsx'
 import { CorporatePageHero } from '../components/corporate/CorporatePageHero.tsx'
 import { AeoQuickAnswer } from '../components/technical/AeoQuickAnswer.tsx'
 import { TechnicalFaqSection } from '../components/technical/TechnicalFaqSection.tsx'
+import { EDITORIAL_PHOTOS } from '../lib/catalog/media.ts'
 import { PRODUCTS_ROOT_PATH } from '../lib/catalog/queries.ts'
 import { coatingsPageData } from '../lib/corporate/index.ts'
 import { CORPORATE_AEO_FAQS, getCorporateAeoBrief } from '../lib/seo/aeo.ts'
@@ -33,10 +34,12 @@ export function CoatingTreatmentsPage() {
           to: PRODUCTS_ROOT_PATH,
         }}
         visual={{
-          src: '/images/products/flat-rolled.svg',
-          alt: 'Finished flat-rolled stainless steel sheets, plates, and coils prepared for industrial supply',
+          src: EDITORIAL_PHOTOS.surfaceTreatments.src,
+          alt: EDITORIAL_PHOTOS.surfaceTreatments.alt,
           captionLeft: 'Supply-Network Surface & Coating Coordination',
           captionRight: 'ON ENQUIRY',
+          width: EDITORIAL_PHOTOS.surfaceTreatments.width,
+          height: EDITORIAL_PHOTOS.surfaceTreatments.height,
         }}
       />
 

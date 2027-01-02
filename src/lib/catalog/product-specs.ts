@@ -362,5 +362,5 @@ export function getProductVisualPath(
   customImage?: string,
 ): string {
   if (customImage) return customImage
-  return `/images/products/${productType.category}.svg`
+  return `/images/photos/form-${productType.slug}.webp`
 }

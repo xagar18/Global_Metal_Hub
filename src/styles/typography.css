@@ -1,6 +1,6 @@
 /* ==========================================================================
    GLOBAL METAL HUB — TYPOGRAPHY HIERARCHY & SEMANTIC TEXT STYLES
-   Display Headings: Space Grotesk | Body & Tables: Inter | Specs: Monospace
+   Display Headings: Plus Jakarta Sans | Body & UI: Inter | Specs: JetBrains Mono
    ========================================================================== */
 
 @layer typography {
@@ -24,20 +24,23 @@
   h1,
   .gmh-h1 {
     font-size: var(--text-4xl);
-    line-height: 1.1;
+    font-weight: var(--weight-extrabold);
+    line-height: 1.08;
+    letter-spacing: var(--tracking-tighter);
   }
 
   h2,
   .gmh-h2 {
     font-size: var(--text-3xl);
-    line-height: 1.18;
+    font-weight: var(--weight-bold);
+    line-height: 1.15;
   }
 
   h3,
   .gmh-h3 {
     font-size: var(--text-2xl);
     font-weight: var(--weight-semibold);
-    line-height: 1.26;
+    line-height: 1.24;
     letter-spacing: var(--tracking-snug);
   }
 
@@ -46,7 +49,7 @@
     font-size: var(--text-lg);
     font-weight: var(--weight-semibold);
     line-height: var(--leading-snug);
-    letter-spacing: var(--tracking-normal);
+    letter-spacing: -0.01em;
   }
 
   h5,
@@ -66,7 +69,7 @@
 
   .gmh-text-lead {
     font-family: var(--font-body);
-    font-size: clamp(1.03125rem, 0.98rem + 0.25vw, 1.1875rem);
+    font-size: var(--text-lead);
     line-height: var(--leading-relaxed);
     color: var(--color-text-secondary);
   }
@@ -83,14 +86,14 @@
     color: var(--color-text-muted);
   }
 
-  /* Technical Eyebrow / Section Kicker with Signature Gold Accent Rule */
+  /* Refined Architectural Section Eyebrow with Crisp Metallic Gold Hairline */
   .gmh-eyebrow {
     display: inline-flex;
     align-items: center;
-    gap: var(--space-2);
-    font-family: var(--font-body);
-    font-size: var(--text-xs);
-    font-weight: var(--weight-bold);
+    gap: 0.625rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    font-weight: var(--weight-semibold);
     letter-spacing: var(--tracking-eyebrow);
     text-transform: uppercase;
     color: var(--color-text-accent);
@@ -99,14 +102,12 @@
   .gmh-eyebrow::before {
     content: '';
     display: inline-block;
-    width: 1.75rem;
-    height: 2.5px;
-    border-radius: var(--radius-pill);
-    background: var(--gradient-gold-bar);
+    width: 1.5rem;
+    height: 1.5px;
+    background-color: var(--brand-gold);
     flex-shrink: 0;
   }
 
-  /* Gold text emphasis utility */
   .gmh-text-gold {
     color: var(--color-text-accent);
   }
@@ -114,18 +115,17 @@
   /* Monospace specification codes (ASTM, UNS, EN, DIN, GSTIN, Schedules) */
   .gmh-code-spec {
     font-family: var(--font-mono);
-    font-size: 0.875em;
+    font-size: 0.85em;
     font-variant-numeric: tabular-nums;
-    letter-spacing: 0.02em;
+    letter-spacing: 0.01em;
   }
 
   .gmh-tabular {
     font-variant-numeric: tabular-nums;
   }
 
-  /* Prose wrapper for readable technical descriptions */
   .gmh-prose {
-    max-width: 70ch;
+    max-width: 68ch;
   }
 
   .gmh-prose > * + * {
@@ -156,10 +156,11 @@
     font-weight: var(--weight-semibold);
   }
 
-  /* Navy Dark Surface Typography Overrides (Use :is() for proper (0,2,0) specificity) */
+  /* Dark Charcoal & Graphite Surface Typography Overrides */
   :is(
       .gmh-surface-navy,
       .gmh-section--navy,
+      .gmh-section--charcoal,
       .gmh-cta--navy,
       .gmh-mat-hero,
       .gmh-page-hero
@@ -170,6 +171,7 @@
   :is(
       .gmh-surface-navy,
       .gmh-section--navy,
+      .gmh-section--charcoal,
       .gmh-cta--navy,
       .gmh-mat-hero,
       .gmh-page-hero
@@ -194,6 +196,7 @@
   :is(
       .gmh-surface-navy,
       .gmh-section--navy,
+      .gmh-section--charcoal,
       .gmh-cta--navy,
       .gmh-mat-hero,
       .gmh-page-hero
@@ -205,6 +208,7 @@
   :is(
       .gmh-surface-navy,
       .gmh-section--navy,
+      .gmh-section--charcoal,
       .gmh-cta--navy,
       .gmh-mat-hero,
       .gmh-page-hero
@@ -216,6 +220,7 @@
   :is(
       .gmh-surface-navy,
       .gmh-section--navy,
+      .gmh-section--charcoal,
       .gmh-cta--navy,
       .gmh-mat-hero,
       .gmh-page-hero
@@ -228,6 +233,7 @@
   :is(
       .gmh-surface-navy,
       .gmh-section--navy,
+      .gmh-section--charcoal,
       .gmh-cta--navy,
       .gmh-mat-hero,
       .gmh-page-hero
@@ -239,6 +245,19 @@
   :is(
       .gmh-surface-navy,
       .gmh-section--navy,
+      .gmh-section--charcoal,
+      .gmh-cta--navy,
+      .gmh-mat-hero,
+      .gmh-page-hero
+    )
+    .gmh-eyebrow::before {
+    background-color: var(--brand-gold-bright);
+  }
+
+  :is(
+      .gmh-surface-navy,
+      .gmh-section--navy,
+      .gmh-section--charcoal,
       .gmh-cta--navy,
       .gmh-mat-hero,
       .gmh-page-hero

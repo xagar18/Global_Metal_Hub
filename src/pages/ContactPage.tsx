@@ -12,6 +12,7 @@ import { CorporatePageHero } from '../components/corporate/CorporatePageHero.tsx
 import { EnquiryForm } from '../components/forms/EnquiryForm.tsx'
 import { AeoQuickAnswer } from '../components/technical/AeoQuickAnswer.tsx'
 import { TechnicalFaqSection } from '../components/technical/TechnicalFaqSection.tsx'
+import { EDITORIAL_PHOTOS } from '../lib/catalog/media.ts'
 import { getSiteConfig } from '../lib/catalog/queries.ts'
 import { contactPageData } from '../lib/corporate/index.ts'
 import { CORPORATE_AEO_FAQS, getCorporateAeoBrief } from '../lib/seo/aeo.ts'
@@ -75,6 +76,14 @@ export function ContactPage() {
         eyebrow={contactPageData.eyebrow}
         title={contactPageData.heading}
         lead={contactPageData.lead}
+        visual={{
+          src: EDITORIAL_PHOTOS.exportLogistics.src,
+          alt: EDITORIAL_PHOTOS.exportLogistics.alt,
+          captionLeft: 'Mumbai Trade Desk · Domestic & International Export',
+          captionRight: 'SALES DESK',
+          width: EDITORIAL_PHOTOS.exportLogistics.width,
+          height: EDITORIAL_PHOTOS.exportLogistics.height,
+        }}
       />
 
       {aeoBrief && <AeoQuickAnswer brief={aeoBrief} />}

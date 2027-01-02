@@ -3,7 +3,6 @@
    ========================================================================== */
 
 @layer utilities {
-  /* Screen-reader only text */
   .gmh-sr-only {
     position: absolute;
     width: 1px;
@@ -16,7 +15,6 @@
     border: 0;
   }
 
-  /* Breakpoint visibility helpers */
   .gmh-desktop-only {
     display: none;
   }
@@ -31,9 +29,8 @@
     }
   }
 
-  /* Surface context hooks */
   .gmh-surface-white {
-    background-color: var(--color-bg-page);
+    background-color: var(--brand-white);
     color: var(--color-text-primary);
   }
 
@@ -43,12 +40,13 @@
   }
 
   .gmh-surface-gold-soft {
-    background: var(--gradient-gold-soft-band);
+    background-color: var(--brand-warm-white);
     color: var(--color-text-primary);
   }
 
-  .gmh-surface-navy {
-    background-color: var(--color-bg-navy);
+  .gmh-surface-navy,
+  .gmh-surface-charcoal {
+    background-color: var(--brand-charcoal-deep);
     color: var(--color-text-inverse);
   }
 }

@@ -7,12 +7,15 @@ import {
   Sparkles,
 } from 'lucide-react'
 import { Link } from 'react-router'
+import {
+  buildMaterialGallerySlides,
+  getProductFormPhoto,
+} from '../../lib/catalog/media.ts'
 import { getNavigationConfig } from '../../lib/catalog/navigation.ts'
 import {
   buildEnquiryUrl,
   getCatalogueBreadcrumbs,
   getMaterialProductRange,
-  getMaterialVisualPath,
   getRelatedMaterials,
   PRODUCTS_ROOT_PATH,
 } from '../../lib/catalog/queries.ts'
@@ -27,7 +30,7 @@ import { Breadcrumbs } from '../catalog/Breadcrumbs.tsx'
 import { EnquiryCTA } from '../catalog/EnquiryCTA.tsx'
 import { GradeCard } from '../catalog/GradeCard.tsx'
 import { MaterialCard } from '../catalog/MaterialCard.tsx'
-import { ProductFormIcon } from '../catalog/ProductFormIcon.tsx'
+import { ProductMediaGallery } from '../catalog/ProductMediaGallery.tsx'
 import { AeoQuickAnswer } from '../technical/AeoQuickAnswer.tsx'
 import { AluminiumGradeComparisonSection } from '../technical/AluminiumGradeComparisonSection.tsx'
 import { AluminiumTemperSection } from '../technical/AluminiumTemperSection.tsx'
@@ -53,10 +56,13 @@ export function MaterialPageTemplate({ material }: MaterialPageTemplateProps) {
   const navConfig = getNavigationConfig()
   const groupLabel = navConfig.productsMenu.materialGroupLabels[material.category]
   const breadcrumbs = getCatalogueBreadcrumbs({ materialSlug: material.slug })
-  const visualSrc = getMaterialVisualPath(material.category)
   const materialQuoteHref = buildEnquiryUrl({ materialSlug: material.slug })
 
   const productRange = getMaterialProductRange(material)
+  const gallerySlides = buildMaterialGallerySlides(
+    material,
+    productRange.map((entry) => entry.productType),
+  )
   const techProfile = getMaterialTechnicalProfile(material.id)
   const techCoverage = getMaterialTechnicalCoverage(material)
   const alExt = getMaterialAluminiumExtension(material.id)
@@ -118,24 +124,11 @@ export function MaterialPageTemplate({ material }: MaterialPageTemplateProps) {
               </div>
             </div>
 
-            <figure className="gmh-mat-hero__visual">
-              <img
-                src={visualSrc}
-                alt={`${material.name} industrial metal forms including seamless pipes, plates, coils, and engineered bars`}
-                className="gmh-mat-hero__img"
-                width={800}
-                height={540}
-                fetchPriority="high"
-                decoding="async"
-              />
-              <figcaption className="gmh-mat-hero__caption">
-                <span>{material.name} · Technical Supply Programme</span>
-                <span className="gmh-code-spec">
-                  {material.grades.length}{' '}
-                  {material.grades.length === 1 ? 'GRADE' : 'GRADES'}
-                </span>
-              </figcaption>
-            </figure>
+            <ProductMediaGallery
+              slides={gallerySlides}
+              ariaLabel={`${material.name} product photography gallery`}
+              specTag={`${material.grades.length} ${material.grades.length === 1 ? 'GRADE' : 'GRADES'}`}
+            />
           </div>
 
           <div className="gmh-facts-bar" aria-label={`${material.name} summary`}>
@@ -460,53 +453,63 @@ export function MaterialPageTemplate({ material }: MaterialPageTemplateProps) {
             {productRange.map(({ productType, matchingGrades }) => {
               const visibleChips = matchingGrades.slice(0, 6)
               const overflowCount = matchingGrades.length - visibleChips.length
+              const formPhoto = getProductFormPhoto(productType.id)
 
               return (
                 <div key={productType.id} className="gmh-mat-range-card">
-                  <div className="gmh-mat-range-card__head">
-                    <div className="gmh-mat-range-card__title-wrap">
-                      <span className="gmh-product-type-card__icon-wrap">
-                        <ProductFormIcon
-                          productTypeId={productType.id}
-                          className="gmh-product-type-card__icon"
-                        />
-                      </span>
-                      <div>
-                        <h3 className="gmh-h4">{productType.name}</h3>
-                        <span className="gmh-text-xs">
+                  <div className="gmh-mat-range-card__media">
+                    <img
+                      src={formPhoto.src}
+                      alt={`${material.name} ${productType.name} — ${formPhoto.alt}`}
+                      width={formPhoto.width}
+                      height={formPhoto.height}
+                      className="gmh-mat-range-card__img"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+
+                  <div className="gmh-mat-range-card__body">
+                    <div className="gmh-mat-range-card__head">
+                      <div className="gmh-mat-range-card__title-wrap">
+                        <span className="gmh-card__eyebrow">
                           {PRODUCT_CATEGORY_LABELS[productType.category] ??
                             productType.category}
                         </span>
+                        <h3 className="gmh-h4">{productType.name}</h3>
                       </div>
+
+                      <span className="gmh-badge gmh-badge--neutral">
+                        {matchingGrades.length}{' '}
+                        {matchingGrades.length === 1 ? 'grade' : 'grades'}
+                      </span>
                     </div>
 
-                    <span className="gmh-badge gmh-badge--neutral">
-                      {matchingGrades.length}{' '}
-                      {matchingGrades.length === 1 ? 'grade' : 'grades'}
-                    </span>
-                  </div>
+                    <p className="gmh-text-sm">{productType.description}</p>
 
-                  <p className="gmh-text-sm">{productType.description}</p>
-
-                  <div className="gmh-mat-range-card__grades">
-                    <span className="gmh-mat-range-card__grades-label">
-                      Browse {productType.name} by Grade
-                    </span>
-                    <div className="gmh-tag-list">
-                      {visibleChips.map(({ grade, href }) => (
-                        <Link
-                          key={`${productType.id}-${grade.id}`}
-                          to={href}
-                          className="gmh-mat-grade-chip"
-                        >
-                          <span>{grade.name}</span>
-                        </Link>
-                      ))}
-                      {overflowCount > 0 && (
-                        <a href="#available-grades" className="gmh-mat-grade-chip">
-                          +{overflowCount} more
-                        </a>
-                      )}
+                    <div className="gmh-mat-range-card__grades">
+                      <span className="gmh-mat-range-card__grades-label">
+                        Browse {productType.name} by Grade
+                      </span>
+                      <div className="gmh-tag-list">
+                        {visibleChips.map(({ grade, href }) => (
+                          <Link
+                            key={`${productType.id}-${grade.id}`}
+                            to={href}
+                            className="gmh-mat-grade-chip"
+                          >
+                            <span>{grade.name}</span>
+                          </Link>
+                        ))}
+                        {overflowCount > 0 && (
+                          <a
+                            href="#available-grades"
+                            className="gmh-mat-grade-chip"
+                          >
+                            +{overflowCount} more
+                          </a>
+                        )}
+                      </div>
                     </div>
                   </div>
                 </div>

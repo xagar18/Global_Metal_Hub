@@ -4,6 +4,7 @@ import { CorporatePageHero } from '../components/corporate/CorporatePageHero.tsx
 import { EnquiryForm } from '../components/forms/EnquiryForm.tsx'
 import { AeoQuickAnswer } from '../components/technical/AeoQuickAnswer.tsx'
 import { TechnicalFaqSection } from '../components/technical/TechnicalFaqSection.tsx'
+import { EDITORIAL_PHOTOS } from '../lib/catalog/media.ts'
 import { getSiteConfig } from '../lib/catalog/queries.ts'
 import { CORPORATE_AEO_FAQS, getCorporateAeoBrief } from '../lib/seo/aeo.ts'
 
@@ -41,6 +42,14 @@ export function RequestQuotePage() {
         eyebrow="Commercial Quotation Desk"
         title="Request an Industrial Metal Quotation"
         lead="Share your required material category, grade, product form, dimensions, quantity, and delivery destination. Product selections opened from catalogue pages are prefilled automatically."
+        visual={{
+          src: EDITORIAL_PHOTOS.hero.src,
+          alt: EDITORIAL_PHOTOS.hero.alt,
+          captionLeft: 'Structured B2B Quotation & BOQ Desk',
+          captionRight: 'EXPORT RFQ',
+          width: EDITORIAL_PHOTOS.hero.width,
+          height: EDITORIAL_PHOTOS.hero.height,
+        }}
       />
 
       {aeoBrief && <AeoQuickAnswer brief={aeoBrief} />}

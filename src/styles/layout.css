@@ -19,10 +19,14 @@
     max-width: var(--container-narrow);
   }
 
-  /* Page Sections & Official Brand Surface Bands */
+  /* Page Sections & Refined Architectural Surface Alternation */
   .gmh-section {
     padding-block: var(--section-pad-y);
     background-color: var(--color-bg-page);
+  }
+
+  .gmh-section--white {
+    background-color: var(--brand-white);
   }
 
   .gmh-section--sm {
@@ -33,31 +37,32 @@
     background-color: var(--color-bg-subtle);
   }
 
-  /* Signature Warm Gold Highlight Band (Restrained B2B Gold Surface) */
+  /* Refined Warm Stone Band (Replaces excessive yellow washes) */
   .gmh-section--gold-soft {
-    background: var(--gradient-gold-soft-band);
-    border-top: 1px solid var(--color-border-gold-subtle);
-    border-bottom: 1px solid var(--color-border-gold-subtle);
+    background-color: var(--color-bg-subtle);
+    border-top: 1px solid var(--color-border-subtle);
+    border-bottom: 1px solid var(--color-border-subtle);
   }
 
   .gmh-section--gold-rule-top {
-    border-top: 3px solid var(--brand-gold);
+    border-top: 2px solid var(--brand-gold);
   }
 
-  /* Deep Navy Industrial Authority Band with Gold Structural Trims */
-  .gmh-section--navy {
-    background: var(--gradient-navy-hero);
+  /* Architectural Dark Charcoal & Graphite Band */
+  .gmh-section--navy,
+  .gmh-section--charcoal {
+    background-color: var(--brand-charcoal-deep);
     color: var(--color-text-inverse);
-    border-top: 3px solid var(--brand-gold);
-    border-bottom: 2px solid var(--color-border-gold-strong);
+    border-top: 1px solid var(--color-border-inverse-gold);
+    border-bottom: 1px solid var(--color-border-inverse);
   }
 
   .gmh-section--bordered-top {
-    border-top: 1px solid var(--color-border-default);
+    border-top: 1px solid var(--color-border-subtle);
   }
 
   .gmh-section--bordered-bottom {
-    border-bottom: 1px solid var(--color-border-default);
+    border-bottom: 1px solid var(--color-border-subtle);
   }
 
   /* Vertical Rhythm Stacks */
@@ -138,8 +143,8 @@
     }
 
     .gmh-grid--sidebar {
-      grid-template-columns: minmax(0, 1fr) minmax(300px, 370px);
-      gap: var(--space-10);
+      grid-template-columns: minmax(0, 1fr) minmax(320px, 380px);
+      gap: var(--space-12);
       align-items: start;
     }
   }
@@ -154,15 +159,14 @@
   }
 
   .gmh-divider--accent {
-    height: 3px;
-    width: 4rem;
-    border-radius: var(--radius-pill);
+    height: 2px;
+    width: 3.5rem;
     background: var(--gradient-gold-bar);
   }
 
   .gmh-divider--gold-full {
     width: 100%;
-    height: 2px;
+    height: 1px;
     background: var(--gradient-gold-bar);
     border: 0;
     margin: 0;

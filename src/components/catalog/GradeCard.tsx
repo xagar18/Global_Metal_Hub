@@ -29,6 +29,10 @@ export function GradeCard({
 
   return (
     <Link to={href} className="gmh-grade-card">
+      {materialName && (
+        <span className="gmh-material-card__group">{materialName}</span>
+      )}
+
       <div className="gmh-grade-card__head">
         <h3 className="gmh-grade-card__name">{grade.name}</h3>
         <span className="gmh-grade-card__code">
@@ -36,28 +40,22 @@ export function GradeCard({
         </span>
       </div>
 
-      {primaryAlias && primaryAlias !== grade.name && (
-        <div style={{ marginBottom: 'var(--space-2)' }}>
+      <div className="gmh-tag-list">
+        {primaryAlias && primaryAlias !== grade.name && (
           <span className="gmh-badge gmh-badge--spec">{primaryAlias}</span>
-        </div>
-      )}
+        )}
+        {displayStandards.map((std) => (
+          <span key={std.code} className="gmh-badge gmh-badge--neutral">
+            {std.code.split('(')[0].trim()}
+          </span>
+        ))}
+      </div>
 
       <p className="gmh-grade-card__summary">{grade.shortDescription}</p>
 
       <div className="gmh-grade-card__specs">
-        {materialName && (
-          <span className="gmh-badge gmh-badge--neutral">{materialName}</span>
-        )}
-        {displayStandards.map((std) => (
-          <span key={std.code} className="gmh-badge gmh-badge--spec">
-            {std.code.split('(')[0].trim()}
-          </span>
-        ))}
-        <span
-          className="gmh-link gmh-link--arrow"
-          style={{ marginLeft: 'auto' }}
-        >
-          <span>View Grade Details</span>
+        <span className="gmh-link--arrow" style={{ width: '100%', justifyContent: 'space-between' }}>
+          <span>View Grade Specs</span>
           <ArrowRight size={14} aria-hidden="true" />
         </span>
       </div>

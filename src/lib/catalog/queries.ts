@@ -366,7 +366,14 @@ export function getRelatedProductOfferings(
 }
 
 export function getMaterialVisualPath(category: MaterialCategoryGroup): string {
-  return `/images/materials/${category}.svg`
+  const categoryPhotoMap: Record<MaterialCategoryGroup, string> = {
+    'stainless-and-duplex': '/images/photos/mat-stainless-steel.webp',
+    'carbon-and-alloy-steel': '/images/photos/mat-carbon-steel.webp',
+    'non-ferrous-metals': '/images/photos/mat-aluminium.webp',
+    'nickel-and-superalloys': '/images/photos/mat-inconel.webp',
+    'specialty-metals': '/images/photos/mat-titanium.webp',
+  }
+  return categoryPhotoMap[category] ?? '/images/photos/mat-stainless-steel.webp'
 }
 
 export interface MaterialProductRangeItem {

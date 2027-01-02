@@ -1,11 +1,11 @@
 import { ArrowRight, Download } from 'lucide-react'
 import { Link } from 'react-router'
+import { buildGradeGallerySlides } from '../../lib/catalog/media.ts'
 import {
   buildEnquiryUrl,
   buildMaterialUrl,
   getCatalogueBreadcrumbs,
   getGradeProducts,
-  getMaterialVisualPath,
   getRelatedGrades,
 } from '../../lib/catalog/queries.ts'
 import { buildGradeAeoBrief } from '../../lib/seo/aeo.ts'
@@ -14,6 +14,7 @@ import type { MaterialCategory, MaterialGrade } from '../../types/catalog.ts'
 import { Breadcrumbs } from '../catalog/Breadcrumbs.tsx'
 import { EnquiryCTA } from '../catalog/EnquiryCTA.tsx'
 import { ProductFormCard } from '../catalog/ProductFormCard.tsx'
+import { ProductMediaGallery } from '../catalog/ProductMediaGallery.tsx'
 import { AeoQuickAnswer } from '../technical/AeoQuickAnswer.tsx'
 import { AluminiumDopMatrixTable } from '../technical/AluminiumDopMatrixTable.tsx'
 import { AluminiumGradeComparisonSection } from '../technical/AluminiumGradeComparisonSection.tsx'
@@ -44,7 +45,11 @@ export function GradePageTemplate({ material, grade }: GradePageTemplateProps) {
   })
   const assignedProducts = getGradeProducts(material.slug, grade.slug)
   const relatedGrades = getRelatedGrades(grade.id)
-  const visualSrc = getMaterialVisualPath(material.category)
+  const gallerySlides = buildGradeGallerySlides(
+    material,
+    grade,
+    assignedProducts.map((p) => p.productType),
+  )
   const tech = getGradeTechnicalData(material, grade)
 
   const quoteHref = buildEnquiryUrl({
@@ -182,27 +187,11 @@ export function GradePageTemplate({ material, grade }: GradePageTemplateProps) {
               </div>
             </div>
 
-            <figure className="gmh-mat-hero__visual">
-              <img
-                src={visualSrc}
-                alt={`${grade.name} ${material.name.toLowerCase()} industrial metal products across assigned tubular, flat-rolled, bar, and piping forms`}
-                className="gmh-mat-hero__img"
-                width={800}
-                height={540}
-                fetchPriority="high"
-                decoding="async"
-              />
-              <figcaption className="gmh-mat-hero__caption">
-                <span>
-                  {material.name} · {grade.name}
-                  {tech.unsNumber ? ` (${tech.unsNumber})` : ''}
-                </span>
-                <span className="gmh-code-spec">
-                  {assignedProducts.length}{' '}
-                  {assignedProducts.length === 1 ? 'FORM' : 'FORMS'}
-                </span>
-              </figcaption>
-            </figure>
+            <ProductMediaGallery
+              slides={gallerySlides}
+              ariaLabel={`${grade.name} ${material.name} product photography gallery`}
+              specTag={`${assignedProducts.length} ${assignedProducts.length === 1 ? 'FORM' : 'FORMS'}`}
+            />
           </div>
 
           <div className="gmh-facts-bar" aria-label={`${grade.name} summary`}>

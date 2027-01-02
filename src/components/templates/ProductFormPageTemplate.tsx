@@ -4,10 +4,8 @@ import {
   buildCalculatorUrl,
   getCalculatorByProductTypeId,
 } from '../../lib/calculators/registry.ts'
-import {
-  getProductFormSpecProfile,
-  getProductVisualPath,
-} from '../../lib/catalog/product-specs.ts'
+import { buildProductFormGallerySlides } from '../../lib/catalog/media.ts'
+import { getProductFormSpecProfile } from '../../lib/catalog/product-specs.ts'
 import {
   buildEnquiryUrl,
   buildGradeUrl,
@@ -24,6 +22,7 @@ import {
 } from '../../lib/technical/index.ts'
 import type { ResolvedGradeProduct } from '../../types/catalog.ts'
 import { Breadcrumbs } from '../catalog/Breadcrumbs.tsx'
+import { ProductMediaGallery } from '../catalog/ProductMediaGallery.tsx'
 import { EnquiryForm } from '../forms/EnquiryForm.tsx'
 import { AeoQuickAnswer } from '../technical/AeoQuickAnswer.tsx'
 import { AluminiumDopMatrixTable } from '../technical/AluminiumDopMatrixTable.tsx'
@@ -69,7 +68,12 @@ export function ProductFormPageTemplate({
 
   const specProfile = getProductFormSpecProfile(productType.id)
   const tech = getProductFormTechnicalData(material, grade, productType)
-  const visualSrc = getProductVisualPath(productType, assignment.image)
+  const gallerySlides = buildProductFormGallerySlides(
+    material,
+    grade,
+    productType,
+    assignment.image,
+  )
   const canonicalUrl = buildCanonicalUrl(item.href)
   const categoryLabel =
     PRODUCT_CATEGORY_LABELS[productType.category] ?? productType.category
@@ -220,27 +224,15 @@ export function ProductFormPageTemplate({
               </div>
             </div>
 
-            <figure className="gmh-mat-hero__visual">
-              <img
-                src={visualSrc}
-                alt={`${pageTitle} in ${material.name.toLowerCase()} — industrial ${categoryLabel.toLowerCase()} supply`}
-                className="gmh-mat-hero__img"
-                width={800}
-                height={540}
-                fetchPriority="high"
-                decoding="async"
-              />
-              <figcaption className="gmh-mat-hero__caption">
-                <span>
-                  {grade.name} · {productType.name}
-                </span>
-                <span className="gmh-code-spec">
-                  {primaryFormStd
-                    ? primaryFormStd.code.split('(')[0].trim()
-                    : categoryLabel.toUpperCase()}
-                </span>
-              </figcaption>
-            </figure>
+            <ProductMediaGallery
+              slides={gallerySlides}
+              ariaLabel={`${pageTitle} product photography and engineering drawing gallery`}
+              specTag={
+                primaryFormStd
+                  ? primaryFormStd.code.split('(')[0].trim()
+                  : categoryLabel.toUpperCase()
+              }
+            />
           </div>
 
           <div className="gmh-facts-bar" aria-label={`${pageTitle} summary`}>

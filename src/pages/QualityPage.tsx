@@ -5,6 +5,7 @@ import { CorporatePageHero } from '../components/corporate/CorporatePageHero.tsx
 import { FeatureCardGrid } from '../components/corporate/FeatureCardGrid.tsx'
 import { AeoQuickAnswer } from '../components/technical/AeoQuickAnswer.tsx'
 import { TechnicalFaqSection } from '../components/technical/TechnicalFaqSection.tsx'
+import { EDITORIAL_PHOTOS } from '../lib/catalog/media.ts'
 import { getSiteConfig, PRODUCTS_ROOT_PATH } from '../lib/catalog/queries.ts'
 import { qualityPageData } from '../lib/corporate/index.ts'
 import { CORPORATE_AEO_FAQS, getCorporateAeoBrief } from '../lib/seo/aeo.ts'
@@ -37,10 +38,12 @@ export function QualityPage() {
           to: '/coating-and-surface-treatments',
         }}
         visual={{
-          src: '/images/materials/stainless-and-duplex.svg',
-          alt: 'Traceable industrial stainless and duplex metal products aligned with international material documentation',
+          src: EDITORIAL_PHOTOS.qualityInspection.src,
+          alt: EDITORIAL_PHOTOS.qualityInspection.alt,
           captionLeft: 'Traceability, MTCs & Standards Alignment',
           captionRight: 'QUALITY FOCUS',
+          width: EDITORIAL_PHOTOS.qualityInspection.width,
+          height: EDITORIAL_PHOTOS.qualityInspection.height,
         }}
       />
 

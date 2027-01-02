@@ -4,6 +4,7 @@ import { EnquiryCTA } from '../components/catalog/EnquiryCTA.tsx'
 import { CorporatePageHero } from '../components/corporate/CorporatePageHero.tsx'
 import { AeoQuickAnswer } from '../components/technical/AeoQuickAnswer.tsx'
 import { TechnicalFaqSection } from '../components/technical/TechnicalFaqSection.tsx'
+import { EDITORIAL_PHOTOS } from '../lib/catalog/media.ts'
 import {
   buildGradeUrl,
   buildMaterialUrl,
@@ -63,12 +64,12 @@ export function IndustriesPage() {
           to: '/request-a-quote',
         }}
         visual={{
-          src: '/images/global-export-map.svg',
-          alt: 'Global industrial trade corridors supplying energy, marine, chemical, and engineering sectors',
+          src: EDITORIAL_PHOTOS.industriesPetrochemical.src,
+          alt: EDITORIAL_PHOTOS.industriesPetrochemical.alt,
           captionLeft: 'Multi-Sector Industrial Alloy Coverage',
           captionRight: `${resolvedSectors.length} SECTORS`,
-          width: 1200,
-          height: 720,
+          width: EDITORIAL_PHOTOS.industriesPetrochemical.width,
+          height: EDITORIAL_PHOTOS.industriesPetrochemical.height,
         }}
       />
 

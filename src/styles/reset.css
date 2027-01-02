@@ -25,7 +25,6 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     scroll-behavior: smooth;
-    /* clip prevents horizontal overflow without breaking position: sticky */
     overflow-x: clip;
   }
 
@@ -49,7 +48,6 @@
     flex: 1 0 auto;
   }
 
-  /* Offset hash-anchor scrolls for sticky header */
   [id] {
     scroll-margin-top: calc(var(--header-height-desktop) + var(--space-6));
   }
@@ -130,16 +128,15 @@
     margin: var(--space-8) 0;
   }
 
-  /* Accessible Keyboard Focus Indicator */
   :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
     outline: var(--focus-ring-width) solid var(--focus-ring-color);
     outline-offset: var(--focus-ring-offset);
   }
 
-  /* High-contrast focus ring on Navy dark surfaces */
   :is(
       .gmh-surface-navy,
       .gmh-section--navy,
+      .gmh-section--charcoal,
       .gmh-cta--navy,
       .gmh-topbar,
       .gmh-hero,
@@ -152,16 +149,15 @@
     outline-color: var(--focus-ring-color-inverse);
   }
 
-  /* Skip to main content link for keyboard and assistive technology users */
   .gmh-skip-link {
     position: fixed;
     top: var(--space-3);
     left: var(--space-3);
     z-index: var(--z-skip-link);
     padding: var(--space-3) var(--space-5);
-    background-color: var(--color-bg-navy);
+    background-color: var(--brand-charcoal-deep);
     color: var(--color-text-inverse);
-    border: 2px solid var(--color-border-accent);
+    border: 1.5px solid var(--brand-gold);
     border-radius: var(--radius-xs);
     font-family: var(--font-body);
     font-size: var(--text-sm);
@@ -175,14 +171,13 @@
     transform: translateY(0);
   }
 
-  /* Body scroll lock for mobile drawer / overlays */
   .gmh-scroll-lock {
     overflow: hidden;
   }
 
   ::selection {
-    background-color: var(--color-bg-navy);
-    color: var(--color-text-inverse);
+    background-color: var(--brand-charcoal-deep);
+    color: var(--brand-gold-bright);
   }
 
   @media (prefers-reduced-motion: reduce) {

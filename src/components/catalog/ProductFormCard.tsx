@@ -1,9 +1,9 @@
 import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router'
+import { getProductFormPhoto } from '../../lib/catalog/media.ts'
 import { buildEnquiryUrl } from '../../lib/catalog/queries.ts'
 import { getGradePrimaryStandards } from '../../lib/technical/index.ts'
 import type { ResolvedGradeProduct } from '../../types/catalog.ts'
-import { ProductFormIcon } from './ProductFormIcon.tsx'
 
 const CATEGORY_LABELS: Record<string, string> = {
   tubular: 'Tubular',
@@ -26,6 +26,7 @@ export function ProductFormCard({
   const description = assignment.description ?? productType.description
   const categoryLabel =
     CATEGORY_LABELS[productType.category] ?? productType.category
+  const photo = getProductFormPhoto(productType.id)
 
   const primaryFormStandard =
     assignment.applicableStandards[0]?.code ??
@@ -41,35 +42,29 @@ export function ProductFormCard({
 
   return (
     <article className="gmh-product-card">
-      <div className="gmh-product-card__band">
-        <div className="gmh-cluster">
-          <span className="gmh-product-type-card__icon-wrap">
-            <ProductFormIcon
-              productTypeId={productType.id}
-              className="gmh-product-type-card__icon"
-            />
-          </span>
-          <div>
-            <span className="gmh-product-card__cat">{categoryLabel}</span>
-            <span
-              className="gmh-text-xs"
-              style={{ display: 'block', color: 'var(--color-text-secondary)' }}
-            >
-              {material.name}
-            </span>
-          </div>
-        </div>
-
-        {primaryFormStandard ? (
-          <span className="gmh-badge gmh-badge--spec">
+      <Link to={href} className="gmh-product-card__media" tabIndex={-1} aria-hidden="true">
+        <img
+          src={assignment.image ?? photo.src}
+          alt={`${grade.name} ${productType.name} — ${photo.alt}`}
+          width={photo.width}
+          height={photo.height}
+          className="gmh-product-card__img"
+          loading="lazy"
+          decoding="async"
+        />
+        {primaryFormStandard && (
+          <span className="gmh-product-card__std-pill">
             {primaryFormStandard}
           </span>
-        ) : (
-          <span className="gmh-badge gmh-badge--neutral">{grade.name}</span>
         )}
-      </div>
+      </Link>
 
       <div className="gmh-product-card__content">
+        <div className="gmh-product-card__kicker">
+          <span>{categoryLabel}</span>
+          <span>{material.name}</span>
+        </div>
+
         <h3 className="gmh-product-card__title">
           <Link to={href} className="gmh-product-card__title-link">
             {grade.name} {productType.name}
@@ -80,13 +75,13 @@ export function ProductFormCard({
 
         <div className="gmh-product-card__actions">
           <Link to={href} className="gmh-link gmh-link--arrow">
-            <span>Explore Product</span>
+            <span>View Specifications</span>
             <ArrowRight size={14} aria-hidden="true" />
           </Link>
 
           {showQuoteAction && (
             <Link to={quoteHref} className="gmh-btn gmh-btn--ghost gmh-btn--sm">
-              Request a Quote
+              Request Quote
             </Link>
           )}
         </div>

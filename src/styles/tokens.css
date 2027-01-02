@@ -1,14 +1,14 @@
 /* ==========================================================================
-   GLOBAL METAL HUB — CENTRALIZED BRAND DESIGN TOKENS
-   Official Updated Brand Colour Composition (100% Visual Balance):
-     - White / Light Grey (#FFFFFF / #F5F7FA) : 40%  Clean canvases, cards, breathing room
-     - Gold               (#D4A017)           : 25%  Primary CTAs, highlight bands, active nav, trims
-     - Primary Navy Blue  (#001848)           : 20%  Headers, heroes, headings, secondary CTAs, footer
-     - Metallic Silver    (#A7A9AC)           : 10%  Borders, dividers, subtle accents, iconography
-     - Charcoal           (#1F2937)           :  5%  Body text, secondary headings, dark details
+   GLOBAL METAL HUB — REFINED ARCHITECTURAL DESIGN TOKENS
+   Elevated International Industrial Metals Identity:
+     - Warm White / Pure White (#F9F8F5 / #FFFFFF) : Primary editorial canvases & cards
+     - Dark Charcoal & Graphite (#14171C / #1D222A): Authoritative dark heroes, bands & text
+     - Refined Metallic Gold (#C99A2E)             : Purposeful brand accent, primary CTAs, hairlines
+     - Champagne Gold (#E4C676)                    : High-contrast luminous accents on dark surfaces
+     - Soft Architectural Grey (#F1EFEA / #E6E3DB) : Secondary bands, hairline grids & borders
 
    All brand surfaces, buttons, borders, states, and semantic roles flow from
-   this single source of truth. Do not define conflicting palette hexes elsewhere.
+   this single source of truth.
    ========================================================================== */
 
 @layer tokens, reset, typography, layout, components, navigation, utilities;
@@ -16,98 +16,110 @@
 @layer tokens {
   :root {
     /* ----------------------------------------------------------------------
-       1. OFFICIAL BRAND PALETTE PRIMITIVES
+       1. REFINED METALLIC & ARCHITECTURAL PALETTE PRIMITIVES
        ---------------------------------------------------------------------- */
     --brand-white: #ffffff;
-    --brand-light-grey: #f5f7fa;
-    --brand-surface-alt: #eef2f6;
+    --brand-warm-white: #f9f8f5;
+    --brand-light-grey: #f2f0eb;
+    --brand-surface-alt: #eae7e0;
 
-    --brand-navy: #001848;
-    --brand-navy-secondary: #082358;
-    --brand-navy-hover: #0a2866;
-    --brand-navy-deep: #001033;
-    --brand-navy-soft: #0f306e;
+    /* Dark Charcoal & Graphite Architectural Surfaces */
+    --brand-obsidian: #0c0e12;
+    --brand-charcoal-deep: #14171c;
+    --brand-graphite: #1d222a;
+    --brand-graphite-elevated: #262c36;
+    --brand-slate-dark: #2f3642;
 
-    --brand-silver: #a7a9ac;
-    --brand-silver-light: #d6dae0;
-    --brand-silver-subtle: #e5e8ee;
-    --brand-silver-dark: #74787f;
+    /* Legacy Navy aliases mapped cleanly into deep obsidian-charcoal */
+    --brand-navy: #14171c;
+    --brand-navy-secondary: #1d222a;
+    --brand-navy-hover: #252b35;
+    --brand-navy-deep: #0c0e12;
+    --brand-navy-soft: #2e3542;
 
-    --brand-gold: #d4a017;
-    --brand-gold-hover: #c08f12;
-    --brand-gold-active: #a3780c;
-    --brand-gold-bright: #e5b73b;
-    --brand-gold-ink: #7a5706; /* WCAG AA+ (6.1:1) gold text on white/light-grey */
-    --brand-gold-soft: #fbf5e6; /* Warm champagne highlight band surface */
-    --brand-gold-tint: #f6ead0; /* Elevated warm gold card/badge tint */
-    --brand-gold-border: #dfb84e; /* Crisp metallic gold border */
+    /* Metallic Silver & Architectural Stone Borders */
+    --brand-silver: #9ea3ad;
+    --brand-silver-light: #d8d4ca;
+    --brand-silver-subtle: #e7e4dc;
+    --brand-silver-dark: #6b7280;
 
-    --brand-charcoal: #1f2937;
-    --brand-charcoal-secondary: #4b5563;
-    --brand-charcoal-muted: #596270;
+    /* Refined Metallic Gold & Champagne Gold */
+    --brand-gold: #c99a2e;
+    --brand-gold-hover: #b48620;
+    --brand-gold-active: #9a7016;
+    --brand-gold-bright: #e4c676; /* Champagne gold for dark surfaces (11.1:1 on #14171C) */
+    --brand-gold-ink: #825e0e; /* WCAG AA+ (5.8:1) refined antique gold text on light */
+    --brand-gold-soft: #faf6ec; /* Restrained subtle champagne mist */
+    --brand-gold-tint: #f3ead3; /* Refined warm accent pill tint */
+    --brand-gold-border: #d8bc74; /* Subtle satin gold hairline */
 
-    /* Metallic Decorative Gradients */
+    /* Typography Neutrals */
+    --brand-charcoal: #1e232a;
+    --brand-charcoal-secondary: #4c5360;
+    --brand-charcoal-muted: #666e7c;
+
+    /* Subtle Architectural Metallic Gradients (Restrained) */
     --gradient-gold-bar: linear-gradient(
       90deg,
-      #a87b0c 0%,
-      #d4a017 30%,
-      #e8be4a 52%,
-      #d4a017 74%,
-      #a87b0c 100%
+      #a87e1d 0%,
+      #c99a2e 38%,
+      #e4c676 54%,
+      #c99a2e 74%,
+      #a87e1d 100%
     );
     --gradient-gold-vertical: linear-gradient(
       180deg,
-      #e5b73b 0%,
-      #d4a017 55%,
-      #b3830e 100%
+      #e4c676 0%,
+      #c99a2e 60%,
+      #a87e1d 100%
     );
     --gradient-silver-vertical: linear-gradient(
       180deg,
-      #74787f 0%,
-      #a7a9ac 48%,
-      #63676e 100%
+      #7c828d 0%,
+      #a9aeb8 50%,
+      #6a707a 100%
     );
     --gradient-navy-hero: linear-gradient(
-      135deg,
-      #001033 0%,
-      #001848 54%,
-      #0a255e 100%
+      145deg,
+      #0e1116 0%,
+      #14171c 56%,
+      #1d222a 100%
     );
     --gradient-gold-soft-band: linear-gradient(
       180deg,
-      #fcf8ee 0%,
-      #f7edd4 100%
+      #f6f4ef 0%,
+      #f2efe8 100%
     );
 
     /* ----------------------------------------------------------------------
        2. SEMANTIC SURFACE / BACKGROUND TOKENS
        ---------------------------------------------------------------------- */
-    --color-bg-page: var(--brand-white);
+    --color-bg-page: var(--brand-warm-white);
     --color-bg-surface: var(--brand-white);
     --color-bg-subtle: var(--brand-light-grey);
     --color-bg-muted: var(--brand-surface-alt);
     --color-bg-gold: var(--brand-gold);
     --color-bg-gold-soft: var(--brand-gold-soft);
     --color-bg-gold-tint: var(--brand-gold-tint);
-    --color-bg-navy: var(--brand-navy);
-    --color-bg-navy-secondary: var(--brand-navy-secondary);
-    --color-bg-navy-deep: var(--brand-navy-deep);
-    --color-bg-navy-elevated: #0b2459;
-    --color-bg-hover-gold: #fdf8eb;
-    --color-bg-overlay: rgba(0, 16, 51, 0.56);
+    --color-bg-navy: var(--brand-charcoal-deep);
+    --color-bg-navy-secondary: var(--brand-graphite);
+    --color-bg-navy-deep: var(--brand-obsidian);
+    --color-bg-navy-elevated: var(--brand-graphite-elevated);
+    --color-bg-hover-gold: #fcf9f2;
+    --color-bg-overlay: rgba(10, 12, 16, 0.72);
 
     /* ----------------------------------------------------------------------
        3. SEMANTIC TEXT TOKENS (All Verified >= WCAG AA)
        ---------------------------------------------------------------------- */
     --color-text-primary: var(--brand-charcoal);
-    --color-text-heading: var(--brand-navy);
+    --color-text-heading: #12151a;
     --color-text-secondary: var(--brand-charcoal-secondary);
     --color-text-muted: var(--brand-charcoal-muted);
     --color-text-accent: var(--brand-gold-ink);
-    --color-text-on-gold: var(--brand-navy);
-    --color-text-inverse: var(--brand-white);
-    --color-text-inverse-secondary: #dde3ec;
-    --color-text-inverse-muted: #bfc6d0;
+    --color-text-on-gold: #111418;
+    --color-text-inverse: #f8f7f4;
+    --color-text-inverse-secondary: #cfd3dc;
+    --color-text-inverse-muted: #98a0ae;
     --color-text-inverse-accent: var(--brand-gold-bright);
 
     /* ----------------------------------------------------------------------
@@ -115,45 +127,45 @@
        ---------------------------------------------------------------------- */
     --color-border-subtle: var(--brand-silver-subtle);
     --color-border-default: var(--brand-silver-light);
-    --color-border-strong: var(--brand-silver);
-    --color-border-navy: var(--brand-navy);
+    --color-border-strong: #bdb8ac;
+    --color-border-navy: var(--brand-charcoal-deep);
     --color-border-accent: var(--brand-gold);
-    --color-border-gold-subtle: rgba(212, 160, 23, 0.34);
-    --color-border-gold-strong: rgba(212, 160, 23, 0.65);
-    --color-border-inverse: rgba(167, 169, 172, 0.28);
-    --color-border-inverse-strong: rgba(167, 169, 172, 0.44);
-    --color-border-inverse-gold: rgba(229, 183, 59, 0.52);
+    --color-border-gold-subtle: rgba(201, 154, 46, 0.28);
+    --color-border-gold-strong: rgba(201, 154, 46, 0.56);
+    --color-border-inverse: rgba(255, 255, 255, 0.12);
+    --color-border-inverse-strong: rgba(255, 255, 255, 0.22);
+    --color-border-inverse-gold: rgba(228, 198, 118, 0.36);
 
     /* ----------------------------------------------------------------------
        5. BUTTON & INTERACTION TOKENS
-       Primary CTA  : Gold (#D4A017) + Navy (#001848) text (6.7:1 WCAG AA+)
-       Secondary CTA: Navy (#001848) + White (#FFFFFF) text (15.8:1 WCAG AAA)
-       Outline CTA  : Navy or Gold border depending on surface context
+       Primary CTA  : Metallic Gold (#C99A2E) + Obsidian (#111418) text (7.6:1 AAA)
+       Secondary CTA: Deep Charcoal (#14171C) + White (#F8F7F4) text (17.2:1 AAA)
+       Outline CTA  : Crisp architectural hairline border
        ---------------------------------------------------------------------- */
     --btn-primary-bg: var(--brand-gold);
     --btn-primary-bg-hover: var(--brand-gold-hover);
     --btn-primary-bg-active: var(--brand-gold-active);
     --btn-primary-border: var(--brand-gold);
-    --btn-primary-border-hover: var(--brand-gold-active);
-    --btn-primary-text: var(--brand-navy);
+    --btn-primary-border-hover: var(--brand-gold-hover);
+    --btn-primary-text: var(--color-text-on-gold);
 
-    --btn-secondary-bg: var(--brand-navy);
-    --btn-secondary-bg-hover: var(--brand-navy-hover);
-    --btn-secondary-bg-active: var(--brand-navy-deep);
-    --btn-secondary-border: var(--brand-navy);
+    --btn-secondary-bg: var(--brand-charcoal-deep);
+    --btn-secondary-bg-hover: var(--brand-graphite-elevated);
+    --btn-secondary-bg-active: var(--brand-obsidian);
+    --btn-secondary-border: var(--brand-charcoal-deep);
     --btn-secondary-border-hover: var(--brand-gold);
-    --btn-secondary-text: var(--brand-white);
+    --btn-secondary-text: var(--color-text-inverse);
 
     --btn-outline-bg: var(--brand-white);
-    --btn-outline-bg-hover: var(--brand-gold-soft);
-    --btn-outline-border: var(--brand-navy);
+    --btn-outline-bg-hover: var(--brand-warm-white);
+    --btn-outline-border: var(--color-border-strong);
     --btn-outline-border-hover: var(--brand-gold);
-    --btn-outline-text: var(--brand-navy);
+    --btn-outline-text: var(--color-text-heading);
 
     --btn-outline-gold-bg: transparent;
     --btn-outline-gold-bg-hover: var(--brand-gold-soft);
     --btn-outline-gold-border: var(--brand-gold);
-    --btn-outline-gold-text: var(--brand-navy);
+    --btn-outline-gold-text: var(--color-text-heading);
 
     --btn-disabled-bg: var(--brand-silver-subtle);
     --btn-disabled-border: var(--brand-silver-light);
@@ -162,24 +174,24 @@
     /* ----------------------------------------------------------------------
        6. STATUS & FEEDBACK TOKENS
        ---------------------------------------------------------------------- */
-    --color-status-error: #b91c1c;
-    --color-status-error-bg: #fef2f2;
-    --color-status-error-border: #fecaca;
-    --color-status-success: #166534;
-    --color-status-success-bg: #f0fdf4;
-    --color-status-success-border: #bbf7d0;
-    --color-status-info: var(--brand-navy);
+    --color-status-error: #b42318;
+    --color-status-error-bg: #fef3f2;
+    --color-status-error-border: #fecdca;
+    --color-status-success: #067647;
+    --color-status-success-bg: #ecfdf3;
+    --color-status-success-border: #abefc6;
+    --color-status-info: var(--brand-charcoal-deep);
     --color-status-info-bg: var(--brand-gold-soft);
 
     /* ----------------------------------------------------------------------
        7. TYPOGRAPHY TOKENS
        ---------------------------------------------------------------------- */
-    --font-display: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI',
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI',
       sans-serif;
     --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto,
       sans-serif;
-    --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas,
-      'Liberation Mono', monospace;
+    --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo,
+      Monaco, Consolas, monospace;
 
     --text-2xs: 0.6875rem; /* 11px */
     --text-xs: 0.75rem; /* 12px */
@@ -187,21 +199,21 @@
     --text-base: 1rem; /* 16px */
     --text-lg: 1.125rem; /* 18px */
     --text-xl: 1.25rem; /* 20px */
-    --text-lead: clamp(1.03125rem, 0.98rem + 0.25vw, 1.1875rem);
-    --text-2xl: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);
-    --text-3xl: clamp(1.75rem, 1.45rem + 1.25vw, 2.375rem);
-    --text-4xl: clamp(2.125rem, 1.65rem + 2vw, 3.125rem);
-    --text-display: clamp(2.25rem, 1.7rem + 2.4vw, 3.5rem);
+    --text-lead: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+    --text-2xl: clamp(1.375rem, 1.2rem + 0.65vw, 1.6875rem);
+    --text-3xl: clamp(1.8125rem, 1.5rem + 1.2vw, 2.4375rem);
+    --text-4xl: clamp(2.125rem, 1.65rem + 1.9vw, 3.125rem);
+    --text-display: clamp(2.375rem, 1.8rem + 2.5vw, 3.75rem);
 
     --leading-none: 1;
-    --leading-tight: 1.15;
-    --leading-snug: 1.3;
-    --leading-normal: 1.6;
-    --leading-relaxed: 1.75;
+    --leading-tight: 1.12;
+    --leading-snug: 1.28;
+    --leading-normal: 1.62;
+    --leading-relaxed: 1.72;
 
-    --tracking-tighter: -0.03em;
-    --tracking-tight: -0.025em;
-    --tracking-snug: -0.015em;
+    --tracking-tighter: -0.032em;
+    --tracking-tight: -0.024em;
+    --tracking-snug: -0.014em;
     --tracking-normal: 0;
     --tracking-wide: 0.04em;
     --tracking-wider: 0.08em;
@@ -211,6 +223,7 @@
     --weight-medium: 500;
     --weight-semibold: 600;
     --weight-bold: 700;
+    --weight-extrabold: 800;
 
     /* ----------------------------------------------------------------------
        8. SPACING SCALE (4px Base Grid)
@@ -228,60 +241,60 @@
     --space-20: 5rem; /* 80px */
     --space-24: 6rem; /* 96px */
 
-    --section-pad-y: clamp(3rem, 5vw, 5.25rem);
-    --section-pad-y-sm: clamp(2rem, 3.5vw, 3.25rem);
+    --section-pad-y: clamp(3.5rem, 6vw, 5.75rem);
+    --section-pad-y-sm: clamp(2.25rem, 3.8vw, 3.5rem);
 
     /* ----------------------------------------------------------------------
        9. CONTAINER & LAYOUT DIMENSIONS
        ---------------------------------------------------------------------- */
     --container-max: 1280px;
-    --container-wide: 1360px;
-    --container-2xl: 1360px;
+    --container-wide: 1344px;
+    --container-2xl: 1344px;
     --container-narrow: 860px;
-    --container-pad-x: clamp(1rem, 3vw, 2.25rem);
+    --container-pad-x: clamp(1rem, 3vw, 2.5rem);
     --space-gutter: var(--container-pad-x);
 
     --topbar-height: 2.25rem;
-    --header-height-desktop: 5.5rem;
-    --header-height-mobile: 4.5rem;
+    --header-height-desktop: 5rem;
+    --header-height-mobile: 4.25rem;
 
     /* ----------------------------------------------------------------------
        10. BORDER RADIUS, ELEVATION, MOTION & FOCUS
        ---------------------------------------------------------------------- */
     --radius-none: 0;
-    --radius-xs: 2px;
-    --radius-sm: 4px;
-    --radius-md: 6px;
-    --radius-lg: 10px;
+    --radius-xs: 3px;
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
     --radius-pill: 9999px;
     --card-radius: var(--radius-sm);
 
-    --shadow-xs: 0 1px 2px rgba(0, 24, 72, 0.05);
-    --shadow-sm: 0 2px 8px rgba(0, 24, 72, 0.07),
-      0 1px 2px rgba(0, 24, 72, 0.04);
-    --shadow-md: 0 10px 26px rgba(0, 24, 72, 0.1),
-      0 2px 6px rgba(0, 24, 72, 0.05);
-    --shadow-lg: 0 22px 48px rgba(0, 24, 72, 0.16),
-      0 6px 16px rgba(0, 24, 72, 0.08);
-    --shadow-gold: 0 8px 22px rgba(212, 160, 23, 0.28),
-      0 2px 6px rgba(0, 24, 72, 0.08);
-    --shadow-header: 0 6px 20px rgba(0, 24, 72, 0.1);
-    --shadow-dropdown: 0 20px 44px rgba(0, 16, 51, 0.18),
-      0 4px 12px rgba(0, 24, 72, 0.08);
-    --shadow-drawer: -12px 0 36px rgba(0, 16, 51, 0.24);
+    --shadow-xs: 0 1px 2px rgba(15, 18, 24, 0.04);
+    --shadow-sm: 0 2px 8px rgba(15, 18, 24, 0.06),
+      0 1px 2px rgba(15, 18, 24, 0.03);
+    --shadow-md: 0 12px 28px -4px rgba(15, 18, 24, 0.1),
+      0 4px 10px -2px rgba(15, 18, 24, 0.04);
+    --shadow-lg: 0 24px 52px -8px rgba(10, 12, 16, 0.28),
+      0 8px 18px -4px rgba(10, 12, 16, 0.12);
+    --shadow-gold: 0 8px 22px -4px rgba(201, 154, 46, 0.34),
+      0 2px 6px rgba(15, 18, 24, 0.08);
+    --shadow-header: 0 4px 20px rgba(15, 18, 24, 0.08);
+    --shadow-dropdown: 0 24px 56px rgba(10, 12, 16, 0.22),
+      0 6px 16px rgba(10, 12, 16, 0.08);
+    --shadow-drawer: -12px 0 36px rgba(10, 12, 16, 0.28);
 
     --focus-ring-color: var(--brand-gold);
     --focus-ring-color-inverse: var(--brand-gold-bright);
-    --focus-ring-width: 2.5px;
+    --focus-ring-width: 2px;
     --focus-ring-offset: 2px;
 
     --ease-standard: cubic-bezier(0.2, 0, 0, 1);
-    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
     --duration-instant: 100ms;
-    --duration-fast: 150ms;
-    --duration-base: 220ms;
-    --duration-normal: 220ms;
-    --duration-slow: 320ms;
+    --duration-fast: 160ms;
+    --duration-base: 240ms;
+    --duration-normal: 240ms;
+    --duration-slow: 360ms;
 
     /* Z-Index Scale */
     --z-base: 1;
@@ -291,6 +304,7 @@
     --z-megamenu: 110;
     --z-backdrop: 140;
     --z-drawer: 150;
+    --z-lightbox: 180;
     --z-skip-link: 200;
   }
 }

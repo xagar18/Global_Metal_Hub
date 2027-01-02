@@ -6,6 +6,7 @@ import { CorporatePageHero } from '../components/corporate/CorporatePageHero.tsx
 import { FeatureCardGrid } from '../components/corporate/FeatureCardGrid.tsx'
 import { AeoQuickAnswer } from '../components/technical/AeoQuickAnswer.tsx'
 import { TechnicalFaqSection } from '../components/technical/TechnicalFaqSection.tsx'
+import { EDITORIAL_PHOTOS } from '../lib/catalog/media.ts'
 import { getNavigationConfig } from '../lib/catalog/navigation.ts'
 import {
   getAllMaterials,
@@ -48,12 +49,12 @@ export function AboutPage() {
           to: '/request-a-quote',
         }}
         visual={{
-          src: '/images/metal-supply-stockyard.svg',
-          alt: 'Global Metal Hub industrial metal supply stockyard showing organized pipes, plates, coils, bars, and flanges',
+          src: EDITORIAL_PHOTOS.stockyard.src,
+          alt: EDITORIAL_PHOTOS.stockyard.alt,
           captionLeft: 'Industrial Metals Supplier, Stockist & Exporter',
           captionRight: 'GLOBAL TRADE',
-          width: 960,
-          height: 720,
+          width: EDITORIAL_PHOTOS.stockyard.width,
+          height: EDITORIAL_PHOTOS.stockyard.height,
         }}
         facts={[
           { label: 'Business Model', value: 'Supplier & Exporter' },

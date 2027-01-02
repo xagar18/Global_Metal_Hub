@@ -4,6 +4,7 @@ import { useSearchParams } from 'react-router'
 import { Breadcrumbs } from '../components/catalog/Breadcrumbs.tsx'
 import { EnquiryCTA } from '../components/catalog/EnquiryCTA.tsx'
 import { MaterialCard } from '../components/catalog/MaterialCard.tsx'
+import { ProductTypeCard } from '../components/catalog/ProductTypeCard.tsx'
 import { AeoQuickAnswer } from '../components/technical/AeoQuickAnswer.tsx'
 import { TechnicalFaqSection } from '../components/technical/TechnicalFaqSection.tsx'
 import { getNavigationConfig } from '../lib/catalog/navigation.ts'
@@ -13,6 +14,7 @@ import {
   getCatalogueBreadcrumbs,
   getMaterialsOfferingProductType,
   getProductTypeBySlug,
+  getProductTypeGradeCounts,
 } from '../lib/catalog/queries.ts'
 import { CORPORATE_AEO_FAQS, getCorporateAeoBrief } from '../lib/seo/aeo.ts'
 import { MATERIAL_CATEGORIES } from '../types/catalog.ts'
@@ -22,6 +24,7 @@ export function ProductsIndexPage() {
   const [searchParams, setSearchParams] = useSearchParams()
   const materials = getAllMaterials()
   const productTypes = getAllProductTypes()
+  const productTypeCounts = getProductTypeGradeCounts()
   const navConfig = getNavigationConfig()
   const breadcrumbs = getCatalogueBreadcrumbs({})
   const aeoBrief = getCorporateAeoBrief('/products')
@@ -173,6 +176,35 @@ export function ProductsIndexPage() {
                 groupLabel={
                   navConfig.productsMenu.materialGroupLabels[material.category]
                 }
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="product-forms-index"
+        className="gmh-section gmh-section--grey gmh-section--bordered-top gmh-section--bordered-bottom"
+        aria-labelledby="products-forms-heading"
+      >
+        <div className="gmh-container gmh-container--wide">
+          <div className="gmh-section-head">
+            <span className="gmh-eyebrow">Browse by Product Form</span>
+            <h2 id="products-forms-heading" className="gmh-section-head__title">
+              All {productTypes.length} Industrial Product Forms
+            </h2>
+            <p className="gmh-section-head__lead">
+              Select any tubular, flat-rolled, bar, wire, piping component, or
+              structural form to filter the material categories supplying it.
+            </p>
+          </div>
+
+          <div className="gmh-grid gmh-grid--cols-3">
+            {productTypes.map((productType) => (
+              <ProductTypeCard
+                key={productType.id}
+                productType={productType}
+                gradeCount={productTypeCounts.get(productType.id) ?? 0}
               />
             ))}
           </div>

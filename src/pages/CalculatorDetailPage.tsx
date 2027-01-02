@@ -3,7 +3,6 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
 import { CalculatorWorkspace } from '../components/calculators/CalculatorWorkspace.tsx'
 import { Breadcrumbs } from '../components/catalog/Breadcrumbs.tsx'
 import { EnquiryCTA } from '../components/catalog/EnquiryCTA.tsx'
-import { ProductFormIcon } from '../components/catalog/ProductFormIcon.tsx'
 import { AeoQuickAnswer } from '../components/technical/AeoQuickAnswer.tsx'
 import { TechnicalFaqSection } from '../components/technical/TechnicalFaqSection.tsx'
 import {
@@ -13,6 +12,7 @@ import {
   getCalculatorBySlug,
   getRelatedCalculators,
 } from '../lib/calculators/registry.ts'
+import { getProductFormPhoto } from '../lib/catalog/media.ts'
 import {
   getProductTypeById,
   PRODUCTS_ROOT_PATH,
@@ -162,28 +162,45 @@ export function CalculatorDetailPage() {
           </div>
 
           <div className="gmh-grid gmh-grid--cols-4 gmh-grid--tight">
-            {relatedCalculators.map((rel) => (
-              <Link
-                key={rel.id}
-                to={buildCalculatorUrl(rel.slug)}
-                className="gmh-calc-dir-card"
-              >
-                <div className="gmh-calc-dir-card__top">
-                  <span className="gmh-calc-dir-card__icon" aria-hidden="true">
-                    <ProductFormIcon productTypeId={rel.productTypeId} />
-                  </span>
-                  <span className="gmh-badge gmh-badge--gold">
-                    {rel.categoryLabel}
-                  </span>
-                </div>
-                <h3 className="gmh-calc-dir-card__title">{rel.shortTitle}</h3>
-                <p className="gmh-calc-dir-card__desc">{rel.cardDescription}</p>
-                <div className="gmh-calc-dir-card__footer">
-                  <span>Open Calculator</span>
-                  <ArrowRight size={14} aria-hidden="true" />
-                </div>
-              </Link>
-            ))}
+            {relatedCalculators.map((rel) => {
+              const photo = getProductFormPhoto(rel.productTypeId)
+              return (
+                <Link
+                  key={rel.id}
+                  to={buildCalculatorUrl(rel.slug)}
+                  className="gmh-calc-dir-card"
+                >
+                  <div className="gmh-calc-dir-card__media">
+                    <img
+                      src={photo.src}
+                      alt={`${rel.shortTitle} — ${photo.alt}`}
+                      width={photo.width}
+                      height={photo.height}
+                      className="gmh-calc-dir-card__img"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <div className="gmh-calc-dir-card__body">
+                    <div className="gmh-calc-dir-card__top">
+                      <span className="gmh-badge gmh-badge--gold">
+                        {rel.categoryLabel}
+                      </span>
+                    </div>
+                    <h3 className="gmh-calc-dir-card__title">
+                      {rel.shortTitle}
+                    </h3>
+                    <p className="gmh-calc-dir-card__desc">
+                      {rel.cardDescription}
+                    </p>
+                    <div className="gmh-calc-dir-card__footer">
+                      <span>Open Calculator</span>
+                      <ArrowRight size={14} aria-hidden="true" />
+                    </div>
+                  </div>
+                </Link>
+              )
+            })}
           </div>
         </div>
       </section>

@@ -4,6 +4,7 @@ import { EnquiryCTA } from '../components/catalog/EnquiryCTA.tsx'
 import { CorporatePageHero } from '../components/corporate/CorporatePageHero.tsx'
 import { FaqAccordion } from '../components/corporate/FaqAccordion.tsx'
 import { AeoQuickAnswer } from '../components/technical/AeoQuickAnswer.tsx'
+import { EDITORIAL_PHOTOS } from '../lib/catalog/media.ts'
 import {
   buildMaterialUrl,
   getAllMaterials,
@@ -48,10 +49,12 @@ export function TechnicalResourcesPage() {
           to: '/quality',
         }}
         visual={{
-          src: '/images/products/tubular.svg',
-          alt: 'Technical industrial piping, heat-exchanger tube, and alloy specification reference',
+          src: EDITORIAL_PHOTOS.qualityInspection.src,
+          alt: EDITORIAL_PHOTOS.qualityInspection.alt,
           captionLeft: 'Material References, Standards & FAQs',
           captionRight: 'ENGINEERING HUB',
+          width: EDITORIAL_PHOTOS.qualityInspection.width,
+          height: EDITORIAL_PHOTOS.qualityInspection.height,
         }}
       />
 

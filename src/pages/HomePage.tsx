@@ -14,6 +14,7 @@ import { GradeCard } from '../components/catalog/GradeCard.tsx'
 import { MaterialCard } from '../components/catalog/MaterialCard.tsx'
 import { ProductTypeCard } from '../components/catalog/ProductTypeCard.tsx'
 import { TechnicalFaqSection } from '../components/technical/TechnicalFaqSection.tsx'
+import { EDITORIAL_PHOTOS } from '../lib/catalog/media.ts'
 import { getNavigationConfig } from '../lib/catalog/navigation.ts'
 import {
   getAllMaterials,
@@ -29,11 +30,11 @@ import { MATERIAL_CATEGORIES } from '../types/catalog.ts'
 import type { MaterialCategoryGroup } from '../types/catalog.ts'
 
 const COMPANY_SUPPLY_FOCUS = [
-  'Diverse multi-alloy material sourcing across ferrous and non-ferrous families',
-  'Structured coverage spanning multiple grades and dimensional specifications',
-  'Broad industrial product availability in tubular, flat-rolled, bar, and piping forms',
-  'Coordinated domestic and international export supply',
-  'Responsive, specification-focused B2B enquiry handling',
+  'Multi-alloy sourcing across 14 ferrous, non-ferrous, nickel, and titanium families',
+  'Structured coverage spanning 50 industrial grades and international standards',
+  'Comprehensive tubular, flat-rolled, bar, wire, flange, and fitting product forms',
+  'Coordinated domestic deliveries and seaworthy international export consignments',
+  'Specification-focused B2B quotation and Mill Test Certificate coordination',
 ] as const
 
 const VALUE_PILLARS = [
@@ -159,15 +160,15 @@ export function HomePage() {
 
   return (
     <>
-      {/* 1. FULL-WIDTH INDUSTRIAL HERO SECTION */}
+      {/* 1. FULL-BLEED ARCHITECTURAL HERO WITH STUDIO METALS PHOTOGRAPHY */}
       <section className="gmh-hero" aria-labelledby="gmh-home-hero-title">
         <div className="gmh-hero__bg" aria-hidden="true">
           <img
-            src="/images/hero-industrial-metals.svg"
+            src={EDITORIAL_PHOTOS.hero.src}
             alt=""
             className="gmh-hero__img"
-            width={1600}
-            height={900}
+            width={EDITORIAL_PHOTOS.hero.width}
+            height={EDITORIAL_PHOTOS.hero.height}
             fetchPriority="high"
             decoding="async"
           />
@@ -184,9 +185,10 @@ export function HomePage() {
               Materials
             </h1>
             <p className="gmh-hero__lead">
-              Connecting industries worldwide with a comprehensive range of
-              stainless steel, carbon steel, alloy steel, non-ferrous metals and
-              specialised industrial materials.
+              Connecting industries worldwide with stainless steel, duplex,
+              carbon steel, alloy steel, aluminium, brass, copper, nickel
+              superalloys, and titanium across pipes, plates, bars, fittings,
+              and flanges.
             </p>
             <div className="gmh-hero__actions">
               <Link
@@ -241,7 +243,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 2. COMPANY INTRODUCTION SECTION */}
+      {/* 2. EDITORIAL COMPANY INTRODUCTION WITH REAL STOCKYARD PHOTOGRAPHY */}
       <section className="gmh-section" aria-labelledby="gmh-intro-heading">
         <div className="gmh-container gmh-container--wide">
           <div className="gmh-intro-grid">
@@ -278,11 +280,11 @@ export function HomePage() {
               </ul>
 
               <div className="gmh-cluster">
-                <Link to="/about" className="gmh-btn gmh-btn--primary">
+                <Link to="/about" className="gmh-btn gmh-btn--secondary">
                   <span>About Global Metal Hub</span>
                   <ArrowRight size={15} aria-hidden="true" />
                 </Link>
-                <Link to="/contact" className="gmh-btn gmh-btn--secondary">
+                <Link to="/contact" className="gmh-btn gmh-btn--outline">
                   Contact Sales Desk
                 </Link>
               </div>
@@ -290,11 +292,11 @@ export function HomePage() {
 
             <div className="gmh-intro-media">
               <img
-                src="/images/metal-supply-stockyard.svg"
-                alt="Organized industrial metal stockyard showing stacked steel pipes, alloy plates, coils, bars, and forged flanges"
+                src={EDITORIAL_PHOTOS.stockyard.src}
+                alt={EDITORIAL_PHOTOS.stockyard.alt}
                 className="gmh-intro-media__img"
-                width={960}
-                height={720}
+                width={EDITORIAL_PHOTOS.stockyard.width}
+                height={EDITORIAL_PHOTOS.stockyard.height}
                 loading="lazy"
                 decoding="async"
               />
@@ -311,22 +313,23 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 3. MATERIAL CATEGORY DISCOVERY (100% Data-Driven) */}
+      {/* 3. PHOTOGRAPHIC MATERIAL CATEGORY DISCOVERY */}
       <section
         id="materials"
-        className="gmh-section gmh-section--grey gmh-section--bordered-top gmh-section--bordered-bottom"
+        className="gmh-section gmh-section--white gmh-section--bordered-top gmh-section--bordered-bottom"
         aria-labelledby="gmh-materials-heading"
       >
         <div className="gmh-container gmh-container--wide">
           <div className="gmh-section-head gmh-section-head--split">
             <div className="gmh-section-head__body">
-              <span className="gmh-eyebrow">Level 1 — Material Categories</span>
+              <span className="gmh-eyebrow">Material Categories</span>
               <h2 id="gmh-materials-heading" className="gmh-section-head__title">
                 Explore Our Material Range
               </h2>
               <p className="gmh-section-head__lead">
                 Select any industrial material category to review available
-                grades, applicable product forms, and technical references.
+                grades, applicable product forms, and verified metallurgical
+                specifications.
               </p>
             </div>
 
@@ -380,16 +383,16 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 4. FEATURED GRADES SECTION (100% Data-Driven) */}
+      {/* 4. FEATURED INDUSTRIAL GRADES (DARK CHARCOAL ARCHITECTURAL SHOWCASE) */}
       <section
         id="featured-grades"
-        className="gmh-section"
+        className="gmh-section gmh-section--charcoal"
         aria-labelledby="gmh-grades-heading"
       >
         <div className="gmh-container gmh-container--wide">
           <div className="gmh-section-head gmh-section-head--split">
             <div className="gmh-section-head__body">
-              <span className="gmh-eyebrow">Level 2 — Material Grades</span>
+              <span className="gmh-eyebrow">Flagship Specifications</span>
               <h2 id="gmh-grades-heading" className="gmh-section-head__title">
                 Explore Popular Material Grades
               </h2>
@@ -419,16 +422,16 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 5. PRODUCT FORMS SECTION (100% Data-Driven — Warm Gold Highlight Band) */}
+      {/* 5. INDUSTRIAL PRODUCT FORMS STUDIO PHOTOGRAPHY GALLERY */}
       <section
         id="product-forms"
-        className="gmh-section gmh-section--gold-soft"
+        className="gmh-section"
         aria-labelledby="gmh-forms-heading"
       >
         <div className="gmh-container gmh-container--wide">
           <div className="gmh-section-head gmh-section-head--split">
             <div className="gmh-section-head__body">
-              <span className="gmh-eyebrow">Level 3 — Product Forms</span>
+              <span className="gmh-eyebrow">Product Forms Gallery</span>
               <h2 id="gmh-forms-heading" className="gmh-section-head__title">
                 Industrial Metal Products
               </h2>
@@ -457,15 +460,15 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 6. INDUSTRIES WE SERVE (Derived Dynamically from Central Catalogue) */}
+      {/* 6. INDUSTRIES WE SERVE — EDITORIAL SPLIT WITH STICKY FACILITY PHOTO */}
       <section
         id="industries"
-        className="gmh-section"
+        className="gmh-section gmh-section--grey gmh-section--bordered-top gmh-section--bordered-bottom"
         aria-labelledby="gmh-industries-heading"
       >
         <div className="gmh-container gmh-container--wide">
-          <div className="gmh-section-head gmh-section-head--split">
-            <div className="gmh-section-head__body">
+          <div className="gmh-industries-split">
+            <div className="gmh-industries-sticky">
               <span className="gmh-eyebrow">Industrial Applications</span>
               <h2
                 id="gmh-industries-heading"
@@ -474,42 +477,67 @@ export function HomePage() {
                 Industries We Serve
               </h2>
               <p className="gmh-section-head__lead">
-                Our material categories and grades support industrial operations
-                across energy, chemical, marine, infrastructure, and precision
-                engineering sectors.
+                Our material categories and grades support critical engineering
+                operations across energy, chemical processing, marine, power
+                generation, and infrastructure sectors worldwide.
               </p>
+
+              <figure className="gmh-editorial-photo-frame">
+                <img
+                  src={EDITORIAL_PHOTOS.industriesPetrochemical.src}
+                  alt={EDITORIAL_PHOTOS.industriesPetrochemical.alt}
+                  width={EDITORIAL_PHOTOS.industriesPetrochemical.width}
+                  height={EDITORIAL_PHOTOS.industriesPetrochemical.height}
+                  className="gmh-editorial-photo-frame__img"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption className="gmh-editorial-photo-frame__caption">
+                  <span>Process Piping, Heat Exchangers &amp; Plant Supply</span>
+                  <strong>{industries.length} SECTORS</strong>
+                </figcaption>
+              </figure>
+
+              <div>
+                <Link to="/industries" className="gmh-btn gmh-btn--secondary">
+                  <span>Explore Industries Matrix</span>
+                  <ArrowRight size={15} aria-hidden="true" />
+                </Link>
+              </div>
             </div>
 
-            <Link to="/industries" className="gmh-link gmh-link--arrow">
-              <span>Explore Industries Matrix</span>
-              <ArrowRight size={15} aria-hidden="true" />
-            </Link>
-          </div>
-
-          <div className="gmh-grid gmh-grid--cols-4">
-            {industries.map((industry) => (
-              <Link
-                key={industry.name}
-                to="/industries"
-                className="gmh-industry-card"
-              >
-                <h3 className="gmh-industry-card__title">{industry.name}</h3>
-                <p className="gmh-industry-card__meta">
-                  Supported across {industry.materialCount}{' '}
-                  {industry.materialCount === 1 ? 'material' : 'materials'} and{' '}
-                  {industry.gradeCount}{' '}
-                  {industry.gradeCount === 1 ? 'grade' : 'grades'} in our
-                  catalogue.
-                </p>
-              </Link>
-            ))}
+            <div className="gmh-grid gmh-grid--cols-2 gmh-grid--tight">
+              {industries.map((industry) => (
+                <Link
+                  key={industry.name}
+                  to="/industries"
+                  className="gmh-industry-card"
+                >
+                  <div className="gmh-industry-card__head">
+                    <h3 className="gmh-industry-card__title">
+                      {industry.name}
+                    </h3>
+                    <span className="gmh-badge gmh-badge--gold">
+                      {industry.gradeCount}
+                    </span>
+                  </div>
+                  <p className="gmh-industry-card__meta">
+                    Supported across {industry.materialCount}{' '}
+                    {industry.materialCount === 1 ? 'material' : 'materials'}{' '}
+                    and {industry.gradeCount}{' '}
+                    {industry.gradeCount === 1 ? 'grade' : 'grades'} in our
+                    catalogue.
+                  </p>
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 7. WHY GLOBAL METAL HUB */}
+      {/* 7. WHY PARTNER WITH GLOBAL METAL HUB */}
       <section
-        className="gmh-section gmh-section--grey gmh-section--bordered-top gmh-section--bordered-bottom"
+        className="gmh-section gmh-section--white"
         aria-labelledby="gmh-why-heading"
       >
         <div className="gmh-container gmh-container--wide">
@@ -536,8 +564,11 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 8. QUALITY AND DOCUMENTATION SECTION */}
-      <section className="gmh-section" aria-labelledby="gmh-quality-heading">
+      {/* 8. QUALITY & TECHNICAL DOCUMENTATION — SPLIT PHOTO + LEDGER */}
+      <section
+        className="gmh-section gmh-section--bordered-top"
+        aria-labelledby="gmh-quality-heading"
+      >
         <div className="gmh-container gmh-container--wide">
           <div className="gmh-quality-panel">
             <div className="gmh-stack gmh-stack--md">
@@ -547,17 +578,29 @@ export function HomePage() {
               </h2>
               <p className="gmh-text-body">
                 Industrial procurement depends on verifiable paperwork as much
-                as physical metal quality. Global Metal Hub prioritizes accurate
-                grade identification, standard alignment, and structured
-                documentation coordination across every order.
+                as physical metal integrity. Global Metal Hub prioritizes
+                accurate grade identification, standard alignment, and
+                structured documentation coordination across every order.
               </p>
-              <p className="gmh-text-sm">
-                Specific test reports, inspection protocols, and documentation
-                packages are confirmed against your purchase specification prior
-                to dispatch.
-              </p>
+
+              <figure className="gmh-editorial-photo-frame">
+                <img
+                  src={EDITORIAL_PHOTOS.qualityInspection.src}
+                  alt={EDITORIAL_PHOTOS.qualityInspection.alt}
+                  width={EDITORIAL_PHOTOS.qualityInspection.width}
+                  height={EDITORIAL_PHOTOS.qualityInspection.height}
+                  className="gmh-editorial-photo-frame__img"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption className="gmh-editorial-photo-frame__caption">
+                  <span>Dimensional Verification &amp; MTC Coordination</span>
+                  <strong>EN 10204 3.1</strong>
+                </figcaption>
+              </figure>
+
               <div>
-                <Link to="/quality" className="gmh-btn gmh-btn--primary">
+                <Link to="/quality" className="gmh-btn gmh-btn--secondary">
                   <span>Explore Quality &amp; Certifications</span>
                   <ArrowRight size={15} aria-hidden="true" />
                 </Link>
@@ -569,7 +612,12 @@ export function HomePage() {
                 const Icon = item.icon
                 return (
                   <div key={item.title} className="gmh-doc-item">
-                    <Icon className="gmh-doc-item__icon" aria-hidden="true" />
+                    <span className="gmh-doc-item__icon-wrap">
+                      <Icon
+                        className="gmh-doc-item__icon"
+                        aria-hidden="true"
+                      />
+                    </span>
                     <div>
                       <h3 className="gmh-doc-item__title">{item.title}</h3>
                       <p className="gmh-doc-item__desc">{item.description}</p>
@@ -582,22 +630,24 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 9. GLOBAL SUPPLY SECTION (Primary Navy Authority Band) */}
+      {/* 9. GLOBAL SUPPLY & EXPORT LOGISTICS (DARK CHARCOAL AUTHORITY BAND) */}
       <section
-        className="gmh-section gmh-section--navy"
+        className="gmh-section gmh-section--charcoal"
         aria-labelledby="gmh-global-heading"
       >
         <div className="gmh-container gmh-container--wide">
           <div className="gmh-global-grid">
             <div className="gmh-stack gmh-stack--md">
-              <span className="gmh-eyebrow">International Trade &amp; Export</span>
+              <span className="gmh-eyebrow">
+                International Trade &amp; Export
+              </span>
               <h2 id="gmh-global-heading" className="gmh-h2">
                 Connecting Industrial Requirements Across Global Markets
               </h2>
               <p className="gmh-text-lead">
                 Global Metal Hub coordinates domestic and cross-border supply of
-                industrial metals for contractors, fabricators, and international
-                procurement teams.
+                industrial metals for contractors, fabricators, and
+                international procurement teams.
               </p>
 
               <div className="gmh-global-list">
@@ -610,39 +660,41 @@ export function HomePage() {
               </div>
             </div>
 
-            <div className="gmh-global-visual">
+            <figure className="gmh-global-visual">
               <img
-                src="/images/global-export-map.svg"
-                alt="Global industrial trade and maritime supply network map"
+                src={EDITORIAL_PHOTOS.exportLogistics.src}
+                alt={EDITORIAL_PHOTOS.exportLogistics.alt}
                 className="gmh-global-visual__img"
-                width={1200}
-                height={720}
+                width={EDITORIAL_PHOTOS.exportLogistics.width}
+                height={EDITORIAL_PHOTOS.exportLogistics.height}
                 loading="lazy"
                 decoding="async"
               />
-              <div className="gmh-global-visual__caption">
-                <span>International Export &amp; Domestic Dispatch Support</span>
-                <span className="gmh-code-spec">{site.shortName} TRADE</span>
-              </div>
-            </div>
+              <figcaption className="gmh-global-visual__caption">
+                <span>
+                  Seaworthy Export Packing &amp; Maritime Dispatch Coordination
+                </span>
+                <span className="gmh-code-spec">{site.shortName} EXPORT</span>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>
 
-      {/* 9b. FREQUENTLY ASKED PROCUREMENT & SUPPLY QUESTIONS (AEO) */}
+      {/* 10. FREQUENTLY ASKED PROCUREMENT & SUPPLY QUESTIONS */}
       <TechnicalFaqSection
         headingId="home-faqs-heading"
-        subjectName="Global Metal Hub Industrial Metals Supply"
+        subjectName="Global Metal Hub"
         faqs={HOME_AEO_FAQS}
       />
 
-      {/* 10. ENQUIRY CTA SECTION */}
+      {/* 11. EXECUTIVE ENQUIRY CTA SECTION */}
       <section
         className="gmh-section gmh-section--sm"
         aria-labelledby="gmh-enquiry-cta-heading"
       >
         <div className="gmh-container gmh-container--wide">
-          <div className="gmh-cta gmh-cta--light">
+          <div className="gmh-cta gmh-cta--navy">
             <div className="gmh-cta__inner">
               <div className="gmh-cta__content">
                 <span className="gmh-eyebrow">Direct Project Quotation</span>
@@ -674,7 +726,7 @@ export function HomePage() {
                 </Link>
                 <a
                   href={site.contact.phoneHref}
-                  className="gmh-btn gmh-btn--secondary gmh-btn--lg"
+                  className="gmh-btn gmh-btn--inverse gmh-btn--lg"
                 >
                   <Phone size={16} aria-hidden="true" />
                   <span>{site.contact.phoneDisplay}</span>

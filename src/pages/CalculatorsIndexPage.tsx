@@ -7,7 +7,6 @@ import {
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { EnquiryCTA } from '../components/catalog/EnquiryCTA.tsx'
-import { ProductFormIcon } from '../components/catalog/ProductFormIcon.tsx'
 import { CorporatePageHero } from '../components/corporate/CorporatePageHero.tsx'
 import { AeoQuickAnswer } from '../components/technical/AeoQuickAnswer.tsx'
 import { TechnicalFaqSection } from '../components/technical/TechnicalFaqSection.tsx'
@@ -16,6 +15,10 @@ import {
   CALCULATOR_CATEGORY_LABELS,
   getAllCalculators,
 } from '../lib/calculators/registry.ts'
+import {
+  EDITORIAL_PHOTOS,
+  getProductFormPhoto,
+} from '../lib/catalog/media.ts'
 import {
   getAllMaterials,
   getProductTypeGradeCounts,
@@ -58,6 +61,14 @@ export function CalculatorsIndexPage() {
         secondaryCta={{
           label: 'Open Sheet Calculator',
           to: buildCalculatorUrl('sheet'),
+        }}
+        visual={{
+          src: EDITORIAL_PHOTOS.qualityInspection.src,
+          alt: EDITORIAL_PHOTOS.qualityInspection.alt,
+          captionLeft: 'Verified Alloy Densities & Documented Formulas',
+          captionRight: `${calculators.length} CALCULATORS`,
+          width: EDITORIAL_PHOTOS.qualityInspection.width,
+          height: EDITORIAL_PHOTOS.qualityInspection.height,
         }}
         facts={[
           { label: 'Product Calculators', value: `${calculators.length} Dedicated Forms` },
@@ -130,6 +141,7 @@ export function CalculatorsIndexPage() {
           <div className="gmh-grid gmh-grid--cols-3">
             {visibleCalculators.map((calc) => {
               const gradeCount = productCounts.get(calc.productTypeId) ?? 0
+              const photo = getProductFormPhoto(calc.productTypeId)
 
               return (
                 <Link
@@ -137,11 +149,20 @@ export function CalculatorsIndexPage() {
                   to={buildCalculatorUrl(calc.slug)}
                   className="gmh-calc-dir-card"
                 >
-                  <div className="gmh-calc-dir-card__top">
-                    <span className="gmh-calc-dir-card__icon" aria-hidden="true">
-                      <ProductFormIcon productTypeId={calc.productTypeId} />
-                    </span>
-                    <div className="gmh-calc-dir-card__badges">
+                  <div className="gmh-calc-dir-card__media">
+                    <img
+                      src={photo.src}
+                      alt={`${calc.title} — ${photo.alt}`}
+                      width={photo.width}
+                      height={photo.height}
+                      className="gmh-calc-dir-card__img"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+
+                  <div className="gmh-calc-dir-card__body">
+                    <div className="gmh-calc-dir-card__top">
                       <span className="gmh-badge gmh-badge--gold">
                         {calc.categoryLabel}
                       </span>
@@ -149,38 +170,42 @@ export function CalculatorsIndexPage() {
                         {calc.formulaBadge}
                       </span>
                     </div>
-                  </div>
 
-                  <div>
-                    <h3 className="gmh-calc-dir-card__title">{calc.title}</h3>
-                    <p
-                      className="gmh-calc-dir-card__desc"
-                      style={{ marginTop: 'var(--space-2)' }}
-                    >
-                      {calc.cardDescription}
-                    </p>
-                  </div>
-
-                  <div className="gmh-calc-dir-card__inputs" aria-label="Calculator inputs">
-                    {calc.keyInputs.map((input) => (
-                      <span key={input} className="gmh-calc-dir-card__pill">
-                        {input}
-                      </span>
-                    ))}
-                  </div>
-
-                  {calc.hasApproximationNote && calc.approximationShortNote && (
-                    <div className="gmh-calc-dir-card__note">
-                      <AlertTriangle size={14} aria-hidden="true" />
-                      <span>{calc.approximationShortNote}</span>
+                    <div>
+                      <h3 className="gmh-calc-dir-card__title">{calc.title}</h3>
+                      <p
+                        className="gmh-calc-dir-card__desc"
+                        style={{ marginTop: 'var(--space-2)' }}
+                      >
+                        {calc.cardDescription}
+                      </p>
                     </div>
-                  )}
 
-                  <div className="gmh-calc-dir-card__footer">
-                    <span>
-                      Open {calc.shortTitle} · {gradeCount} grades
-                    </span>
-                    <ArrowRight size={15} aria-hidden="true" />
+                    <div
+                      className="gmh-calc-dir-card__inputs"
+                      aria-label="Calculator inputs"
+                    >
+                      {calc.keyInputs.map((input) => (
+                        <span key={input} className="gmh-calc-dir-card__pill">
+                          {input}
+                        </span>
+                      ))}
+                    </div>
+
+                    {calc.hasApproximationNote &&
+                      calc.approximationShortNote && (
+                        <div className="gmh-calc-dir-card__note">
+                          <AlertTriangle size={14} aria-hidden="true" />
+                          <span>{calc.approximationShortNote}</span>
+                        </div>
+                      )}
+
+                    <div className="gmh-calc-dir-card__footer">
+                      <span>
+                        Open {calc.shortTitle} · {gradeCount} grades
+                      </span>
+                      <ArrowRight size={15} aria-hidden="true" />
+                    </div>
                   </div>
                 </Link>
               )

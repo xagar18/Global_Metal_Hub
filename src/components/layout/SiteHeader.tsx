@@ -151,6 +151,8 @@ export function SiteHeader() {
             </a>
           </div>
           <div className="gmh-topbar__group">
+            <span>{site.contact.headquartersLocation}</span>
+            <span className="gmh-topbar__sep" aria-hidden="true" />
             <span>
               GSTIN:{' '}
               <strong className="gmh-code-spec">{site.contact.gstin}</strong>
